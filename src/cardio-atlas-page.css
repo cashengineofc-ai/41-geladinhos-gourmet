@@ -770,7 +770,10 @@ img{
 }
 .site .heroButtons .outline:hover{background:color-mix(in srgb,var(--pedi-accent) 16%,transparent);color:var(--pedi-text-on-dark)}
 .site .button:focus-visible,.site a:focus-visible,.site summary:focus-visible{
-  outline:3px solid var(--pedi-highlight);outline-offset:4px
+  outline:3px solid var(--pedi-primary);outline-offset:4px
+}
+.site :is(.hero,.trustbar,.darkSection,.midCta,.plan.featured,footer) :is(.button,a,summary):focus-visible{
+  outline-color:var(--pedi-highlight)
 }
 .site .button:disabled,.site .button[disabled]{
   background:var(--pedi-text-secondary);
