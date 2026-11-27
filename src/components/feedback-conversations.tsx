@@ -76,7 +76,7 @@ const styles = `
 .fb-marquee{overflow:hidden}
 .fb-track{display:flex;width:max-content;animation:fb-scroll 52s linear infinite;will-change:transform}
 .fb-group{display:flex;flex:none;align-items:flex-start;gap:20px;padding-right:20px}
-.fb-card{flex:0 0 clamp(230px,26vw,330px);overflow:hidden;border:1px solid var(--pedi-border-light);border-radius:14px;background:#1a1a1a;box-shadow:0 12px 30px color-mix(in srgb,var(--pedi-primary) 7.1%,transparent);transition:transform .2s,box-shadow .2s}
+.fb-card{flex:0 0 clamp(230px,26vw,330px);overflow:hidden;border:1px solid var(--pedi-border-light);border-radius:14px;background:var(--pedi-surface);box-shadow:0 12px 30px color-mix(in srgb,var(--pedi-primary) 7.1%,transparent);transition:transform .2s,box-shadow .2s}
 .fb-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px color-mix(in srgb,var(--pedi-primary) 11%,transparent)}
 .fb-image-link{display:block}
 .fb-card img{display:block;width:100%;height:auto;object-fit:contain}
