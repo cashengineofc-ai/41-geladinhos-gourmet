@@ -1,14 +1,14 @@
 import { useState } from "react";
 
 const feedbackImages = [
-  { id: "feedback-1", src: "https://i.imgur.com/yxQuxsK.png", alt: "Imagem de feedback 1" },
-  { id: "feedback-2", src: "https://i.imgur.com/7H1VGmG.png", alt: "Imagem de feedback 2" },
-  { id: "feedback-3", src: "https://i.imgur.com/eG631mo.png", alt: "Imagem de feedback 3" },
-  { id: "feedback-4", src: "https://i.imgur.com/7RzROOs.png", alt: "Imagem de feedback 4" },
-  { id: "feedback-5", src: "https://i.imgur.com/Aciiqeq.png", alt: "Imagem de feedback 5" },
-  { id: "feedback-6", src: "https://i.imgur.com/hDlqxxl.png", alt: "Imagem de feedback 6" },
-  { id: "feedback-7", src: "https://i.imgur.com/PYzsiIp.png", alt: "Imagem de feedback 7" },
-  { id: "feedback-8", src: "https://i.imgur.com/N268mvh.png", alt: "Imagem de feedback 8" },
+  { id: "feedback-1", src: "https://i.imgur.com/yxQuxsK.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
+  { id: "feedback-2", src: "https://i.imgur.com/7H1VGmG.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
+  { id: "feedback-3", src: "https://i.imgur.com/eG631mo.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
+  { id: "feedback-4", src: "https://i.imgur.com/7RzROOs.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
+  { id: "feedback-5", src: "https://i.imgur.com/Aciiqeq.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
+  { id: "feedback-6", src: "https://i.imgur.com/hDlqxxl.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
+  { id: "feedback-7", src: "https://i.imgur.com/PYzsiIp.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
+  { id: "feedback-8", src: "https://i.imgur.com/N268mvh.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
 ] as const;
 
 const thumbnailUrl = (src: string, size: "m" | "l") =>
@@ -43,13 +43,13 @@ export function FeedbackConversations() {
     </article>;
   });
 
-  return <section className="feedback-conversations" id="depoimentos" aria-label="Depoimentos de clientes">
+  return <section className="feedback-conversations" id="depoimentos" aria-label="Conteúdo do PEDI360 e imagens pendentes de revisão manual">
     <style>{styles}</style>
     <div className="fb-inner">
       <header className="fb-heading">
-        <span className="fb-eyebrow"># FEEDBACKS</span>
-        <h2>O que dizem nossos alunos</h2>
-        <p>Relatos e feedbacks compartilhados por quem usa o material.</p>
+        <span className="fb-eyebrow"># PEDI360</span>
+        <h2>Conheça uma nova experiência de aprendizagem visual em Pediatria.</h2>
+        <p>Recursos de aprendizagem visual em Pediatria. Imagens antigas pendentes de revisão manual.</p>
       </header>
       <div
         className={`fb-marquee${touchPaused ? " is-touch-paused" : ""}`}
