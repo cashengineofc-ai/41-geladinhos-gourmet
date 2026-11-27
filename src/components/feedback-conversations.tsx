@@ -67,17 +67,17 @@ export function FeedbackConversations() {
 }
 
 const styles = `
-.feedback-conversations{padding:clamp(48px,6vw,88px) 20px;background:#f5f7fb;color:#122b46;content-visibility:auto;contain-intrinsic-size:auto 800px}
+.feedback-conversations{padding:clamp(48px,6vw,88px) 20px;background:var(--pedi-bg-light);color:var(--pedi-primary);content-visibility:auto;contain-intrinsic-size:auto 800px}
 .fb-inner{width:min(1440px,100%);margin:0 auto}
 .fb-heading{text-align:center;margin:0 auto 38px;max-width:760px}
-.fb-eyebrow{display:inline-block;margin-bottom:10px;color:#e52c42;font-size:11px;font-weight:850;letter-spacing:.14em}
-.fb-heading h2{margin:0;color:#102541;font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.04em}
-.fb-heading p{margin:13px 0 0;color:#66788b;font-size:15px;line-height:1.6}
+.fb-eyebrow{display:inline-block;margin-bottom:10px;color:var(--pedi-secondary);font-size:11px;font-weight:850;letter-spacing:.14em}
+.fb-heading h2{margin:0;color:var(--pedi-primary);font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.04em}
+.fb-heading p{margin:13px 0 0;color:var(--pedi-text-secondary);font-size:15px;line-height:1.6}
 .fb-marquee{overflow:hidden}
 .fb-track{display:flex;width:max-content;animation:fb-scroll 52s linear infinite;will-change:transform}
 .fb-group{display:flex;flex:none;align-items:flex-start;gap:20px;padding-right:20px}
-.fb-card{flex:0 0 clamp(230px,26vw,330px);overflow:hidden;border:1px solid #e3e9f1;border-radius:14px;background:#1a1a1a;box-shadow:0 12px 30px #102b4a12;transition:transform .2s,box-shadow .2s}
-.fb-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px #102b4a1c}
+.fb-card{flex:0 0 clamp(230px,26vw,330px);overflow:hidden;border:1px solid var(--pedi-border-light);border-radius:14px;background:#1a1a1a;box-shadow:0 12px 30px color-mix(in srgb,var(--pedi-primary) 7.1%,transparent);transition:transform .2s,box-shadow .2s}
+.fb-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px color-mix(in srgb,var(--pedi-primary) 11%,transparent)}
 .fb-image-link{display:block}
 .fb-card img{display:block;width:100%;height:auto;object-fit:contain}
 .fb-marquee:hover .fb-track,.fb-marquee:focus-within .fb-track,.fb-marquee.is-touch-paused .fb-track{animation-play-state:paused}
