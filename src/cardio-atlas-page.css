@@ -791,3 +791,12 @@ img{
   border-color:color-mix(in srgb,var(--pedi-accent) 38%,transparent)
 }
 .site .darkSection a:not(.button):hover,.site footer a:not(.button):hover{color:var(--pedi-highlight)}
+
+.site .feedback-conversations{
+  background:linear-gradient(180deg,var(--pedi-surface) 0%,var(--pedi-bg-light) 100%);
+  color:var(--pedi-text-primary)
+}
+.site .fb-eyebrow{color:var(--pedi-secondary)}
+.site .fb-heading h2{color:var(--pedi-primary)}
+.site .fb-heading p{color:var(--pedi-text-secondary)}
+.site .fb-card{border-color:var(--pedi-border-light)}
