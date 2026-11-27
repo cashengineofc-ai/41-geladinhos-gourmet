@@ -1,10 +1,10 @@
-// O mockup principal do PEDI360 fica em public/; os bônus abaixo usam URLs externas em WebP.
-// As capas abaixo da primeira tela são carregadas sob demanda pela rota principal.
+// Mockup principal e capas dos bônus PEDI360 servidos localmente em public/.
 export const referenceKit = "/pedi360-main.webp";
 export const referenceBonuses = [
-  "https://i.imgur.com/wJyO3iP.webp",
-  "https://i.imgur.com/Vdmpgtk.webp",
-  "https://i.imgur.com/5pSZz0p.webp",
-  "https://i.imgur.com/FMDm3jR.webp",
-  "https://i.imgur.com/BGrfMsP.webp"
+  "/pedi-bonus-01.webp",
+  "/pedi-bonus-02.webp",
+  "/pedi-bonus-03.webp",
+  "/pedi-bonus-04.webp",
+  "/pedi-bonus-05.webp",
+  "/pedi-bonus-06.webp",
 ];
