@@ -1,6 +1,6 @@
-// URLs externas em WebP para manter o bundle leve e permitir cache do CDN.
+// O mockup principal do PEDI360 fica em public/; os bônus abaixo usam URLs externas em WebP.
 // As capas abaixo da primeira tela são carregadas sob demanda pela rota principal.
-export const referenceKit = "https://i.imgur.com/82496JA.webp";
+export const referenceKit = "/pedi360-main.webp";
 export const referenceBonuses = [
   "https://i.imgur.com/wJyO3iP.webp",
   "https://i.imgur.com/Vdmpgtk.webp",

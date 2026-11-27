@@ -7,8 +7,8 @@ import { useEffect, useRef, type SyntheticEvent } from 'react';
 import { Activity, BookOpen, Check, ChevronDown, ClipboardCheck, FileText, HeartPulse, Layers3, LockKeyhole, Monitor, Pill, ShieldCheck, Stethoscope, Zap, Heart, Waves, GitBranch, Siren, FlaskConical, BookMarked, CircleDot } from 'lucide-react';
 
 
-const heroImageSource = 'https://i.imgur.com/82496JA.webp';
-const heroImageFallback = 'https://i.imgur.com/82496JA.png';
+const heroImageSource = '/pedi360-main.webp';
+const heroImageFallback = '/pedi360-main.webp';
 
 type ResponsiveImageCandidate = { url: string; width: number };
 type ImgurImageProfile = {
@@ -17,16 +17,6 @@ type ImgurImageProfile = {
   variants: Array<{ suffix: string; width: number }>;
 };
 
-const landscapeProfile: ImgurImageProfile = {
-  width: 1451,
-  height: 1084,
-  variants: [
-    { suffix: 'm', width: 320 },
-    { suffix: 'l', width: 640 },
-    { suffix: 'h', width: 1024 },
-    { suffix: '', width: 1451 },
-  ],
-};
 const portrait1055Profile: ImgurImageProfile = {
   width: 1055,
   height: 1490,
@@ -68,7 +58,6 @@ const squareProfile: ImgurImageProfile = {
   ],
 };
 const imgurImageProfiles: Record<string, ImgurImageProfile> = {
-  '82496JA': landscapeProfile,
   wJyO3iP: portrait1055Profile,
   Vdmpgtk: portrait1055Profile,
   '5pSZz0p': portrait1060Profile,
@@ -98,7 +87,9 @@ function imgurResponsiveCandidates(src: string): ResponsiveImageCandidate[] {
 function imageDimensions(src: string) {
   const imageId = /^https:\/\/i\.imgur\.com\/([A-Za-z0-9]+)\.webp$/.exec(src)?.[1];
   const profile = imageId ? imgurImageProfiles[imageId] : undefined;
-  return profile ?? { width: 840, height: 1186, variants: [] };
+  return profile ?? (src === '/pedi360-main.webp'
+    ? { width: 1405, height: 1120, variants: [] }
+    : { width: 840, height: 1186, variants: [] });
 }
 
 function optimizedImageUrl(src: string, requestedWidth: number) {
@@ -349,7 +340,7 @@ export function SalesPage({ pixelEnabled }: { pixelEnabled: boolean }) {
           <div className='heroButtons'><a className='button outline' href='#amostras'>Explorar amostras</a><a className='button green' href='#planos'>QUERO MEU ACESSO AO PEDI360 ↓</a></div>
           <div className='miniFeatures'>{['12 MÓDULOS', '153 FICHAS VISUAIS', '6 BÔNUS · 125 CONTEÚDOS', '7 DIAS DE GARANTIA'].map((item, i) => <div className='miniFeature' key={item}><span className='miniFeatureIcon'>{[<BookOpen aria-hidden='true' />, <Activity aria-hidden='true' />, <Layers3 aria-hidden='true' />, <LockKeyhole aria-hidden='true' />][i]}</span><span>{item}</span></div>)}</div>
         </div>
-        <div className='heroVisual'><img className='heroReference' src={optimizedImageUrl(heroImageSource, 1451)} srcSet={optimizedSrcSet(heroImageSource, [320, 640, 1024, 1451])} sizes='(max-width: 800px) calc(100vw - 40px), min(1100px, calc(100vw - 48px))' alt='Mockup do material anterior; imagem pendente de substituição manual pelo PEDI360.' loading='eager' fetchPriority='high' decoding='async' referrerPolicy='no-referrer' width={1451} height={1084} onError={(event) => handleImageError(event, heroImageFallback)} /></div>
+        <div className='heroVisual'><img className='heroReference' src={optimizedImageUrl(heroImageSource, 1451)} srcSet={optimizedSrcSet(heroImageSource, [320, 640, 1024, 1451])} sizes='(max-width: 800px) calc(100vw - 40px), min(1100px, calc(100vw - 48px))' alt='Mockup do PEDI360, sistema visual de urgências e emergências pediátricas.' loading='eager' fetchPriority='high' decoding='async' referrerPolicy='no-referrer' width={1405} height={1120} onError={(event) => handleImageError(event, heroImageFallback)} /></div>
       </div>
       <div className='trustbar'>{['153 fichas visuais', '12 módulos especializados', '6 bônus · 125 conteúdos', 'Biblioteca digital'].map((item) => <span key={item}><Check size={16} />{item}</span>)}</div>
     </header>
@@ -365,7 +356,7 @@ export function SalesPage({ pixelEnabled }: { pixelEnabled: boolean }) {
 
       <section className='section pale' id='previas'><div className='container'><Heading eyebrow='PRÉVIAS ILUSTRATIVAS' title='Conheça a organização visual das fichas.' sub='Deslize para ver detalhes e a proposta visual do PEDI360. As imagens ainda são do material anterior e precisam de substituição manual.' /></div><VideoPreviews captions={false} imageSizes='(max-width: 520px) 59vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /><VideoPreviews reverse captions={false} imageSizes='(max-width: 520px) 59vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /></section>
 
-      <section className='section darkSection' id='leitura'><div className='container'><Heading eyebrow='EXPERIÊNCIA DE LEITURA' title='Uma biblioteca visual para acompanhar sua rotina.' sub='O PEDI360 reúne recursos educacionais em formato digital, para acesso em celular, tablet ou computador.' /><div className='kit'><img className='kitReference' src={optimizedImageUrl(referenceKit, 1100)} srcSet={optimizedSrcSet(referenceKit, [320, 640, 1024, 1451])} sizes='min(1100px, calc(100vw - 48px))' alt='Mockup do material anterior; imagem pendente de atualização para o PEDI360' width={imageDimensions(referenceKit).width} height={imageDimensions(referenceKit).height} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, referenceKit)} /></div><div className='formats'>{formats.map((item) => <div key={item}><Check size={16} /> {item}</div>)}</div></div></section>
+      <section className='section darkSection' id='leitura'><div className='container'><Heading eyebrow='EXPERIÊNCIA DE LEITURA' title='Uma biblioteca visual para acompanhar sua rotina.' sub='O PEDI360 reúne recursos educacionais em formato digital, para acesso em celular, tablet ou computador.' /><div className='kit'><img className='kitReference' src={optimizedImageUrl(referenceKit, 1100)} srcSet={optimizedSrcSet(referenceKit, [320, 640, 1024, 1451])} sizes='min(1100px, calc(100vw - 48px))' alt='Mockup do PEDI360 com os módulos e bônus incluídos no plano completo.' width={imageDimensions(referenceKit).width} height={imageDimensions(referenceKit).height} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, referenceKit)} /></div><div className='formats'>{formats.map((item) => <div key={item}><Check size={16} /> {item}</div>)}</div></div></section>
 
       <section className='section pale' id='bonus'><div className='container'><Heading eyebrow='MATERIAIS COMPLEMENTARES' title='E você não recebe apenas as 153 fichas...' sub='No plano completo do PEDI360, você também recebe seis materiais complementares, totalizando mais 125 conteúdos educacionais.' /><div className='bonuses'>{bonuses.map(([shortName, title, description, count], i) => <article className='bonus' key={shortName}><div className='bonusArt'><img src={optimizedImageUrl(referenceBonuses[i], 720)} srcSet={optimizedSrcSet(referenceBonuses[i], [320, 640, 840])} sizes='(max-width: 560px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 66px) / 2), (max-width: 900px) calc((100vw - 84px) / 3), (max-width: 2174px) calc((69vw - 60px) / 3), 480px' alt={'Imagem do material anterior, pendente de substituição manual: ' + title} width={imageDimensions(referenceBonuses[i]).width} height={imageDimensions(referenceBonuses[i]).height} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, referenceBonuses[i])} /><span>BÔNUS {String(i + 1).padStart(2, '0')}</span></div><div className='bonusText'><h3>{title}</h3><p><strong>{shortName} · {formatCount(count)} conteúdos incluídos.</strong><br />{description}</p></div></article>)}</div><p className='scopeNote'>125 conteúdos adicionais em seis bônus. Com as 153 fichas visuais, o plano completo reúne 278 unidades de conteúdo educacional.</p></div></section>
 
@@ -374,7 +365,7 @@ export function SalesPage({ pixelEnabled }: { pixelEnabled: boolean }) {
       <FeedbackConversations />
 
       <section className='section' id='planos' ref={plansRef}><div className='container'><Heading eyebrow='PLANOS' title='Escolha seu plano e comece uma nova experiência de estudos em Pediatria.' sub='Acesso digital com pagamento único, sem mensalidades.' /><p className='checkoutNote'>Escolha um plano para continuar ao checkout correspondente da Cash Engine Pro.</p><div className='plans'>
-        <article className='plan featured'><div className='popular'>MELHOR CUSTO-BENEFÍCIO</div><div className='planProduct'><img src={optimizedImageUrl(heroImageSource, 1100)} srcSet={optimizedSrcSet(heroImageSource, [320, 640, 1024, 1451])} sizes='(max-width: 560px) min(370px, calc(100vw - 142px)), 370px' alt='Mockup anterior do plano completo; imagem pendente de substituição manual pelo PEDI360.' width={1451} height={1084} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, heroImageFallback)} /></div><span className='planLabel'>PLANO COMPLETO</span><h3>PEDI360 Completo</h3><p>153 fichas visuais, 12 módulos especializados e seis bônus complementares.</p><p>Investimento</p><div className='price'><small>R$</small> {formatPrice(offerConfig.prices.pro)}</div><p>pagamento único</p><div className='planDivider' /><ul>{proFeatures.map((item) => <li key={item}><Check /> {item}</li>)}</ul>{isLive ? <button className='button green' onClick={() => startCheckout('pro')}>QUERO MEU ACESSO COMPLETO ↓</button> : <button disabled className='button pending'>Checkout inativo</button>}<p className='checkoutNote'>Garantia de 7 dias, conforme a política de reembolso.</p></article>
+        <article className='plan featured'><div className='popular'>MELHOR CUSTO-BENEFÍCIO</div><div className='planProduct'><img src={optimizedImageUrl(heroImageSource, 1100)} srcSet={optimizedSrcSet(heroImageSource, [320, 640, 1024, 1451])} sizes='(max-width: 560px) min(370px, calc(100vw - 142px)), 370px' alt='Mockup do plano completo PEDI360 com 153 fichas visuais, 12 módulos e seis bônus.' width={1405} height={1120} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, heroImageFallback)} /></div><span className='planLabel'>PLANO COMPLETO</span><h3>PEDI360 Completo</h3><p>153 fichas visuais, 12 módulos especializados e seis bônus complementares.</p><p>Investimento</p><div className='price'><small>R$</small> {formatPrice(offerConfig.prices.pro)}</div><p>pagamento único</p><div className='planDivider' /><ul>{proFeatures.map((item) => <li key={item}><Check /> {item}</li>)}</ul>{isLive ? <button className='button green' onClick={() => startCheckout('pro')}>QUERO MEU ACESSO COMPLETO ↓</button> : <button disabled className='button pending'>Checkout inativo</button>}<p className='checkoutNote'>Garantia de 7 dias, conforme a política de reembolso.</p></article>
         <article className='plan'><div className='planProduct basicProduct'><img className='basicProductImage' src={optimizedImageUrl('https://i.imgur.com/J2jotYa.webp', 768)} srcSet={optimizedSrcSet('https://i.imgur.com/J2jotYa.webp', [320, 640, 1024, 1536])} sizes='(max-width: 560px) calc(100vw - 142px), 326px' alt='Mockup anterior do plano básico; imagem pendente de substituição manual pelo PEDI360.' width={1536} height={1024} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, 'https://i.imgur.com/J2jotYa.webp')} /></div><span className='planLabel'>PLANO DE ENTRADA</span><h3>PEDI Start</h3><p>30 fichas visuais para começar pela avaliação inicial e por temas respiratórios.</p><p>Investimento</p><div className='price'><small>R$</small> {formatPrice(offerConfig.prices.start)}</div><p>pagamento único</p><div className='planDivider' /><ul>{startFeatures.map((item) => <li key={item}><Check /> {item}</li>)}</ul><div className='planDivider' /><p><strong>Este plano não inclui:</strong> a biblioteca completa de 153 fichas, os 12 módulos e os seis bônus.</p>{isLive ? <button className='button green' onClick={() => startCheckout('start')}>QUERO O PLANO BÁSICO</button> : <button disabled className='button pending'>Checkout inativo</button>}</article>
       </div><p className='checkoutNote'>A finalização da compra acontece no checkout correspondente da Cash Engine Pro.</p><div className='guarantee'><img className='guaranteeSeal' src={optimizedImageUrl('https://i.imgur.com/HDlmNSv.webp', 512)} srcSet={optimizedSrcSet('https://i.imgur.com/HDlmNSv.webp', [320, 640, 1024, 1254])} sizes='58px' alt='Selo de garantia de 7 dias' width={1254} height={1254} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, 'https://i.imgur.com/HDlmNSv.webp')} /><div><h3>Garantia de 7 dias</h3><p>A oferta conta com garantia de 7 dias, conforme a política de reembolso.</p></div></div></div></section>
 
