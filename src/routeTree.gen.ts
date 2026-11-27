@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CardioatlasproRouteImport } from './routes/cardioatlaspro'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CardioatlasproRoute = CardioatlasproRouteImport.update({
+  id: '/cardioatlaspro',
+  path: '/cardioatlaspro',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cardioatlaspro': typeof CardioatlasproRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cardioatlaspro': typeof CardioatlasproRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cardioatlaspro': typeof CardioatlasproRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/cardioatlaspro'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/cardioatlaspro'
+  id: '__root__' | '/' | '/cardioatlaspro'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CardioatlasproRoute: typeof CardioatlasproRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cardioatlaspro': {
+      id: '/cardioatlaspro'
+      path: '/cardioatlaspro'
+      fullPath: '/cardioatlaspro'
+      preLoaderRoute: typeof CardioatlasproRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CardioatlasproRoute: CardioatlasproRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
