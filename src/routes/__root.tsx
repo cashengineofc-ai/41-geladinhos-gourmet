@@ -82,11 +82,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CARDIO ATLAS PRO | Cardiologia visual, organizada para estudar" },
-      { name: "description", content: "CARDIO ATLAS PRO: biblioteca digital de Cardiologia com 150 fichas visuais em 12 módulos e cinco materiais complementares." },
-      { name: "author", content: "CARDIO ATLAS PRO" },
-      { property: "og:title", content: "CARDIO ATLAS PRO | Cardiologia visual, organizada para estudar" },
-      { property: "og:description", content: "CARDIO ATLAS PRO: biblioteca digital de Cardiologia com 150 fichas visuais em 12 módulos e cinco materiais complementares." },
+      { title: "PEDI360 | Sistema visual de urgências pediátricas" },
+      { name: "description", content: "PEDI360: biblioteca digital com 153 fichas visuais, 12 módulos e seis bônus sobre urgências pediátricas." },
+      { name: "author", content: "PEDI360" },
+      { property: "og:title", content: "PEDI360 | Sistema visual de urgências pediátricas" },
+      { property: "og:description", content: "PEDI360: biblioteca digital com 153 fichas visuais, 12 módulos e seis bônus sobre urgências pediátricas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
 
