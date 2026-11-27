@@ -9,6 +9,8 @@ import { Activity, BookOpen, Check, ChevronDown, ClipboardCheck, FileText, Heart
 
 const heroImageSource = '/pedi360-main.webp';
 const heroImageFallback = '/pedi360-main.webp';
+const startImageSource = '/pedi-start.webp';
+const startImageFallback = '/pedi-start.webp';
 
 type ResponsiveImageCandidate = { url: string; width: number };
 type ImgurImageProfile = {
@@ -37,16 +39,6 @@ const portrait1060Profile: ImgurImageProfile = {
     { suffix: '', width: 1060 },
   ],
 };
-const productProfile: ImgurImageProfile = {
-  width: 1536,
-  height: 1024,
-  variants: [
-    { suffix: 'm', width: 320 },
-    { suffix: 'l', width: 640 },
-    { suffix: 'h', width: 1024 },
-    { suffix: '', width: 1536 },
-  ],
-};
 const squareProfile: ImgurImageProfile = {
   width: 1254,
   height: 1254,
@@ -70,7 +62,6 @@ const imgurImageProfiles: Record<string, ImgurImageProfile> = {
   '1rCH3U0': portrait1060Profile,
   wFn3if7: portrait1060Profile,
   bRsWo05: portrait1060Profile,
-  J2jotYa: productProfile,
   HDlmNSv: squareProfile,
 };
 
@@ -366,7 +357,7 @@ export function SalesPage({ pixelEnabled }: { pixelEnabled: boolean }) {
 
       <section className='section' id='planos' ref={plansRef}><div className='container'><Heading eyebrow='PLANOS' title='Escolha seu plano e comece uma nova experiência de estudos em Pediatria.' sub='Acesso digital com pagamento único, sem mensalidades.' /><p className='checkoutNote'>Escolha um plano para continuar ao checkout correspondente da Cash Engine Pro.</p><div className='plans'>
         <article className='plan featured'><div className='popular'>MELHOR CUSTO-BENEFÍCIO</div><div className='planProduct'><img src={optimizedImageUrl(heroImageSource, 1100)} srcSet={optimizedSrcSet(heroImageSource, [320, 640, 1024, 1451])} sizes='(max-width: 560px) min(370px, calc(100vw - 142px)), 370px' alt='Mockup do plano completo PEDI360 com 153 fichas visuais, 12 módulos e seis bônus.' width={1405} height={1120} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, heroImageFallback)} /></div><span className='planLabel'>PLANO COMPLETO</span><h3>PEDI360 Completo</h3><p>153 fichas visuais, 12 módulos especializados e seis bônus complementares.</p><p>Investimento</p><div className='price'><small>R$</small> {formatPrice(offerConfig.prices.pro)}</div><p>pagamento único</p><div className='planDivider' /><ul>{proFeatures.map((item) => <li key={item}><Check /> {item}</li>)}</ul>{isLive ? <button className='button green' onClick={() => startCheckout('pro')}>QUERO MEU ACESSO COMPLETO ↓</button> : <button disabled className='button pending'>Checkout inativo</button>}<p className='checkoutNote'>Garantia de 7 dias, conforme a política de reembolso.</p></article>
-        <article className='plan'><div className='planProduct basicProduct'><img className='basicProductImage' src={optimizedImageUrl('https://i.imgur.com/J2jotYa.webp', 768)} srcSet={optimizedSrcSet('https://i.imgur.com/J2jotYa.webp', [320, 640, 1024, 1536])} sizes='(max-width: 560px) calc(100vw - 142px), 326px' alt='Mockup anterior do plano básico; imagem pendente de substituição manual pelo PEDI360.' width={1536} height={1024} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, 'https://i.imgur.com/J2jotYa.webp')} /></div><span className='planLabel'>PLANO DE ENTRADA</span><h3>PEDI Start</h3><p>30 fichas visuais para começar pela avaliação inicial e por temas respiratórios.</p><p>Investimento</p><div className='price'><small>R$</small> {formatPrice(offerConfig.prices.start)}</div><p>pagamento único</p><div className='planDivider' /><ul>{startFeatures.map((item) => <li key={item}><Check /> {item}</li>)}</ul><div className='planDivider' /><p><strong>Este plano não inclui:</strong> a biblioteca completa de 153 fichas, os 12 módulos e os seis bônus.</p>{isLive ? <button className='button green' onClick={() => startCheckout('start')}>QUERO O PLANO BÁSICO</button> : <button disabled className='button pending'>Checkout inativo</button>}</article>
+        <article className='plan'><div className='planProduct basicProduct'><img className='basicProductImage' src={optimizedImageUrl(startImageSource, 768)} srcSet={optimizedSrcSet(startImageSource, [320, 640, 1024, 1536])} sizes='(max-width: 560px) calc(100vw - 142px), 326px' alt='Mockup do plano PEDI Start com 30 fichas visuais e conteúdos essenciais de Pediatria.' width={1448} height={1086} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, startImageFallback)} /></div><span className='planLabel'>PLANO DE ENTRADA</span><h3>PEDI Start</h3><p>30 fichas visuais para começar pela avaliação inicial e por temas respiratórios.</p><p>Investimento</p><div className='price'><small>R$</small> {formatPrice(offerConfig.prices.start)}</div><p>pagamento único</p><div className='planDivider' /><ul>{startFeatures.map((item) => <li key={item}><Check /> {item}</li>)}</ul><div className='planDivider' /><p><strong>Este plano não inclui:</strong> a biblioteca completa de 153 fichas, os 12 módulos e os seis bônus.</p>{isLive ? <button className='button green' onClick={() => startCheckout('start')}>QUERO O PLANO BÁSICO</button> : <button disabled className='button pending'>Checkout inativo</button>}</article>
       </div><p className='checkoutNote'>A finalização da compra acontece no checkout correspondente da Cash Engine Pro.</p><div className='guarantee'><img className='guaranteeSeal' src={optimizedImageUrl('https://i.imgur.com/HDlmNSv.webp', 512)} srcSet={optimizedSrcSet('https://i.imgur.com/HDlmNSv.webp', [320, 640, 1024, 1254])} sizes='58px' alt='Selo de garantia de 7 dias' width={1254} height={1254} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, 'https://i.imgur.com/HDlmNSv.webp')} /><div><h3>Garantia de 7 dias</h3><p>A oferta conta com garantia de 7 dias, conforme a política de reembolso.</p></div></div></div></section>
 
       <section className='section pale' id='transparencia'><div className='container'><Heading eyebrow='INFORMAÇÕES IMPORTANTES' title='Conheça o escopo educacional do PEDI360.' sub='Confira a composição dos planos e confirme as condições da oferta antes da publicação comercial.' /><div className='formats'><div><Check size={16} /> Material educacional complementar</div><div><Check size={16} /> Condições comerciais a confirmar</div><div><Check size={16} /> Sem promessas de resultado clínico</div><div><Check size={16} /> Imagens antigas pendentes de substituição</div></div></div></section>
