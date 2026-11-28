@@ -666,14 +666,21 @@ img{
   display:block;
 }
 @media(max-width:600px){
-  .hero .heroVisual{overflow:hidden}
+  .hero .heroVisual{
+    width:100%;
+    max-width:100%;
+    margin:24px auto 18px;
+    overflow:visible;
+  }
   .hero .heroReference{
-    position:relative;
-    left:6%;
-    width:125%;
-    max-width:none;
-    margin-left:-12.5%;
-    margin-right:-12.5%;
+    position:static;
+    left:auto;
+    width:100%;
+    max-width:100%;
+    height:auto;
+    margin:0;
+    object-fit:contain;
+    object-position:center;
     animation:none;
   }
 }
