@@ -4,8 +4,8 @@
  */
 const runtime = import.meta.env as unknown as Record<string, string | undefined>;
 
-const startCheckout = "https://www.cashenginepro.com.br/checkout/6ad8bae4-7a8f-403e-a779-e029f0a10236";
-const proCheckout = "https://www.cashenginepro.com.br/checkout/bfbdf4ff-f212-48c2-93c2-f69e188c9199";
+const startCheckout = "https://www.cashenginepro.com.br/checkout/48f451b9-f4d4-4241-af8a-5f7510a8f088";
+const proCheckout = "https://www.cashenginepro.com.br/checkout/341e0680-4d78-4be6-97e0-fad217d9bb62";
 const supportEmail = runtime.VITE_CARDIO_SUPPORT_EMAIL?.trim() ?? "";
 const termsUrl = runtime.VITE_CARDIO_TERMS_URL?.trim() ?? "";
 const privacyUrl = runtime.VITE_CARDIO_PRIVACY_URL?.trim() ?? "";
