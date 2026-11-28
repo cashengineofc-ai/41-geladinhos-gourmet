@@ -17,16 +17,16 @@ type PixelWindow = Window & {
 };
 
 const PIXEL_PRODUCTION_ORIGIN = "https://pedi-360.lovable.app";
-const PIXEL_LANDING_PATH = "/anuncio";
+const PIXEL_LANDING_PATHS = new Set(["/anuncio", "/anuncios"]);
 
 /**
- * Only the top-level published advertising route may accept checkout actions.
+ * Only the top-level published advertising routes may accept checkout actions.
  * Lovable previews and editor frames always fail this origin/path check.
  */
 export function isProductionAdContextAllowed(): boolean {
   if (typeof window === "undefined") return false;
   if (window.location.origin !== PIXEL_PRODUCTION_ORIGIN) return false;
-  if (window.location.pathname !== PIXEL_LANDING_PATH) return false;
+  if (!PIXEL_LANDING_PATHS.has(window.location.pathname)) return false;
   if (window.self !== window.top) return false;
   return true;
 }
