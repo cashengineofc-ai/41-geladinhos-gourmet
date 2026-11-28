@@ -31,7 +31,7 @@ export function isProductionAdContextAllowed(): boolean {
   return true;
 }
 
-/** Keep pixel delivery disabled until a PEDI360 pixel ID is configured. */
+/** Pixel delivery requires explicit config and the exact top-level production ad route. */
 export function isMetaPixelContextAllowed(): boolean {
   if (!offerConfig.metaPixelEnabled || !offerConfig.metaPixelId) return false;
   return isProductionAdContextAllowed();
