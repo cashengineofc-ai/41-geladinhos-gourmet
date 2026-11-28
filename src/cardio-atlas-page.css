@@ -810,3 +810,35 @@ img{
 .site .fb-heading h2{color:var(--pedi-primary)}
 .site .fb-heading p{color:var(--pedi-text-secondary)}
 .site .fb-card{border-color:var(--pedi-border-light)}
+
+ 
+/* Mobile containment: prevent intrinsic flex width from clipping the hero image. */
+@media(max-width:600px){
+  .hero .heroVisual{
+    display:block;
+    width:min(100%,calc(100vw - 32px));
+    max-width:calc(100vw - 32px);
+    min-width:0;
+    height:auto;
+    min-height:0;
+    margin:24px auto 18px;
+    overflow:visible;
+  }
+  .hero .heroReference{
+    position:static;
+    left:auto;
+    display:block;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    height:auto;
+    margin:0 auto;
+    aspect-ratio:auto;
+    object-fit:contain;
+    object-position:center;
+    transform:none;
+    animation:none;
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+}
