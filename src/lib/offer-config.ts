@@ -20,7 +20,7 @@ export const offerConfig = Object.freeze({
   waitlistEndpoint: runtime.VITE_CARDIO_WAITLIST_ENDPOINT?.trim() ?? "",
   supportEmail,
   legalUrls: { terms: termsUrl, privacy: privacyUrl, refund: refundUrl },
-  metaPixelId: "2059482651425114",
-  // Enabled by default; sales-analytics.ts still restricts it to production origin/path and top-level pages.
-  metaPixelEnabled: true,
+  metaPixelId: "",
+  // Enable only after the user supplies the PEDI360 pixel ID.
+  metaPixelEnabled: false,
 });

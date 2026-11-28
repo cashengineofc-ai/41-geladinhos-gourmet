@@ -2,8 +2,8 @@ import { createFileRoute } from '@tanstack/react-router';
 import { FeedbackConversations } from '../components/feedback-conversations';
 import { offerConfig, type OfferPlanId } from '../lib/offer-config';
 import { referenceBonuses, referenceKit } from '../lib/cardiology-assets';
-import { initializeMetaPixel, isMetaPixelContextAllowed, readAttribution, trackMetaEvent } from '../lib/sales-analytics';
-import { useEffect, useRef, type SyntheticEvent } from 'react';
+import { initializeMetaPixel, isMetaPixelContextAllowed, isProductionAdContextAllowed, readAttribution, trackMetaEvent } from '../lib/sales-analytics';
+import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { Activity, BookOpen, Check, ChevronDown, ClipboardCheck, FileText, HeartPulse, Layers3, LockKeyhole, Monitor, Pill, ShieldCheck, Stethoscope, Zap, Heart, Waves, GitBranch, Siren, FlaskConical, BookMarked, CircleDot } from 'lucide-react';
 
 
@@ -112,7 +112,7 @@ export const Route = createFileRoute('/')({
   component: Index,
   head: () => ({
     links: [
-      { rel: 'canonical', href: 'https://cardioatlaspro.lovable.app/' },
+      { rel: 'canonical', href: 'https://pedi-360.lovable.app/' },
     ],
     meta: [
       { title: 'PEDI360 | Sistema visual de urgências pediátricas' },
@@ -126,7 +126,7 @@ export const Route = createFileRoute('/')({
         content: 'PEDI360: biblioteca digital com 153 fichas visuais, 12 módulos e seis bônus sobre urgências pediátricas.',
       },
       { property: 'og:type', content: 'website' },
-      { property: 'og:url', content: 'https://cardioatlaspro.lovable.app/' },
+      { property: 'og:url', content: 'https://pedi-360.lovable.app/' },
     ],
   }),
 });
@@ -243,13 +243,18 @@ function VideoPreviews({reverse=false,captions=true,imageSizes }:{reverse?:boole
   return <div className="marquee" aria-label="Imagens do material anterior, pendentes de atualização para o PEDI360"><div className={"track "+(reverse?"reverse":"")}>{[0,1].map(copy=><div className="trackGroup" key={copy} aria-hidden={copy===1}>{list.map(({id,index,src,width,height})=><div className="videoSample" key={id}><DeferredPreviewImage src={optimizedImageUrl(src,454)} srcSet={optimizedSrcSet(src,[320,480,720,840])} mobileSrcSet={imgurResponsiveCandidates(src).filter((candidate)=>candidate.width<=454).map(({url,width})=>`${url} ${width}w`).join(', ')} sizes={imageSizes} alt={"Imagem do material anterior, pendente de substituição manual "+(index+1)} width={width} height={height} onError={(event)=>handleImageError(event,src)}/>{captions&&<><small className="sampleCategory">IMAGEM ANTIGA</small><strong>Material anterior · {String(index+1).padStart(2,"0")}</strong></>}</div>)}</div>)}</div></div>
 }
 function Heading({eyebrow,title,sub}:{eyebrow:string;title:string;sub?:string}) {return <div className="heading"><span className="eyebrow"># {eyebrow}</span><h2>{title}</h2>{sub&&<p>{sub}</p>}</div>}
-function Index() { return <SalesPage pixelEnabled={false} />; }
+function Index() { return <SalesPage pixelEnabled={false} checkoutEnabled={false} />; }
 
-export function SalesPage({ pixelEnabled }: { pixelEnabled: boolean }) {
+export function SalesPage({ pixelEnabled, checkoutEnabled }: { pixelEnabled: boolean; checkoutEnabled: boolean }) {
   const plansRef = useRef<HTMLElement>(null);
   const pageViewTracked = useRef(false);
   const viewContentTracked = useRef(false);
   const isLive = offerConfig.mode === 'live';
+  const [productionAdContext, setProductionAdContext] = useState(false);
+
+  useEffect(() => {
+    setProductionAdContext(checkoutEnabled && isProductionAdContextAllowed());
+  }, [checkoutEnabled]);
 
   useEffect(() => {
     if (!pixelEnabled || !isMetaPixelContextAllowed() || !offerConfig.metaPixelId) return;
@@ -270,7 +275,7 @@ export function SalesPage({ pixelEnabled }: { pixelEnabled: boolean }) {
       if (!target || viewContentTracked.current) return;
       observer = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting && !viewContentTracked.current) {
-          trackMetaEvent('ViewContent', { content_name: 'CARDIO ATLAS PRO', content_type: 'product' });
+          trackMetaEvent('ViewContent', { content_name: 'PEDI360 Completo', content_type: 'product' });
           viewContentTracked.current = true;
           observer?.disconnect();
         }
@@ -295,7 +300,7 @@ export function SalesPage({ pixelEnabled }: { pixelEnabled: boolean }) {
 
   function startCheckout(plan: OfferPlanId) {
     const checkoutBase = offerConfig.checkoutUrls[plan];
-    if (!isLive || !checkoutBase) return;
+    if (!checkoutEnabled || !isProductionAdContextAllowed() || !isLive || !checkoutBase) return;
     const checkout = new URL(checkoutBase);
     for (const [key, value] of Object.entries(readAttribution())) {
       const alreadyPresent = [...checkout.searchParams.keys()].some((existingKey) => existingKey.toLowerCase() === key);
@@ -309,7 +314,7 @@ export function SalesPage({ pixelEnabled }: { pixelEnabled: boolean }) {
         pageViewTracked.current = true;
       }
       trackMetaEvent('InitiateCheckout', {
-        content_name: plan === 'start' ? 'CARDIO START' : 'CARDIO ATLAS PRO',
+        content_name: plan === 'start' ? 'PEDI Start' : 'PEDI360 Completo',
         content_type: 'product',
         content_ids: [plan],
         value: offerConfig.prices[plan],
@@ -357,8 +362,8 @@ export function SalesPage({ pixelEnabled }: { pixelEnabled: boolean }) {
       <FeedbackConversations />
 
       <section className='section' id='planos' ref={plansRef}><div className='container'><Heading eyebrow='PLANOS' title='Escolha seu plano e comece uma nova experiência de estudos em Pediatria.' sub='Acesso digital com pagamento único, sem mensalidades.' /><p className='checkoutNote'>Escolha um plano para continuar ao checkout correspondente da Cash Engine Pro.</p><div className='plans'>
-        <article className='plan featured'><div className='popular'>MELHOR CUSTO-BENEFÍCIO</div><div className='planProduct'><img src={optimizedImageUrl(heroImageSource, 1100)} srcSet={optimizedSrcSet(heroImageSource, [320, 640, 1024, 1451])} sizes='(max-width: 560px) min(370px, calc(100vw - 142px)), 370px' alt='Mockup do plano completo PEDI360 com 153 fichas visuais, 12 módulos e seis bônus.' width={1405} height={1120} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, heroImageFallback)} /></div><span className='planLabel'>PLANO COMPLETO</span><h3>PEDI360 Completo</h3><p>153 fichas visuais, 12 módulos especializados e seis bônus complementares.</p><p>Investimento</p><div className='price'><small>R$</small> {formatPrice(offerConfig.prices.pro)}</div><p>pagamento único</p><div className='planDivider' /><ul>{proFeatures.map((item) => <li key={item}><Check /> {item}</li>)}</ul>{isLive ? <button className='button green' onClick={() => startCheckout('pro')}>QUERO MEU ACESSO COMPLETO ↓</button> : <button disabled className='button pending'>Checkout inativo</button>}<p className='checkoutNote'>Garantia de 7 dias, conforme a política de reembolso.</p></article>
-        <article className='plan'><div className='planProduct basicProduct'><img className='basicProductImage' src={optimizedImageUrl(startImageSource, 768)} srcSet={optimizedSrcSet(startImageSource, [320, 640, 1024, 1536])} sizes='(max-width: 560px) calc(100vw - 142px), 326px' alt='Mockup do plano PEDI Start com 30 fichas visuais e conteúdos essenciais de Pediatria.' width={1448} height={1086} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, startImageFallback)} /></div><span className='planLabel'>PLANO DE ENTRADA</span><h3>PEDI Start</h3><p>30 fichas visuais para começar pela avaliação inicial e por temas respiratórios.</p><p>Investimento</p><div className='price'><small>R$</small> {formatPrice(offerConfig.prices.start)}</div><p>pagamento único</p><div className='planDivider' /><ul>{startFeatures.map((item) => <li key={item}><Check /> {item}</li>)}</ul><div className='planDivider' /><p><strong>Este plano não inclui:</strong> a biblioteca completa de 153 fichas, os 12 módulos e os seis bônus.</p>{isLive ? <button className='button green' onClick={() => startCheckout('start')}>QUERO O PLANO BÁSICO</button> : <button disabled className='button pending'>Checkout inativo</button>}</article>
+        <article className='plan featured'><div className='popular'>MELHOR CUSTO-BENEFÍCIO</div><div className='planProduct'><img src={optimizedImageUrl(heroImageSource, 1100)} srcSet={optimizedSrcSet(heroImageSource, [320, 640, 1024, 1451])} sizes='(max-width: 560px) min(370px, calc(100vw - 142px)), 370px' alt='Mockup do plano completo PEDI360 com 153 fichas visuais, 12 módulos e seis bônus.' width={1405} height={1120} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, heroImageFallback)} /></div><span className='planLabel'>PLANO COMPLETO</span><h3>PEDI360 Completo</h3><p>153 fichas visuais, 12 módulos especializados e seis bônus complementares.</p><p>Investimento</p><div className='price'><small>R$</small> {formatPrice(offerConfig.prices.pro)}</div><p>pagamento único</p><div className='planDivider' /><ul>{proFeatures.map((item) => <li key={item}><Check /> {item}</li>)}</ul>{isLive ? <button disabled={!productionAdContext} className='button green' onClick={() => startCheckout('pro')}>QUERO MEU ACESSO COMPLETO ↓</button> : <button disabled className='button pending'>Checkout inativo</button>}<p className='checkoutNote'>Garantia de 7 dias, conforme a política de reembolso.</p></article>
+        <article className='plan'><div className='planProduct basicProduct'><img className='basicProductImage' src={optimizedImageUrl(startImageSource, 768)} srcSet={optimizedSrcSet(startImageSource, [320, 640, 1024, 1536])} sizes='(max-width: 560px) calc(100vw - 142px), 326px' alt='Mockup do plano PEDI Start com 30 fichas visuais e conteúdos essenciais de Pediatria.' width={1448} height={1086} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, startImageFallback)} /></div><span className='planLabel'>PLANO DE ENTRADA</span><h3>PEDI Start</h3><p>30 fichas visuais para começar pela avaliação inicial e por temas respiratórios.</p><p>Investimento</p><div className='price'><small>R$</small> {formatPrice(offerConfig.prices.start)}</div><p>pagamento único</p><div className='planDivider' /><ul>{startFeatures.map((item) => <li key={item}><Check /> {item}</li>)}</ul><div className='planDivider' /><p><strong>Este plano não inclui:</strong> a biblioteca completa de 153 fichas, os 12 módulos e os seis bônus.</p>{isLive ? <button disabled={!productionAdContext} className='button green' onClick={() => startCheckout('start')}>QUERO O PLANO BÁSICO</button> : <button disabled className='button pending'>Checkout inativo</button>}</article>
       </div><p className='checkoutNote'>A finalização da compra acontece no checkout correspondente da Cash Engine Pro.</p><div className='guarantee'><img className='guaranteeSeal' src={optimizedImageUrl('https://i.imgur.com/HDlmNSv.webp', 512)} srcSet={optimizedSrcSet('https://i.imgur.com/HDlmNSv.webp', [320, 640, 1024, 1254])} sizes='58px' alt='Selo de garantia de 7 dias' width={1254} height={1254} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, 'https://i.imgur.com/HDlmNSv.webp')} /><div><h3>Garantia de 7 dias</h3><p>A oferta conta com garantia de 7 dias, conforme a política de reembolso.</p></div></div></div></section>
 
       <section className='section pale' id='transparencia'><div className='container'><Heading eyebrow='INFORMAÇÕES IMPORTANTES' title='Conheça o escopo educacional do PEDI360.' sub='Confira a composição dos planos e confirme as condições da oferta antes da publicação comercial.' /><div className='formats'><div><Check size={16} /> Material educacional complementar</div><div><Check size={16} /> Condições comerciais a confirmar</div><div><Check size={16} /> Sem promessas de resultado clínico</div><div><Check size={16} /> Imagens antigas pendentes de substituição</div></div></div></section>

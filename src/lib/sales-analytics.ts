@@ -13,23 +13,28 @@ type PixelPayload = Record<string, string | number | string[]>;
 type PixelWindow = Window & {
   fbq?: PixelFunction;
   _fbq?: PixelFunction;
-  __cardioAtlasInitializedPixels?: Set<string>;
+  __pedi360InitializedPixels?: Set<string>;
 };
 
-const PIXEL_PRODUCTION_ORIGIN = "https://cardioatlaspro.lovable.app";
-const PIXEL_LANDING_PATH = "/cardioatlaspro";
+const PIXEL_PRODUCTION_ORIGIN = "https://pedi-360.lovable.app";
+const PIXEL_LANDING_PATH = "/anuncio";
 
 /**
- * Fail closed: the pixel is allowed only on the exact production origin and
- * target path, and never inside a preview/editor frame.
+ * Only the top-level published advertising route may accept checkout actions.
+ * Lovable previews and editor frames always fail this origin/path check.
  */
-export function isMetaPixelContextAllowed(): boolean {
+export function isProductionAdContextAllowed(): boolean {
   if (typeof window === "undefined") return false;
-  if (!offerConfig.metaPixelEnabled || !offerConfig.metaPixelId) return false;
   if (window.location.origin !== PIXEL_PRODUCTION_ORIGIN) return false;
   if (window.location.pathname !== PIXEL_LANDING_PATH) return false;
   if (window.self !== window.top) return false;
   return true;
+}
+
+/** Keep pixel delivery disabled until a PEDI360 pixel ID is configured. */
+export function isMetaPixelContextAllowed(): boolean {
+  if (!offerConfig.metaPixelEnabled || !offerConfig.metaPixelId) return false;
+  return isProductionAdContextAllowed();
 }
 
 export function initializeMetaPixel(pixelId: string) {
@@ -46,18 +51,18 @@ export function initializeMetaPixel(pixelId: string) {
     host.fbq = fbq;
     host._fbq = fbq;
 
-    if (!document.querySelector('script[data-cardio-meta-pixel="true"]')) {
+    if (!document.querySelector('script[data-pedi360-meta-pixel="true"]')) {
       const script = document.createElement("script");
       script.async = true;
       script.src = "https://connect.facebook.net/en_US/fbevents.js";
-      script.dataset.cardioMetaPixel = "true";
+      script.dataset.pedi360MetaPixel = "true";
       document.head.appendChild(script);
     }
   }
 
   const fbq = host.fbq;
   if (!fbq) return;
-  const initializedPixels = host.__cardioAtlasInitializedPixels ??= new Set<string>();
+  const initializedPixels = host.__pedi360InitializedPixels ??= new Set<string>();
   if (!initializedPixels.has(pixelId)) {
     fbq("init", pixelId);
     initializedPixels.add(pixelId);
