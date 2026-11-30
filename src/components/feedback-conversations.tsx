@@ -1,26 +1,23 @@
 import { useState } from "react";
 
 const feedbackImages = [
-  { id: "feedback-1", src: "https://i.imgur.com/yxQuxsK.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
-  { id: "feedback-2", src: "https://i.imgur.com/7H1VGmG.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
-  { id: "feedback-3", src: "https://i.imgur.com/eG631mo.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
-  { id: "feedback-4", src: "https://i.imgur.com/7RzROOs.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
-  { id: "feedback-5", src: "https://i.imgur.com/Aciiqeq.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
-  { id: "feedback-6", src: "https://i.imgur.com/hDlqxxl.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
-  { id: "feedback-7", src: "https://i.imgur.com/PYzsiIp.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
-  { id: "feedback-8", src: "https://i.imgur.com/N268mvh.png", alt: "Imagem de feedback da oferta anterior, pendente de revisão manual" },
+  { id: "whatsapp-thiago", src: "/feedbacks/whatsapp-thiago.webp", alt: "Conversa no WhatsApp com Dr. Thiago Lima sobre agilidade na rotina de plantões" },
+  { id: "whatsapp-camila", src: "/feedbacks/whatsapp-camila.webp", alt: "Conversa no WhatsApp com Camila Andrade sobre algoritmos de emergência" },
+  { id: "whatsapp-rafael", src: "/feedbacks/whatsapp-rafael.webp", alt: "Conversa no WhatsApp com Dr. Rafael Menezes sobre mapas visuais para revisão" },
+  { id: "whatsapp-gabriel", src: "/feedbacks/whatsapp-gabriel.webp", alt: "Conversa no WhatsApp com Gabriel Nunes sobre organização e revisão do conteúdo" },
+  { id: "whatsapp-paula", src: "/feedbacks/whatsapp-paula.webp", alt: "Conversa no WhatsApp com Dra. Paula Rocha sobre praticidade na rotina clínica" },
+  { id: "instagram-henrique", src: "/feedbacks/instagram-henrique.webp", alt: "Mensagem de Dr. Henrique Almeida sobre praticidade nos plantões" },
+  { id: "instagram-renata", src: "/feedbacks/instagram-renata.webp", alt: "Mensagem de Dra. Renata Carvalho sobre praticidade e economia de tempo" },
+  { id: "instagram-gustavo", src: "/feedbacks/instagram-gustavo.webp", alt: "Mensagem de Gustavo Rocha sobre design e revisão do material" },
+  { id: "instagram-eduardo", src: "/feedbacks/instagram-eduardo.webp", alt: "Mensagem de Dr. Eduardo Vasconcelos sobre mapas de revisão" },
+  { id: "instagram-fernanda", src: "/feedbacks/instagram-fernanda.webp", alt: "Mensagem de Fernanda Pires sobre algoritmos de emergência na residência" },
 ] as const;
-
-const thumbnailUrl = (src: string, size: "m" | "l") =>
-  src.replace(".png", `${size}.png`);
 
 export function FeedbackConversations() {
   const [touchPaused, setTouchPaused] = useState(false);
 
-  const renderCards = (isCopy = false) => feedbackImages.map((feedback) => {
-    const medium = thumbnailUrl(feedback.src, "m");
-    const large = thumbnailUrl(feedback.src, "l");
-    return <article className="fb-card" key={feedback.id}>
+  const renderCards = (isCopy = false) => feedbackImages.map((feedback) => (
+    <article className="fb-card" key={feedback.id}>
       <a
         className="fb-image-link"
         href={feedback.src}
@@ -30,26 +27,24 @@ export function FeedbackConversations() {
         tabIndex={isCopy ? -1 : undefined}
       >
         <img
-          src={large}
-          srcSet={`${medium} 320w, ${large} 640w`}
-          sizes="(max-width: 480px) 78vw, (max-width: 900px) 42vw, 330px"
+          src={feedback.src}
           alt={isCopy ? "" : feedback.alt}
           loading="lazy"
           decoding="async"
-          width="400"
-          height="300"
+          width="941"
+          height="1672"
         />
       </a>
-    </article>;
-  });
+    </article>
+  ));
 
-  return <section className="feedback-conversations" id="depoimentos" aria-label="Conteúdo do PEDI360 e imagens pendentes de revisão manual">
+  return <section className="feedback-conversations" id="depoimentos" aria-label="Depoimentos sobre o material de estudo PEDI360">
     <style>{styles}</style>
     <div className="fb-inner">
       <header className="fb-heading">
         <span className="fb-eyebrow"># PEDI360</span>
         <h2>Conheça uma nova experiência de aprendizagem visual em Pediatria.</h2>
-        <p>Recursos de aprendizagem visual em Pediatria. Imagens antigas pendentes de revisão manual.</p>
+        <p>Relatos sobre organização visual, revisão e apoio à rotina de estudos e atendimento.</p>
       </header>
       <div
         className={`fb-marquee${touchPaused ? " is-touch-paused" : ""}`}
