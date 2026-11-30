@@ -149,7 +149,26 @@ function formatPrice(value: number) { return new Intl.NumberFormat('pt-BR', { mi
 
 function Marquee({reverse=false, start=0}:{reverse?:boolean;start?:number}) { const list=[...topics.slice(start),...topics.slice(0,start)]; return <div className="marquee" aria-label="Temas abordados no material"><div className={'track '+(reverse?'reverse':'')}>{[0,1].map(copy=><div className="trackGroup" key={copy} aria-hidden={copy===1}>{list.map((item,i)=><div className="sample" key={item}><div className="paper"><div className="paperHead"><HeartPulse size={17}/> PEDIATRIA <span>{String(i+1).padStart(2,'0')}</span></div><div className="paperTitle">{item}</div><div className="paperPulse"><Activity size={42}/></div><div className="paperLine"/><div className="paperLine short"/><div className="paperBlocks"><i/><i/><i/></div><div className="paperLine"/><div className="paperLine short"/><small>ILUSTRAÇÃO DE TEMA</small></div><strong>{item}</strong><span>Prévia ilustrativa</span></div>)}</div>)}</div></div> }
 // Seis materiais complementares PEDI360 exibidos na ordem dos bônus.
-const videoPreviews = referenceBonuses.map((src,index)=>({id:"pedi360-bonus-"+String(index+1).padStart(2,"0"),index,src,width:1024,height:853,title:bonuses[index][0]}));
+const videoPreviews = [
+  {id:"pedi-sample-01",index:0,src:"/pedi360-samples/pedi360-sample-01.webp",width:1055,height:1491,title:"Febre na criança"},
+  {id:"pedi-sample-02",index:1,src:"/pedi360-samples/pedi360-sample-02.webp",width:1086,height:1448,title:"Anatomia respiratória pediátrica"},
+  {id:"pedi-sample-03",index:2,src:"/pedi360-samples/pedi360-sample-03.webp",width:1055,height:1491,title:"Convulsão febril na infância"},
+  {id:"pedi-sample-04",index:3,src:"/pedi360-samples/pedi360-sample-04.webp",width:1054,height:1492,title:"Triângulo de avaliação pediátrica"},
+  {id:"pedi-sample-05",index:4,src:"/pedi360-samples/pedi360-sample-05.webp",width:1055,height:1491,title:"Choque pediátrico"},
+  {id:"pedi-sample-06",index:5,src:"/pedi360-samples/pedi360-sample-06.webp",width:1054,height:1492,title:"Triângulo de avaliação pediátrica"},
+  {id:"pedi-sample-07",index:6,src:"/pedi360-samples/pedi360-sample-07.webp",width:1055,height:1491,title:"Febre na criança"},
+  {id:"pedi-sample-08",index:7,src:"/pedi360-samples/pedi360-sample-08.webp",width:1055,height:1491,title:"Bronquiolite"},
+  {id:"pedi-sample-09",index:8,src:"/pedi360-samples/pedi360-sample-09.webp",width:1086,height:1448,title:"Convulsão febril na infância"},
+  {id:"pedi-sample-10",index:9,src:"/pedi360-samples/pedi360-sample-10.webp",width:1055,height:1491,title:"Choque pediátrico"},
+  {id:"pedi-sample-11",index:10,src:"/pedi360-samples/pedi360-sample-11.webp",width:1055,height:1491,title:"Anatomia respiratória pediátrica"},
+  {id:"pedi-sample-12",index:11,src:"/pedi360-samples/pedi360-sample-12.webp",width:1055,height:1491,title:"Desidratação pediátrica"},
+  {id:"pedi-sample-13",index:12,src:"/pedi360-samples/pedi360-sample-13.webp",width:1054,height:1492,title:"Convulsão febril na infância"},
+  {id:"pedi-sample-14",index:13,src:"/pedi360-samples/pedi360-sample-14.webp",width:1055,height:1491,title:"Comparativo de emergências respiratórias pediátricas"},
+  {id:"pedi-sample-15",index:14,src:"/pedi360-samples/pedi360-sample-15.webp",width:1055,height:1491,title:"Desidratação pediátrica"},
+  {id:"pedi-sample-16",index:15,src:"/pedi360-samples/pedi360-sample-16.webp",width:1055,height:1491,title:"Anatomia respiratória pediátrica"},
+  {id:"pedi-sample-17",index:16,src:"/pedi360-samples/pedi360-sample-17.webp",width:1055,height:1491,title:"Diagnóstico diferencial respiratório pediátrico"},
+  {id:"pedi-sample-18",index:17,src:"/pedi360-samples/pedi360-sample-18.webp",width:1086,height:1448,title:"Desidratação pediátrica"}
+];
 
 type DeferredPreviewImageProps = {
   src: string;
@@ -208,7 +227,7 @@ function DeferredPreviewImage({ src, srcSet, mobileSrcSet, sizes, alt, width, he
 
 function VideoPreviews({reverse=false,captions=true,imageSizes }:{reverse?:boolean;captions?:boolean;imageSizes:string}) {
   const list = reverse ? [...videoPreviews].reverse() : videoPreviews;
-  return <div className="marquee" aria-label="Demonstrações visuais dos bônus PEDI360"><div className={"track "+(reverse?"reverse":"")}>{[0,1].map(copy=><div className="trackGroup" key={copy} aria-hidden={copy===1}>{list.map(({id,index,src,width,height,title})=><div className="videoSample" key={id}><DeferredPreviewImage src={optimizedImageUrl(src,454)} srcSet={optimizedSrcSet(src,[320,480,720,840])} mobileSrcSet={imgurResponsiveCandidates(src).filter((candidate)=>candidate.width<=454).map(({url,width})=>`${url} ${width}w`).join(', ')} sizes={imageSizes} alt={"Prévia do Bônus "+String(index+1).padStart(2,"0")+": "+title+", material complementar do PEDI360."} width={width} height={height} onError={(event)=>handleImageError(event,src)}/>{captions&&<><small className="sampleCategory">BÔNUS {String(index+1).padStart(2,"0")}</small><strong>{title}</strong></>}</div>)}</div>)}</div></div>
+  return <div className="marquee" aria-label="Amostras internas do produto PEDI360"><div className={"track "+(reverse?"reverse":"")}>{[0,1].map(copy=><div className="trackGroup" key={copy} aria-hidden={copy===1}>{list.map(({id,index,src,width,height,title})=><div className="videoSample" key={id}><DeferredPreviewImage src={src} srcSet="" mobileSrcSet="" sizes={imageSizes} alt={"Amostra interna do PEDI360 "+String(index+1).padStart(2,"0")+": "+title+"."} width={width} height={height} onError={(event)=>handleImageError(event,src)}/>{captions&&<><small className="sampleCategory">AMOSTRA DO PRODUTO</small><strong>{title}</strong></>}</div>)}</div>)}</div></div>
 }
 function Heading({eyebrow,title,sub}:{eyebrow:string;title:string;sub?:string}) {return <div className="heading"><span className="eyebrow"># {eyebrow}</span><h2>{title}</h2>{sub&&<p>{sub}</p>}</div>}
 function Index() { return <SalesPage pixelEnabled={false} checkoutEnabled={false} />; }
@@ -311,7 +330,7 @@ export function SalesPage({ pixelEnabled, checkoutEnabled }: { pixelEnabled: boo
     </header>
 
     <main>
-      <section className='section pale' id='amostras'><div className='container'><Heading eyebrow='AMOSTRAS VISUAIS' title='Imagine revisar Pediatria inteira assim.' sub='Explore uma nova maneira de visualizar os principais conhecimentos de urgências e emergências pediátricas.' /></div><VideoPreviews imageSizes='(max-width: 520px) 72vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /><p className='sampleNote'>Prévia visual dos seis bônus incluídos no PEDI360 Completo.</p></section>
+      <section className='section pale' id='amostras'><div className='container'><Heading eyebrow='AMOSTRAS VISUAIS' title='Imagine revisar Pediatria inteira assim.' sub='Explore uma nova maneira de visualizar os principais conhecimentos de urgências e emergências pediátricas.' /></div><VideoPreviews imageSizes='(max-width: 520px) 72vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /><p className='sampleNote'>18 páginas internas do material PEDI360, na ordem recebida.</p></section>
 
       <section className='section darkSection' id='metodo'><div className='container'><Heading eyebrow='MÉTODO PEDI360' title='Visualize. Compreenda. Conecte. Revise.' sub='Uma metodologia para percorrer os conteúdos de Pediatria por diferentes ângulos.' /><div className='formats'>{[['Visualizar', 'Mapas, ilustrações e esquemas'], ['Compreender', 'Explicações e comparações'], ['Conectar', 'Relações entre assuntos'], ['Revisar', 'Materiais para retomada']].map(([title, detail]) => <div key={title}><Check size={16} /> <strong>{title}:</strong> {detail}</div>)}</div></div></section>
 
@@ -319,7 +338,7 @@ export function SalesPage({ pixelEnabled, checkoutEnabled }: { pixelEnabled: boo
 
       <section className='section pale' id='integracao'><div className='container'><Heading eyebrow='UMA BIBLIOTECA INTEGRADA' title='Não são apenas resumos. É uma biblioteca visual de Pediatria.' sub='O PEDI360 reúne recursos visuais para complementar sua rotina de estudos e apoiar a revisão dos principais conteúdos pediátricos.' /><div className='audience'><article><BookOpen aria-hidden='true' /><h3>Quando os materiais ficam dispersos</h3><ul><li>Aulas, livros, arquivos e anotações espalhados</li><li>Assuntos organizados em diferentes fontes</li><li>Revisões sem uma sequência comum</li></ul></article><article><HeartPulse aria-hidden='true' /><h3>Com a proposta PEDI360</h3><ul><li>Organização por módulos temáticos</li><li>Fichas, tabelas e esquemas visuais</li><li>Recursos que conectam diferentes temas</li></ul></article></div><p className='scopeNote'>O PEDI360 foi pensado para complementar sua rotina de estudos, junto das fontes acadêmicas que você já utiliza.</p></div></section>
 
-      <section className='section pale' id='previas'><div className='container'><Heading eyebrow='PRÉVIAS ILUSTRATIVAS' title='Conheça os materiais complementares do PEDI360.' sub='Deslize para conferir os seis bônus visuais incluídos no plano completo.' /></div><VideoPreviews captions={false} imageSizes='(max-width: 520px) 59vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /><VideoPreviews reverse captions={false} imageSizes='(max-width: 520px) 59vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /></section>
+      <section className='section pale' id='previas'><div className='container'><Heading eyebrow='PÁGINAS INTERNAS' title='Veja o PEDI360 por dentro.' sub='Amostras das fichas, mapas visuais e comparativos incluídos no material.' /></div><VideoPreviews captions={false} imageSizes='(max-width: 520px) 59vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /><VideoPreviews reverse captions={false} imageSizes='(max-width: 520px) 59vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /></section>
 
       <section className='section darkSection' id='leitura'><div className='container'><Heading eyebrow='EXPERIÊNCIA DE LEITURA' title='Uma biblioteca visual para acompanhar sua rotina.' sub='O PEDI360 reúne recursos educacionais em formato digital, para acesso em celular, tablet ou computador.' /><div className='kit'><img className='kitReference' src={optimizedImageUrl(referenceKit, 1100)} srcSet={optimizedSrcSet(referenceKit, [320, 640, 1024, 1451])} sizes='min(1100px, calc(100vw - 48px))' alt='Mockup do PEDI360 com os módulos e bônus incluídos no plano completo.' width={imageDimensions(referenceKit).width} height={imageDimensions(referenceKit).height} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, referenceKit)} /></div><div className='formats'>{formats.map((item) => <div key={item}><Check size={16} /> {item}</div>)}</div></div></section>
 
