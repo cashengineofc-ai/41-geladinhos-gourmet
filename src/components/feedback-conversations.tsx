@@ -31,8 +31,8 @@ export function FeedbackConversations() {
           alt={isCopy ? "" : feedback.alt}
           loading="lazy"
           decoding="async"
-          width="941"
-          height="1672"
+          width="660"
+          height="1173"
         />
       </a>
     </article>
@@ -81,3 +81,4 @@ const styles = `
 @media(max-width:480px){.feedback-conversations{padding-inline:14px}.fb-group{gap:10px;padding-right:10px}.fb-card{flex-basis:78vw;border-radius:10px}}
 @media(prefers-reduced-motion:reduce){.fb-marquee{overflow-x:auto}.fb-track{animation:none;will-change:auto}}
 `;
+
