@@ -37,8 +37,9 @@ const imgurImageProfiles: Record<string, ImgurImageProfile> = {
 function responsiveImageCandidates(src: string): ResponsiveImageCandidate[] {
   if (src === heroImageSource) {
     return [
-      { url: '/pedi360-main-400.webp', width: 400 },
-      { url: '/pedi360-main-800.webp', width: 800 },
+      { url: '/pedi360-main-400-v1.webp', width: 400 },
+      { url: '/pedi360-main-665-v1.webp', width: 665 },
+      { url: '/pedi360-main-800-v1.webp', width: 800 },
       { url: src, width: 1405 },
     ];
   }

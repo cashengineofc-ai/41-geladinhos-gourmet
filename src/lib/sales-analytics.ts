@@ -52,11 +52,28 @@ export function initializeMetaPixel(pixelId: string) {
     host._fbq = fbq;
 
     if (!document.querySelector('script[data-pedi360-meta-pixel="true"]')) {
-      const script = document.createElement("script");
-      script.async = true;
-      script.src = "https://connect.facebook.net/en_US/fbevents.js";
-      script.dataset.pedi360MetaPixel = "true";
-      document.head.appendChild(script);
+      const loadMetaPixelScript = () => {
+        window.removeEventListener("pointerdown", loadMetaPixelScript);
+        window.removeEventListener("keydown", loadMetaPixelScript);
+        if (!isMetaPixelContextAllowed() || document.querySelector('script[data-pedi360-meta-pixel="true"]')) return;
+
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://connect.facebook.net/en_US/fbevents.js";
+        script.dataset.pedi360MetaPixel = "true";
+        document.head.appendChild(script);
+      };
+      const idleWindow = window as Window & {
+        requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      };
+
+      window.addEventListener("pointerdown", loadMetaPixelScript, { once: true, passive: true });
+      window.addEventListener("keydown", loadMetaPixelScript, { once: true });
+      if (typeof idleWindow.requestIdleCallback === "function") {
+        idleWindow.requestIdleCallback(loadMetaPixelScript, { timeout: 2500 });
+      } else {
+        window.setTimeout(loadMetaPixelScript, 1000);
+      }
     }
   }
 
