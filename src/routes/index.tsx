@@ -19,26 +19,6 @@ type ImgurImageProfile = {
   variants: Array<{ suffix: string; width: number }>;
 };
 
-const portrait1055Profile: ImgurImageProfile = {
-  width: 1055,
-  height: 1490,
-  variants: [
-    { suffix: 'm', width: 227 },
-    { suffix: 'l', width: 454 },
-    { suffix: 'h', width: 726 },
-    { suffix: '', width: 1055 },
-  ],
-};
-const portrait1060Profile: ImgurImageProfile = {
-  width: 1060,
-  height: 1484,
-  variants: [
-    { suffix: 'm', width: 229 },
-    { suffix: 'l', width: 458 },
-    { suffix: 'h', width: 732 },
-    { suffix: '', width: 1060 },
-  ],
-};
 const squareProfile: ImgurImageProfile = {
   width: 1254,
   height: 1254,
@@ -50,18 +30,6 @@ const squareProfile: ImgurImageProfile = {
   ],
 };
 const imgurImageProfiles: Record<string, ImgurImageProfile> = {
-  wJyO3iP: portrait1055Profile,
-  Vdmpgtk: portrait1055Profile,
-  '5pSZz0p': portrait1060Profile,
-  FMDm3jR: portrait1060Profile,
-  BGrfMsP: portrait1060Profile,
-  '3LJmtXB': portrait1060Profile,
-  fntCfUT: portrait1060Profile,
-  k9TWfjt: portrait1060Profile,
-  R6jpNQg: portrait1060Profile,
-  '1rCH3U0': portrait1060Profile,
-  wFn3if7: portrait1060Profile,
-  bRsWo05: portrait1060Profile,
   HDlmNSv: squareProfile,
 };
 
@@ -180,8 +148,8 @@ function formatCount(value: number) { return new Intl.NumberFormat('pt-BR').form
 function formatPrice(value: number) { return new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value); }
 
 function Marquee({reverse=false, start=0}:{reverse?:boolean;start?:number}) { const list=[...topics.slice(start),...topics.slice(0,start)]; return <div className="marquee" aria-label="Temas abordados no material"><div className={'track '+(reverse?'reverse':'')}>{[0,1].map(copy=><div className="trackGroup" key={copy} aria-hidden={copy===1}>{list.map((item,i)=><div className="sample" key={item}><div className="paper"><div className="paperHead"><HeartPulse size={17}/> PEDIATRIA <span>{String(i+1).padStart(2,'0')}</span></div><div className="paperTitle">{item}</div><div className="paperPulse"><Activity size={42}/></div><div className="paperLine"/><div className="paperLine short"/><div className="paperBlocks"><i/><i/><i/></div><div className="paperLine"/><div className="paperLine short"/><small>ILUSTRAÇÃO DE TEMA</small></div><strong>{item}</strong><span>Prévia ilustrativa</span></div>)}</div>)}</div></div> }
-// Imagens externas do Imgur, na ordem enviada. Nenhum conteúdo base64 no carrossel principal.
-const videoPreviews = ["wJyO3iP","Vdmpgtk","5pSZz0p","FMDm3jR","BGrfMsP","3LJmtXB","fntCfUT","k9TWfjt","R6jpNQg","1rCH3U0","wFn3if7","bRsWo05"].map((id,index)=>({id, index, src:"https://i.imgur.com/"+id+".webp", width:index<2?1055:1060, height:index<2?1490:1484}));
+// Seis materiais complementares PEDI360 exibidos na ordem dos bônus.
+const videoPreviews = referenceBonuses.map((src,index)=>({id:"pedi360-bonus-"+String(index+1).padStart(2,"0"),index,src,width:1024,height:853,title:bonuses[index][0]}));
 
 type DeferredPreviewImageProps = {
   src: string;
@@ -240,7 +208,7 @@ function DeferredPreviewImage({ src, srcSet, mobileSrcSet, sizes, alt, width, he
 
 function VideoPreviews({reverse=false,captions=true,imageSizes }:{reverse?:boolean;captions?:boolean;imageSizes:string}) {
   const list = reverse ? [...videoPreviews].reverse() : videoPreviews;
-  return <div className="marquee" aria-label="Imagens do material anterior, pendentes de atualização para o PEDI360"><div className={"track "+(reverse?"reverse":"")}>{[0,1].map(copy=><div className="trackGroup" key={copy} aria-hidden={copy===1}>{list.map(({id,index,src,width,height})=><div className="videoSample" key={id}><DeferredPreviewImage src={optimizedImageUrl(src,454)} srcSet={optimizedSrcSet(src,[320,480,720,840])} mobileSrcSet={imgurResponsiveCandidates(src).filter((candidate)=>candidate.width<=454).map(({url,width})=>`${url} ${width}w`).join(', ')} sizes={imageSizes} alt={"Imagem do material anterior, pendente de substituição manual "+(index+1)} width={width} height={height} onError={(event)=>handleImageError(event,src)}/>{captions&&<><small className="sampleCategory">IMAGEM ANTIGA</small><strong>Material anterior · {String(index+1).padStart(2,"0")}</strong></>}</div>)}</div>)}</div></div>
+  return <div className="marquee" aria-label="Demonstrações visuais dos bônus PEDI360"><div className={"track "+(reverse?"reverse":"")}>{[0,1].map(copy=><div className="trackGroup" key={copy} aria-hidden={copy===1}>{list.map(({id,index,src,width,height,title})=><div className="videoSample" key={id}><DeferredPreviewImage src={optimizedImageUrl(src,454)} srcSet={optimizedSrcSet(src,[320,480,720,840])} mobileSrcSet={imgurResponsiveCandidates(src).filter((candidate)=>candidate.width<=454).map(({url,width})=>`${url} ${width}w`).join(', ')} sizes={imageSizes} alt={"Prévia do Bônus "+String(index+1).padStart(2,"0")+": "+title+", material complementar do PEDI360."} width={width} height={height} onError={(event)=>handleImageError(event,src)}/>{captions&&<><small className="sampleCategory">BÔNUS {String(index+1).padStart(2,"0")}</small><strong>{title}</strong></>}</div>)}</div>)}</div></div>
 }
 function Heading({eyebrow,title,sub}:{eyebrow:string;title:string;sub?:string}) {return <div className="heading"><span className="eyebrow"># {eyebrow}</span><h2>{title}</h2>{sub&&<p>{sub}</p>}</div>}
 function Index() { return <SalesPage pixelEnabled={false} checkoutEnabled={false} />; }
@@ -343,7 +311,7 @@ export function SalesPage({ pixelEnabled, checkoutEnabled }: { pixelEnabled: boo
     </header>
 
     <main>
-      <section className='section pale' id='amostras'><div className='container'><Heading eyebrow='AMOSTRAS VISUAIS' title='Imagine revisar Pediatria inteira assim.' sub='Explore uma nova maneira de visualizar os principais conhecimentos de urgências e emergências pediátricas.' /></div><VideoPreviews imageSizes='(max-width: 520px) 72vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /><p className='sampleNote'>As imagens desta seção ainda pertencem ao material anterior e aguardam substituição manual.</p></section>
+      <section className='section pale' id='amostras'><div className='container'><Heading eyebrow='AMOSTRAS VISUAIS' title='Imagine revisar Pediatria inteira assim.' sub='Explore uma nova maneira de visualizar os principais conhecimentos de urgências e emergências pediátricas.' /></div><VideoPreviews imageSizes='(max-width: 520px) 72vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /><p className='sampleNote'>Prévia visual dos seis bônus incluídos no PEDI360 Completo.</p></section>
 
       <section className='section darkSection' id='metodo'><div className='container'><Heading eyebrow='MÉTODO PEDI360' title='Visualize. Compreenda. Conecte. Revise.' sub='Uma metodologia para percorrer os conteúdos de Pediatria por diferentes ângulos.' /><div className='formats'>{[['Visualizar', 'Mapas, ilustrações e esquemas'], ['Compreender', 'Explicações e comparações'], ['Conectar', 'Relações entre assuntos'], ['Revisar', 'Materiais para retomada']].map(([title, detail]) => <div key={title}><Check size={16} /> <strong>{title}:</strong> {detail}</div>)}</div></div></section>
 
@@ -351,7 +319,7 @@ export function SalesPage({ pixelEnabled, checkoutEnabled }: { pixelEnabled: boo
 
       <section className='section pale' id='integracao'><div className='container'><Heading eyebrow='UMA BIBLIOTECA INTEGRADA' title='Não são apenas resumos. É uma biblioteca visual de Pediatria.' sub='O PEDI360 reúne recursos visuais para complementar sua rotina de estudos e apoiar a revisão dos principais conteúdos pediátricos.' /><div className='audience'><article><BookOpen aria-hidden='true' /><h3>Quando os materiais ficam dispersos</h3><ul><li>Aulas, livros, arquivos e anotações espalhados</li><li>Assuntos organizados em diferentes fontes</li><li>Revisões sem uma sequência comum</li></ul></article><article><HeartPulse aria-hidden='true' /><h3>Com a proposta PEDI360</h3><ul><li>Organização por módulos temáticos</li><li>Fichas, tabelas e esquemas visuais</li><li>Recursos que conectam diferentes temas</li></ul></article></div><p className='scopeNote'>O PEDI360 foi pensado para complementar sua rotina de estudos, junto das fontes acadêmicas que você já utiliza.</p></div></section>
 
-      <section className='section pale' id='previas'><div className='container'><Heading eyebrow='PRÉVIAS ILUSTRATIVAS' title='Conheça a organização visual das fichas.' sub='Deslize para ver detalhes e a proposta visual do PEDI360. As imagens ainda são do material anterior e precisam de substituição manual.' /></div><VideoPreviews captions={false} imageSizes='(max-width: 520px) 59vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /><VideoPreviews reverse captions={false} imageSizes='(max-width: 520px) 59vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /></section>
+      <section className='section pale' id='previas'><div className='container'><Heading eyebrow='PRÉVIAS ILUSTRATIVAS' title='Conheça os materiais complementares do PEDI360.' sub='Deslize para conferir os seis bônus visuais incluídos no plano completo.' /></div><VideoPreviews captions={false} imageSizes='(max-width: 520px) 59vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /><VideoPreviews reverse captions={false} imageSizes='(max-width: 520px) 59vw, (max-width: 900px) 280px, min(420px, max(300px, 20vw))' /></section>
 
       <section className='section darkSection' id='leitura'><div className='container'><Heading eyebrow='EXPERIÊNCIA DE LEITURA' title='Uma biblioteca visual para acompanhar sua rotina.' sub='O PEDI360 reúne recursos educacionais em formato digital, para acesso em celular, tablet ou computador.' /><div className='kit'><img className='kitReference' src={optimizedImageUrl(referenceKit, 1100)} srcSet={optimizedSrcSet(referenceKit, [320, 640, 1024, 1451])} sizes='min(1100px, calc(100vw - 48px))' alt='Mockup do PEDI360 com os módulos e bônus incluídos no plano completo.' width={imageDimensions(referenceKit).width} height={imageDimensions(referenceKit).height} loading='lazy' fetchPriority='low' decoding='async' referrerPolicy='no-referrer' onError={(event) => handleImageError(event, referenceKit)} /></div><div className='formats'>{formats.map((item) => <div key={item}><Check size={16} /> {item}</div>)}</div></div></section>
 
