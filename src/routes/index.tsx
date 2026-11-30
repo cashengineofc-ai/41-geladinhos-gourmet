@@ -129,7 +129,7 @@ const formats = ['Biblioteca digital de aprendizagem visual', '12 módulos organ
 const faqItems: [string, string][] = [
   ['O que é o PEDI360?', 'Uma biblioteca digital de aprendizagem visual sobre urgências e emergências pediátricas.'],
   ['Para quem é o PEDI360?', 'Para médicos generalistas, plantonistas, pediatras, residentes e estudantes de Medicina.'],
-  ['O material é físico ou digital?', 'O PEDI360 é 100% digital. Os mockups exibidos na página ainda aguardam substituição manual.'],
+  ['O material é físico ou digital?', 'O PEDI360 é 100% digital.'],
   ['O PEDI360 substitui protocolos clínicos?', 'Não. É um material educacional complementar e não substitui diretrizes clínicas atualizadas, protocolos institucionais ou julgamento profissional.'],
   ['O que está incluído no plano completo?', 'São 153 fichas visuais, 12 módulos especializados e seis bônus com 125 conteúdos adicionais, totalizando 278 unidades educacionais.'],
   ['Qual a diferença entre os planos?', 'O PEDI Start inclui 30 fichas selecionadas sobre avaliação inicial e temas respiratórios. O PEDI360 Completo reúne as 153 fichas, os 12 módulos e seis bônus.'],
