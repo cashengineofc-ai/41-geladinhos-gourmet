@@ -1,0 +1,163 @@
+.pedilab-page {
+  --lab-ink: #083344;
+  --lab-teal: #0f766e;
+  --lab-accent: #14b8a6;
+  --lab-bright: #5eead4;
+  --lab-night: #04212f;
+  --lab-ice: #f0fdfa;
+  --lab-mint: #ccfbf1;
+  --lab-muted: #64748b;
+  min-height: 100vh;
+  color: var(--lab-ink);
+  background: var(--lab-ice);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.55;
+}
+.pedilab-page, .pedilab-page * { box-sizing: border-box; }
+.pedilab-page img { display: block; max-width: 100%; height: auto; }
+.pedilab-container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+.pedilab-page :focus-visible { outline: 3px solid var(--lab-bright); outline-offset: 3px; }
+.pedilab-topline { background: var(--lab-teal); color: #fff; }
+.pedilab-topline-inner { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 13px; font-weight: 750; }
+.pedilab-brand { display: inline-flex; align-items: center; gap: 8px; letter-spacing: .08em; }
+.pedilab-hero { color: #fff; background: radial-gradient(circle at 76% 34%, #0f766e 0, #083344 42%, #04212f 100%); padding: 56px 0 30px; }
+.pedilab-hero-grid { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr); align-items: center; gap: 36px; }
+.pedilab-kicker { margin: 0 0 12px; color: var(--lab-teal); font-size: 12px; font-weight: 850; letter-spacing: .13em; }
+.pedilab-hero .pedilab-kicker { color: var(--lab-bright); }
+.pedilab-hero h1 { margin: 0; font-size: clamp(34px, 4.3vw, 56px); line-height: 1.06; letter-spacing: -.035em; }
+.pedilab-hero h1 span { display: block; margin-top: 8px; color: var(--lab-bright); }
+.pedilab-lede { max-width: 560px; margin: 20px 0; color: #e6fffb; font-size: clamp(16px, 1.6vw, 19px); }
+.pedilab-product-name { display: grid; gap: 2px; margin: 22px 0; padding-left: 14px; border-left: 3px solid var(--lab-bright); }
+.pedilab-product-name strong { color: #fff; font-size: 20px; letter-spacing: .13em; }
+.pedilab-product-name span { color: #ccfbf1; font-size: 14px; }
+.pedilab-price-row { display: flex; align-items: baseline; gap: 12px; margin: 18px 0 8px; }
+.pedilab-price-row span { color: #ccfbf1; font-size: 14px; }
+.pedilab-price-row strong { color: var(--lab-bright); font-size: 34px; letter-spacing: -.03em; }
+.pedilab-actions { display: grid; justify-items: start; gap: 10px; margin-top: 8px; }
+.pedilab-primary-button { width: min(100%, 460px); min-height: 58px; padding: 14px 20px; border: 1px solid var(--lab-bright); border-radius: 14px; color: var(--lab-night); background: linear-gradient(100deg, var(--lab-accent), var(--lab-bright)); font: inherit; font-weight: 850; line-height: 1.25; text-align: center; box-shadow: 0 12px 28px #14b8a633; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+.pedilab-primary-button:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 16px 32px #14b8a655; }
+.pedilab-primary-button:disabled { color: #d5e9e6; border-color: #4b6f76; background: #335963; box-shadow: none; cursor: not-allowed; }
+.pedilab-action-note { max-width: 460px; margin: 0; color: #ccfbf1; font-size: 13px; }
+.pedilab-decline-button { max-width: 460px; padding: 4px 0; border: 0; color: #e6fffb; background: transparent; font: inherit; font-size: 14px; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pedilab-decline-button:hover { color: var(--lab-bright); }
+.pedilab-decline-message { max-width: 460px; margin: 0; padding: 10px 12px; border-radius: 10px; color: var(--lab-ink); background: #f0fdfa; font-size: 13px; }
+.pedilab-mockup { margin: 0; }
+.pedilab-mockup a { display: block; overflow: hidden; border: 1px solid #ccfbf166; border-radius: 18px; background: #fff; box-shadow: 0 24px 50px #001a2699; }
+.pedilab-mockup img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.pedilab-mockup figcaption { margin-top: 8px; color: #ccfbf1; font-size: 12px; text-align: center; }
+.pedilab-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
+.pedilab-stat-row div { display: flex; align-items: baseline; justify-content: center; gap: 9px; padding: 14px; border: 1px solid #ccfbf133; border-radius: 14px; background: #04212f55; }
+.pedilab-stat-row strong { color: var(--lab-bright); font-size: 24px; }
+.pedilab-stat-row span { color: #e6fffb; font-size: 13px; font-weight: 750; }
+.pedilab-section { padding: 68px 0; }
+.pedilab-section-light { background: #fff; }
+.pedilab-section-heading { max-width: 780px; margin: 0 auto 28px; text-align: center; }
+.pedilab-section-heading h2, .pedilab-guarantee h2, .pedilab-final-card h2 { margin: 0; color: var(--lab-ink); font-size: clamp(28px, 3.4vw, 42px); line-height: 1.13; letter-spacing: -.025em; }
+.pedilab-section-heading > p:last-child { max-width: 690px; margin: 12px auto 0; color: var(--lab-muted); font-size: 16px; }
+.pedilab-focus-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.pedilab-focus-card { min-height: 190px; padding: 20px; border: 1px solid #ccfbf1; border-radius: 16px; background: #f0fdfa; }
+.pedilab-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 13px; border-radius: 12px; color: var(--lab-teal); background: #ccfbf1; }
+.pedilab-focus-card h3, .pedilab-topic-card h3 { margin: 0 0 8px; color: var(--lab-ink); font-size: 17px; line-height: 1.25; }
+.pedilab-focus-card p, .pedilab-topic-card p { margin: 0; color: var(--lab-muted); font-size: 14px; }
+.pedilab-topics-section { background: linear-gradient(135deg, #04212f, #083344 60%, #0f766e); }
+.pedilab-topics-section .pedilab-section-heading h2 { color: #fff; }
+.pedilab-topics-section .pedilab-section-heading > p:last-child { color: #ccfbf1; }
+.pedilab-topic-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 14px; overflow-x: auto; padding: 4px 2px 16px; scroll-snap-type: x mandatory; }
+.pedilab-topic-card { min-height: 150px; padding: 19px; border: 1px solid #5eead477; border-radius: 15px; background: #ffffff0d; scroll-snap-align: start; }
+.pedilab-topic-card > span { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-bottom: 14px; border-radius: 50%; color: var(--lab-night); background: var(--lab-bright); font-size: 12px; font-weight: 850; }
+.pedilab-topic-card h3 { color: #fff; }
+.pedilab-topic-card p { color: #ccfbf1; }
+.pedilab-module-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pedilab-module-card { display: grid; grid-template-columns: 38px minmax(0, 1fr) 20px; align-items: center; gap: 12px; min-height: 76px; padding: 13px 15px; border: 1px solid #ccfbf1; border-radius: 13px; background: #f8fffe; }
+.pedilab-module-number { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--lab-teal); background: #ccfbf1; font-size: 12px; font-weight: 850; }
+.pedilab-module-card h3 { margin: 0; color: var(--lab-ink); font-size: 15px; line-height: 1.25; }
+.pedilab-module-card p { margin: 4px 0 0; color: var(--lab-muted); font-size: 13px; }
+.pedilab-module-card > svg { color: var(--lab-teal); }
+.pedilab-bonus-section { color: #fff; background: #083344; }
+.pedilab-bonus-section .pedilab-section-heading h2 { color: #fff; }
+.pedilab-bonus-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pedilab-bonus-card { min-height: 235px; padding: 22px; border: 1px solid #5eead455; border-radius: 16px; background: linear-gradient(145deg, #164e63, #0b3b49); }
+.pedilab-bonus-label { display: inline-block; padding: 5px 9px; border-radius: 999px; color: var(--lab-night); background: var(--lab-bright); font-size: 11px; font-weight: 850; letter-spacing: .08em; }
+.pedilab-bonus-name { margin: 15px 0 4px; color: var(--lab-bright); font-size: 12px; font-weight: 850; letter-spacing: .14em; }
+.pedilab-bonus-card h3 { margin: 0 0 10px; color: #fff; font-size: 19px; line-height: 1.25; }
+.pedilab-bonus-card > p:last-child { margin: 0; color: #ccfbf1; font-size: 14px; }
+.pedilab-total-note { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 22px 0 0; color: #ccfbf1; text-align: center; font-weight: 700; }
+.pedilab-total-note svg { flex: none; color: var(--lab-bright); }
+.pedilab-compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pedilab-compare-card { padding: 25px; border: 1px solid #ccfbf1; border-radius: 16px; background: #f0fdfa; }
+.pedilab-compare-featured { border-color: #14b8a6; box-shadow: inset 0 0 0 1px #14b8a622; }
+.pedilab-compare-label { color: var(--lab-teal); font-size: 11px; font-weight: 850; letter-spacing: .12em; }
+.pedilab-compare-card h3 { margin: 6px 0 12px; color: var(--lab-ink); font-size: 26px; }
+.pedilab-compare-card ul { display: grid; gap: 7px; margin: 0; padding-left: 20px; color: #475569; }
+.pedilab-complement-note { margin: 18px 0 0; color: var(--lab-muted); text-align: center; }
+.pedilab-guarantee { padding: 42px 0; background: #ccfbf1; }
+.pedilab-guarantee-inner { display: flex; align-items: flex-start; gap: 16px; max-width: 880px; }
+.pedilab-guarantee-icon { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 16px; color: var(--lab-teal); background: #fff; }
+.pedilab-guarantee .pedilab-kicker { margin-bottom: 6px; }
+.pedilab-guarantee h2 { font-size: clamp(23px, 3vw, 32px); }
+.pedilab-guarantee p:last-child { margin: 9px 0 0; color: #475569; }
+.pedilab-faq-section { background: #fff; }
+.pedilab-faq-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 30px; align-items: start; }
+.pedilab-faq-layout .pedilab-section-heading { margin: 0; text-align: left; }
+.pedilab-faq-list { display: grid; gap: 8px; }
+.pedilab-faq-list details { border: 1px solid #ccfbf1; border-radius: 12px; background: #f8fffe; }
+.pedilab-faq-list summary { display: flex; justify-content: space-between; gap: 16px; padding: 15px 17px; color: var(--lab-ink); font-weight: 750; cursor: pointer; list-style: none; }
+.pedilab-faq-list summary::-webkit-details-marker { display: none; }
+.pedilab-faq-list summary span { color: var(--lab-teal); font-size: 20px; line-height: 1; }
+.pedilab-faq-list details[open] summary span { transform: rotate(45deg); }
+.pedilab-faq-list details > p { margin: 0; padding: 0 17px 16px; color: var(--lab-muted); font-size: 14px; }
+.pedilab-final-offer { padding: 60px 0; background: linear-gradient(135deg, #04212f, #0f766e); }
+.pedilab-final-card { max-width: 760px; padding: clamp(24px, 5vw, 48px); border: 1px solid #5eead477; border-radius: 22px; color: #fff; background: #04212fcc; text-align: center; }
+.pedilab-final-card .pedilab-kicker { color: var(--lab-bright); }
+.pedilab-final-card h2 { color: #fff; }
+.pedilab-final-card > p:not(.pedilab-kicker):not(.pedilab-educational-note) { margin: 12px 0 0; color: #ccfbf1; }
+.pedilab-final-price { margin: 14px 0 0; color: var(--lab-bright); font-size: 38px; font-weight: 850; }
+.pedilab-final-price span { display: block; color: #ccfbf1; font-size: 13px; font-weight: 650; }
+.pedilab-final-card .pedilab-actions { justify-items: center; }
+.pedilab-final-card .pedilab-primary-button { margin-inline: auto; }
+.pedilab-final-card .pedilab-decline-button, .pedilab-final-card .pedilab-action-note { text-align: center; }
+.pedilab-final-card .pedilab-educational-note { margin: 20px 0 0; color: #ccfbf1; font-size: 12px; }
+.pedilab-footer { padding: 20px; color: #ccfbf1; background: #04212f; font-size: 13px; text-align: center; }
+@media (max-width: 900px) {
+  .pedilab-hero-grid { grid-template-columns: 1fr; }
+  .pedilab-hero-copy { max-width: 680px; margin-inline: auto; }
+  .pedilab-mockup { max-width: 760px; margin-inline: auto; }
+  .pedilab-focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pedilab-bonus-grid { grid-template-columns: 1fr; }
+  .pedilab-bonus-card { min-height: 0; }
+  .pedilab-faq-layout { grid-template-columns: 1fr; }
+  .pedilab-faq-layout .pedilab-section-heading { text-align: center; }
+}
+@media (max-width: 640px) {
+  .pedilab-container { width: min(100% - 28px, 560px); }
+  .pedilab-topline-inner { min-height: 42px; font-size: 11px; }
+  .pedilab-hero { padding: 38px 0 24px; }
+  .pedilab-hero-grid { gap: 20px; }
+  .pedilab-hero h1 { font-size: clamp(32px, 9.5vw, 43px); }
+  .pedilab-lede { font-size: 16px; }
+  .pedilab-price-row { justify-content: space-between; }
+  .pedilab-price-row strong { font-size: 32px; }
+  .pedilab-stat-row { gap: 7px; margin-top: 20px; }
+  .pedilab-stat-row div { display: grid; justify-items: center; gap: 0; padding: 12px 5px; text-align: center; }
+  .pedilab-stat-row strong { font-size: 22px; }
+  .pedilab-stat-row span { font-size: 11px; line-height: 1.25; }
+  .pedilab-section { padding: 48px 0; }
+  .pedilab-section-heading { margin-bottom: 22px; }
+  .pedilab-section-heading h2 { font-size: clamp(26px, 7vw, 34px); }
+  .pedilab-section-heading > p:last-child { font-size: 15px; }
+  .pedilab-focus-grid { gap: 9px; }
+  .pedilab-focus-card { min-height: 0; padding: 15px; }
+  .pedilab-focus-card h3 { font-size: 15px; }
+  .pedilab-focus-card p { font-size: 13px; }
+  .pedilab-topic-strip { grid-auto-columns: minmax(190px, 78vw); }
+  .pedilab-module-grid { grid-template-columns: 1fr; }
+  .pedilab-compare-grid { grid-template-columns: 1fr; }
+  .pedilab-guarantee { padding: 34px 0; }
+  .pedilab-guarantee-inner { gap: 12px; }
+  .pedilab-guarantee h2 { font-size: 24px; }
+  .pedilab-final-offer { padding: 42px 0; }
+  .pedilab-final-price { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pedilab-page *, .pedilab-page *::before, .pedilab-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

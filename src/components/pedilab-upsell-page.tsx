@@ -1,0 +1,291 @@
+import { useState } from "react";
+import { Activity, BookOpen, Check, FlaskConical, ShieldCheck } from "lucide-react";
+import { pediLabUpsell } from "../lib/pedilab-config";
+
+const focusAreas = [
+  { title: "Hemograma pediátrico", text: "Organize conceitos de hemácias, leucócitos, plaquetas e índices hematimétricos.", Icon: Activity },
+  { title: "Gasometria", text: "Revise os fundamentos de equilíbrio ácido-base e os elementos da análise.", Icon: FlaskConical },
+  { title: "Eletrólitos e minerais", text: "Estude sódio, potássio, cálcio, magnésio e suas alterações.", Icon: Check },
+  { title: "Marcadores laboratoriais", text: "Conheça conceitos ligados à investigação inflamatória e infecciosa.", Icon: ShieldCheck },
+];
+
+const modules = [
+  ["01", "Hemograma Pediátrico", 12],
+  ["02", "Anemias e Alterações Hematológicas", 10],
+  ["03", "Marcadores Inflamatórios e Infecciosos", 8],
+  ["04", "Função Renal", 8],
+  ["05", "Função Hepática", 8],
+  ["06", "Eletrólitos e Minerais", 8],
+  ["07", "Gasometria e Equilíbrio Ácido-Base", 10],
+  ["08", "Urinálise e Urocultura", 7],
+  ["09", "Coagulação e Hemostasia", 6],
+  ["10", "Exames Metabólicos e Glicêmicos", 6],
+] as const;
+
+const bonuses = [
+  { name: "LAB POCKET", title: "20 tabelas de referência laboratorial pediátrica", text: "Material educacional organizado por exame, faixa etária, unidade e metodologia de referência." },
+  { name: "LAB CHALLENGE", title: "30 exercícios comentados", text: "Exercícios simulados para revisar e desenvolver o raciocínio de interpretação." },
+  { name: "LAB FLOW", title: "15 fluxogramas de raciocínio laboratorial", text: "Esquemas visuais que conectam achados laboratoriais aos conhecimentos estudados." },
+];
+
+const questions = [
+  ["O PEDI LAB é obrigatório?", "Não. É uma oferta complementar e opcional. Sua compra original do PEDI360 não depende desta decisão."],
+  ["O PEDI LAB é diferente do PEDI360?", "Sim. O PEDI360 aborda urgências e emergências pediátricas. O PEDI LAB é voltado à interpretação educacional de exames laboratoriais."],
+  ["Preciso pagar mensalidade?", "Não. A oferta planejada é de pagamento único por R$ 37,90."],
+  ["Como recebo o material?", "Após a confirmação do pagamento do PEDI LAB, as instruções de acesso serão enviadas pela plataforma de pagamento."],
+  ["Posso acessar pelo celular?", "O material digital foi planejado para acesso em celular, tablet e computador."],
+  ["O material substitui protocolos clínicos?", "Não. É um recurso educacional complementar e não substitui referências laboratoriais específicas, diretrizes atualizadas ou julgamento profissional."],
+];
+
+function OfferActions() {
+  const [message, setMessage] = useState("");
+  const checkoutReady = pediLabUpsell.enabled && Boolean(pediLabUpsell.checkoutUrl);
+
+  const acceptOffer = () => {
+    if (!checkoutReady) return;
+    window.location.assign(pediLabUpsell.checkoutUrl);
+  };
+
+  const declineOffer = () => {
+    if (pediLabUpsell.thankYouPageUrl) {
+      window.location.assign(pediLabUpsell.thankYouPageUrl);
+      return;
+    }
+    setMessage("A oferta é opcional e sua compra original do PEDI360 continua válida. O endereço da próxima etapa ainda precisa ser configurado no checkout.");
+  };
+
+  return (
+    <div className="pedilab-actions">
+      <button className="pedilab-primary-button" type="button" onClick={acceptOffer} disabled={!checkoutReady}>
+        SIM, QUERO ADICIONAR O PEDI LAB
+      </button>
+      <p className="pedilab-action-note" role="status">
+        {checkoutReady
+          ? "Compra complementar • pagamento único • condições apresentadas no checkout"
+          : "Oferta em preparação. O checkout oficial ainda não foi conectado; nenhuma cobrança será iniciada."}
+      </p>
+      <button className="pedilab-decline-button" type="button" onClick={declineOffer}>
+        Não, obrigado. Quero continuar apenas com os produtos que já adquiri.
+      </button>
+      {message && <p className="pedilab-decline-message" role="status">{message}</p>}
+    </div>
+  );
+}
+
+export function PedilabUpsellPage() {
+  return (
+    <main className="pedilab-page">
+      <div className="pedilab-topline">
+        <div className="pedilab-container pedilab-topline-inner">
+          <span className="pedilab-brand"><FlaskConical size={18} aria-hidden="true" /> PEDI LAB</span>
+          <span>Oferta complementar e opcional</span>
+        </div>
+      </div>
+
+      <section className="pedilab-hero">
+        <div className="pedilab-container pedilab-hero-grid">
+          <div className="pedilab-hero-copy">
+            <p className="pedilab-kicker">AMPLIE SUA BIBLIOTECA DE ESTUDOS</p>
+            <h1>
+              Compreender as doenças é importante.
+              <span>Compreender os exames também.</span>
+            </h1>
+            <p className="pedilab-lede">
+              O PEDI360 aborda urgências e emergências pediátricas. O PEDI LAB complementa seus estudos com uma biblioteca visual dedicada à interpretação de exames laboratoriais.
+            </p>
+            <div className="pedilab-product-name">
+              <strong>PEDI LAB</strong>
+              <span>Sistema Visual de Interpretação de Exames Laboratoriais Pediátricos</span>
+            </div>
+            <div className="pedilab-price-row">
+              <span>Pagamento único</span>
+              <strong>R$ 37,90</strong>
+            </div>
+            <OfferActions />
+          </div>
+
+          <figure className="pedilab-mockup">
+            <a href="/pedi-lab-super-mockup-800-v1.webp" target="_blank" rel="noreferrer" aria-label="Ampliar mockup ilustrativo do PEDI LAB">
+              <img
+                src="/pedi-lab-super-mockup-800-v1.webp"
+                srcSet="/pedi-lab-super-mockup-480-v1.webp 480w, /pedi-lab-super-mockup-800-v1.webp 800w"
+                sizes="(max-width: 760px) calc(100vw - 36px), min(560px, 45vw)"
+                alt="Mockup ilustrativo do PEDI LAB com temas laboratoriais pediátricos, módulos e bônus."
+                width={1536}
+                height={1024}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </a>
+            <figcaption>Mockup ilustrativo da biblioteca PEDI LAB.</figcaption>
+          </figure>
+        </div>
+        <div className="pedilab-container pedilab-stat-row" aria-label="Conteúdo planejado">
+          <div><strong>83</strong><span>fichas visuais</span></div>
+          <div><strong>10</strong><span>módulos especializados</span></div>
+          <div><strong>3</strong><span>bônus complementares</span></div>
+        </div>
+      </section>
+
+      <section className="pedilab-section pedilab-section-light">
+        <div className="pedilab-container">
+          <header className="pedilab-section-heading">
+            <p className="pedilab-kicker">CONHECIMENTO EM CONTEXTO</p>
+            <h2>O exame laboratorial também faz parte da compreensão do quadro clínico.</h2>
+            <p>Organize conceitos de exames pediátricos em uma biblioteca visual estruturada para apoiar sua aprendizagem.</p>
+          </header>
+          <div className="pedilab-focus-grid">
+            {focusAreas.map(({ title, text, Icon }) => (
+              <article className="pedilab-focus-card" key={title}>
+                <span className="pedilab-icon"><Icon size={22} aria-hidden="true" /></span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pedilab-section pedilab-topics-section" id="conteudos">
+        <div className="pedilab-container">
+          <header className="pedilab-section-heading">
+            <p className="pedilab-kicker">TEMAS DA BIBLIOTECA</p>
+            <h2>Visualize os principais eixos do PEDI LAB.</h2>
+            <p>Os materiais internos serão disponibilizados após a produção e revisão editorial do produto.</p>
+          </header>
+          <div className="pedilab-topic-strip">
+            {[
+              "Hemograma pediátrico",
+              "Anemias e alterações hematológicas",
+              "Gasometria arterial",
+              "Eletrólitos e minerais",
+              "Marcadores inflamatórios",
+              "Função renal e hepática",
+            ].map((topic, index) => (
+              <article className="pedilab-topic-card" key={topic}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <h3>{topic}</h3>
+                <p>Conteúdo educacional planejado para estudo visual.</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pedilab-section pedilab-section-light">
+        <div className="pedilab-container">
+          <header className="pedilab-section-heading">
+            <p className="pedilab-kicker">83 FICHAS VISUAIS</p>
+            <h2>10 módulos especializados.</h2>
+            <p>Uma estrutura compacta para percorrer diferentes grupos de exames laboratoriais pediátricos.</p>
+          </header>
+          <div className="pedilab-module-grid">
+            {modules.map(([number, title, count]) => (
+              <article className="pedilab-module-card" key={number}>
+                <span className="pedilab-module-number">{number}</span>
+                <div><h3>{title}</h3><p>{count} fichas visuais</p></div>
+                <BookOpen size={18} aria-hidden="true" />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pedilab-section pedilab-bonus-section">
+        <div className="pedilab-container">
+          <header className="pedilab-section-heading">
+            <p className="pedilab-kicker">3 BÔNUS COMPLEMENTARES</p>
+            <h2>Mais 65 conteúdos educacionais para revisar.</h2>
+          </header>
+          <div className="pedilab-bonus-grid">
+            {bonuses.map((bonus, index) => (
+              <article className="pedilab-bonus-card" key={bonus.name}>
+                <span className="pedilab-bonus-label">BÔNUS 0{index + 1}</span>
+                <p className="pedilab-bonus-name">{bonus.name}</p>
+                <h3>{bonus.title}</h3>
+                <p>{bonus.text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="pedilab-total-note"><Check size={18} aria-hidden="true" /> 83 fichas + 65 conteúdos dos bônus = 148 unidades educacionais planejadas.</p>
+        </div>
+      </section>
+
+      <section className="pedilab-section pedilab-section-light">
+        <div className="pedilab-container">
+          <header className="pedilab-section-heading">
+            <p className="pedilab-kicker">DOIS PRODUTOS COMPLEMENTARES</p>
+            <h2>Uma experiência de estudos mais completa.</h2>
+          </header>
+          <div className="pedilab-compare-grid">
+            <article className="pedilab-compare-card">
+              <span className="pedilab-compare-label">URGÊNCIAS E EMERGÊNCIAS</span>
+              <h3>PEDI360</h3>
+              <ul>
+                <li>Anatomia e fisiopatologia</li>
+                <li>Manifestações clínicas</li>
+                <li>Diagnósticos diferenciais</li>
+                <li>Casos clínicos e revisão visual</li>
+              </ul>
+            </article>
+            <article className="pedilab-compare-card pedilab-compare-featured">
+              <span className="pedilab-compare-label">INTERPRETAÇÃO LABORATORIAL</span>
+              <h3>PEDI LAB</h3>
+              <ul>
+                <li>Hemogramas e alterações hematológicas</li>
+                <li>Gasometria e eletrólitos</li>
+                <li>Marcadores laboratoriais</li>
+                <li>Funções renal e hepática</li>
+              </ul>
+            </article>
+          </div>
+          <p className="pedilab-complement-note">O PEDI LAB é opcional. A decisão não altera os materiais do PEDI360 que você já adquiriu.</p>
+        </div>
+      </section>
+
+      <section className="pedilab-section pedilab-guarantee">
+        <div className="pedilab-container pedilab-guarantee-inner">
+          <span className="pedilab-guarantee-icon"><ShieldCheck size={30} aria-hidden="true" /></span>
+          <div>
+            <p className="pedilab-kicker">INFORMAÇÃO TRANSPARENTE</p>
+            <h2>Condições de acesso e garantia no checkout oficial.</h2>
+            <p>Antes de ativar a oferta, serão confirmados o material disponível, o prazo de acesso e as condições aplicáveis de reembolso.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="pedilab-section pedilab-faq-section" id="duvidas">
+        <div className="pedilab-container pedilab-faq-layout">
+          <header className="pedilab-section-heading">
+            <p className="pedilab-kicker">DÚVIDAS FREQUENTES</p>
+            <h2>Saiba como funciona a oferta complementar.</h2>
+          </header>
+          <div className="pedilab-faq-list">
+            {questions.map(([question, answer]) => (
+              <details key={question}>
+                <summary>{question}<span aria-hidden="true">+</span></summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pedilab-final-offer">
+        <div className="pedilab-container pedilab-final-card">
+          <p className="pedilab-kicker">PEDI LAB • OFERTA COMPLEMENTAR</p>
+          <h2>Complete sua experiência de aprendizagem.</h2>
+          <p>83 fichas visuais, 10 módulos e 3 bônus complementares.</p>
+          <div className="pedilab-final-price">R$ 37,90 <span>pagamento único</span></div>
+          <OfferActions />
+          <p className="pedilab-educational-note">Material educacional complementar. Não substitui protocolos clínicos, referências laboratoriais ou julgamento profissional.</p>
+        </div>
+      </section>
+
+      <footer className="pedilab-footer">
+        PEDI LAB • Conteúdo educacional digital complementar ao PEDI360.
+      </footer>
+    </main>
+  );
+}
