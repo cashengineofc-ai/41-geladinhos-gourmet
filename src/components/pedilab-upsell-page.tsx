@@ -150,14 +150,12 @@ export function PedilabUpsellPage() {
           </div>
 
           <figure className="pedilab-mockup">
-            <a href="/pedi-lab-super-mockup-800-v1.webp" target="_blank" rel="noreferrer" aria-label="Ampliar mockup ilustrativo do PEDI LAB">
+            <a href="/pedi-lab-bundle-transparent.webp" target="_blank" rel="noreferrer" aria-label="Ampliar mockup do conjunto de materiais PEDI LAB">
               <img
-                src="/pedi-lab-super-mockup-800-v1.webp"
-                srcSet="/pedi-lab-super-mockup-480-v1.webp 480w, /pedi-lab-super-mockup-800-v1.webp 800w"
-                sizes="(max-width: 760px) calc(100vw - 36px), min(560px, 45vw)"
-                alt="Mockup ilustrativo do PEDI LAB com temas laboratoriais pediátricos, módulos e bônus."
-                width={1536}
-                height={1024}
+                src="/pedi-lab-bundle-transparent.webp"
+                alt="Conjunto PEDI LAB com guia central e cadernos temáticos de hemograma, gasometria, eletrólitos, função renal, inflamação e urinálise."
+                width={1448}
+                height={1086}
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
