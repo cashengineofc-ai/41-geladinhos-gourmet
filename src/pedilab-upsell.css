@@ -42,8 +42,8 @@
 .pedilab-decline-button:hover { color: var(--lab-bright); }
 .pedilab-decline-message { max-width: 460px; margin: 0; padding: 10px 12px; border-radius: 10px; color: var(--lab-ink); background: #f0fdfa; font-size: 13px; }
 .pedilab-mockup { margin: 0; }
-.pedilab-mockup a { display: block; overflow: hidden; border: 1px solid #ccfbf166; border-radius: 18px; background: #fff; box-shadow: 0 24px 50px #001a2699; }
-.pedilab-mockup img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.pedilab-mockup a { display: block; background: transparent; }
+.pedilab-mockup img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; filter: drop-shadow(0 24px 32px #001a2680); }
 .pedilab-mockup figcaption { margin-top: 8px; color: #ccfbf1; font-size: 12px; text-align: center; }
 .pedilab-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
 .pedilab-stat-row div { display: flex; align-items: baseline; justify-content: center; gap: 9px; padding: 14px; border: 1px solid #ccfbf133; border-radius: 14px; background: #04212f55; }
