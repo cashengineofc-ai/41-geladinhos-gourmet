@@ -28,6 +28,51 @@ const bonuses = [
   { name: "LAB FLOW", title: "15 fluxogramas de raciocínio laboratorial", text: "Esquemas visuais que conectam achados laboratoriais aos conhecimentos estudados." },
 ];
 
+const pedi360Bonuses = [
+  {
+    number: "01",
+    title: "Casos clínicos em Pediatria",
+    text: "Raciocínio clínico e tomada de decisão para situações pediátricas.",
+    image: "/pedi-bonus-01.webp",
+    alt: "Capa do Bônus 01: Casos clínicos em Pediatria",
+  },
+  {
+    number: "02",
+    title: "Guia de medicamentos na urgência",
+    text: "Doses, diluição e condutas práticas para a urgência pediátrica.",
+    image: "/pedi-bonus-02.webp",
+    alt: "Capa do Bônus 02: Guia de medicamentos na urgência pediátrica",
+  },
+  {
+    number: "03",
+    title: "Fluxogramas de conduta pediátrica",
+    text: "Decisões rápidas para organizar o atendimento inicial.",
+    image: "/pedi-bonus-03.webp",
+    alt: "Capa do Bônus 03: Fluxogramas de conduta pediátrica",
+  },
+  {
+    number: "04",
+    title: "Checklists de atendimento pediátrico",
+    text: "Avaliação inicial, triagem, gravidade e monitorização.",
+    image: "/pedi-bonus-04.webp",
+    alt: "Capa do Bônus 04: Checklists de atendimento pediátrico",
+  },
+  {
+    number: "05",
+    title: "Diagnósticos diferenciais em Pediatria",
+    text: "Compare quadros semelhantes com mais clareza e segurança.",
+    image: "/pedi-bonus-05.webp",
+    alt: "Capa do Bônus 05: Diagnósticos diferenciais em Pediatria",
+  },
+  {
+    number: "06",
+    title: "Interpretação de exames na Pediatria",
+    text: "Leitura prática para urgências e emergências pediátricas.",
+    image: "/pedi-bonus-06.webp",
+    alt: "Capa do Bônus 06: Interpretação de exames na Pediatria",
+  },
+];
+
 const questions = [
   ["O PEDI LAB é obrigatório?", "Não. É uma oferta complementar e opcional. Sua compra original do PEDI360 não depende desta decisão."],
   ["O PEDI LAB é diferente do PEDI360?", "Sim. O PEDI360 aborda urgências e emergências pediátricas. O PEDI LAB é voltado à interpretação educacional de exames laboratoriais."],
@@ -209,6 +254,30 @@ export function PedilabUpsellPage() {
             ))}
           </div>
           <p className="pedilab-total-note"><Check size={18} aria-hidden="true" /> 83 fichas + 65 conteúdos dos bônus = 148 unidades educacionais planejadas.</p>
+        </div>
+      </section>
+
+      <section className="pedilab-section pedilab-pedi360-bonus-section">
+        <div className="pedilab-container">
+          <header className="pedilab-section-heading">
+            <p className="pedilab-kicker">BÔNUS JÁ INCLUÍDOS NO PEDI360</p>
+            <h2>Seis bônus visuais para ampliar sua preparação.</h2>
+            <p>O Plano Completo do PEDI360 inclui materiais complementares para revisar casos, condutas, medicamentos, diagnósticos diferenciais e exames.</p>
+          </header>
+          <div className="pedilab-pedi360-bonus-grid">
+            {pedi360Bonuses.map((bonus) => (
+              <article className="pedilab-pedi360-bonus-card" key={bonus.number}>
+                <a href={bonus.image} target="_blank" rel="noreferrer" aria-label={`Ampliar capa do Bônus ${bonus.number}`}>
+                  <img src={bonus.image} alt={bonus.alt} width={1254} height={1254} loading="lazy" decoding="async" />
+                </a>
+                <div className="pedilab-pedi360-bonus-copy">
+                  <span>BÔNUS {bonus.number}</span>
+                  <h3>{bonus.title}</h3>
+                  <p>{bonus.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
