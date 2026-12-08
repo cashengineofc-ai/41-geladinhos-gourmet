@@ -83,6 +83,17 @@
 .pedilab-bonus-card > p:last-child { margin: 0; color: #ccfbf1; font-size: 14px; }
 .pedilab-total-note { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 22px 0 0; color: #ccfbf1; text-align: center; font-weight: 700; }
 .pedilab-total-note svg { flex: none; color: var(--lab-bright); }
+.pedilab-pedi360-bonus-section { background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); }
+.pedilab-pedi360-bonus-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pedilab-pedi360-bonus-card { overflow: hidden; border: 1px solid #ccfbf1; border-radius: 18px; background: #fff; box-shadow: 0 14px 32px #08334412; transition: transform .18s ease, box-shadow .18s ease; }
+.pedilab-pedi360-bonus-card:hover { transform: translateY(-3px); box-shadow: 0 18px 38px #0833441c; }
+.pedilab-pedi360-bonus-card > a { display: block; background: #eaf9f6; }
+.pedilab-pedi360-bonus-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.pedilab-pedi360-bonus-copy { padding: 17px 18px 19px; }
+.pedilab-pedi360-bonus-copy > span { color: var(--lab-teal); font-size: 11px; font-weight: 850; letter-spacing: .12em; }
+.pedilab-pedi360-bonus-copy h3 { margin: 5px 0 5px; color: var(--lab-ink); font-size: 18px; line-height: 1.18; }
+.pedilab-pedi360-bonus-copy p { margin: 0; color: var(--lab-muted); font-size: 14px; line-height: 1.45; }
+
 .pedilab-compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .pedilab-compare-card { padding: 25px; border: 1px solid #ccfbf1; border-radius: 16px; background: #f0fdfa; }
 .pedilab-compare-featured { border-color: #14b8a6; box-shadow: inset 0 0 0 1px #14b8a622; }
@@ -124,6 +135,7 @@
   .pedilab-mockup { max-width: 760px; margin-inline: auto; }
   .pedilab-focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pedilab-bonus-grid { grid-template-columns: 1fr; }
+  .pedilab-pedi360-bonus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pedilab-bonus-card { min-height: 0; }
   .pedilab-faq-layout { grid-template-columns: 1fr; }
   .pedilab-faq-layout .pedilab-section-heading { text-align: center; }
@@ -151,6 +163,7 @@
   .pedilab-focus-card p { font-size: 13px; }
   .pedilab-topic-strip { grid-auto-columns: minmax(190px, 78vw); }
   .pedilab-module-grid { grid-template-columns: 1fr; }
+  .pedilab-pedi360-bonus-grid { grid-template-columns: 1fr; }
   .pedilab-compare-grid { grid-template-columns: 1fr; }
   .pedilab-guarantee { padding: 34px 0; }
   .pedilab-guarantee-inner { gap: 12px; }
