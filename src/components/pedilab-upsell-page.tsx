@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Activity, BookOpen, Check, FlaskConical, ShieldCheck } from "lucide-react";
 import { pediLabUpsell } from "../lib/pedilab-config";
 
@@ -82,7 +82,7 @@ const questions = [
   ["O material substitui protocolos clínicos?", "Não. É um recurso educacional complementar e não substitui referências laboratoriais específicas, diretrizes atualizadas ou julgamento profissional."],
 ];
 
-function OfferActions() {
+function OfferActions({ onExit }: { onExit: () => boolean }) {
   const [message, setMessage] = useState("");
   const checkoutReady = pediLabUpsell.enabled && Boolean(pediLabUpsell.checkoutUrl);
 
@@ -99,6 +99,7 @@ function OfferActions() {
   };
 
   const declineOffer = () => {
+    if (onExit()) return;
     if (pediLabUpsell.thankYouPageUrl) {
       window.location.assign(pediLabUpsell.thankYouPageUrl);
       return;
@@ -125,8 +126,57 @@ function OfferActions() {
 }
 
 export function PedilabUpsellPage() {
+  const exitDialog = useRef<HTMLDialogElement>(null);
+  const alreadyShown = useRef(false);
+  const openExit = useCallback(() => {
+    if (window.location.pathname !== "/upsell/pedilab" ||
+        new URLSearchParams(window.location.search).has("ce_preview") ||
+        alreadyShown.current || !exitDialog.current?.showModal) return false;
+    try {
+      if (window.sessionStorage.getItem("pedilab-exit-1990") === "1") return false;
+      window.sessionStorage.setItem("pedilab-exit-1990", "1");
+    } catch {
+      // Keep one offer per page view even when session storage is unavailable.
+    }
+    alreadyShown.current = true;
+    exitDialog.current.showModal();
+    return true;
+  }, []);
+
+  useEffect(() => {
+    function pointerExit(event: MouseEvent) {
+      if (event.clientY <= 0 && event.relatedTarget === null) openExit();
+    }
+    document.addEventListener("mouseout", pointerExit);
+    return () => document.removeEventListener("mouseout", pointerExit);
+  }, [openExit]);
+
+  function acceptExit() {
+    const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const token = params.get("ce_funnel");
+    const original = new URL(pediLabUpsell.checkoutUrl);
+    if (token && params.get("ce_step") === "upsell") {
+      const bridge = new URL("/pos-compra", original.origin);
+      bridge.hash = new URLSearchParams({ ce_funnel: token, ce_step: "upsell", ce_discount: "pedi-lab" }).toString();
+      window.location.assign(bridge.toString());
+      return;
+    }
+    if (params.has("ce_funnel") || params.has("ce_step")) return;
+    window.location.assign(new URL("/checkout/0d8e933f-3f98-47bb-9b19-08edb68c89dc", original.origin).toString());
+  }
+
   return (
     <main className="pedilab-page">
+      <dialog
+        ref={exitDialog}
+        aria-labelledby="pedilab-exit-title"
+        style={{ width: "min(92vw, 28rem)", position: "fixed", margin: "auto", border: 0, borderRadius: "1rem", background: "#f8f6f2", color: "#123b3b", padding: "1.4rem", boxShadow: "0 18px 64px #10262680" }}
+      >
+        <h2 id="pedilab-exit-title" style={{ fontWeight: 800, fontSize: "1.4rem", marginBottom: ".6rem" }}>Antes de sair: PEDI LAB por R$ 19,90</h2>
+        <p style={{ marginBottom: "1rem" }}>O mesmo material, com pagamento único. Esta oferta é opcional.</p>
+        <button className="pedilab-primary-button" type="button" onClick={acceptExit}>Quero aproveitar por R$ 19,90</button>
+        <button className="pedilab-decline-button" type="button" onClick={() => exitDialog.current?.close()}>Não, obrigado</button>
+      </dialog>
       <div className="pedilab-topline">
         <div className="pedilab-container pedilab-topline-inner">
           <span className="pedilab-brand"><FlaskConical size={18} aria-hidden="true" /> PEDI LAB</span>
@@ -153,7 +203,7 @@ export function PedilabUpsellPage() {
               <span>Pagamento único</span>
               <strong>R$ 37,90</strong>
             </div>
-            <OfferActions />
+            <OfferActions onExit={openExit} />
           </div>
 
           <figure className="pedilab-mockup">
@@ -352,7 +402,7 @@ export function PedilabUpsellPage() {
           <h2>Complete sua experiência de aprendizagem.</h2>
           <p>83 fichas visuais, 10 módulos e 3 bônus complementares.</p>
           <div className="pedilab-final-price">R$ 37,90 <span>pagamento único</span></div>
-          <OfferActions />
+          <OfferActions onExit={openExit} />
           <p className="pedilab-educational-note">Material educacional complementar. Não substitui protocolos clínicos, referências laboratoriais ou julgamento profissional.</p>
         </div>
       </section>
