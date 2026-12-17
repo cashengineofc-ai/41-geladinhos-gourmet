@@ -88,7 +88,14 @@ function OfferActions() {
 
   const acceptOffer = () => {
     if (!checkoutReady) return;
-    window.location.assign(pediLabUpsell.checkoutUrl);
+    const target = new URL(pediLabUpsell.checkoutUrl);
+    // Cash Engine sends the paid-order funnel context in the URL fragment.
+    const current = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const funnel = current.get("ce_funnel");
+    if (funnel && current.get("ce_step") === "upsell") {
+      target.hash = new URLSearchParams({ ce_funnel: funnel, ce_step: "upsell" }).toString();
+    }
+    window.location.assign(target.toString());
   };
 
   const declineOffer = () => {
@@ -96,7 +103,7 @@ function OfferActions() {
       window.location.assign(pediLabUpsell.thankYouPageUrl);
       return;
     }
-    setMessage("A oferta é opcional e sua compra original do PEDI360 continua válida. O endereço da próxima etapa ainda precisa ser configurado no checkout.");
+    setMessage("Tudo certo. A oferta é opcional e sua compra original do PEDI360 continua válida.");
   };
 
   return (
@@ -317,7 +324,7 @@ export function PedilabUpsellPage() {
           <div>
             <p className="pedilab-kicker">INFORMAÇÃO TRANSPARENTE</p>
             <h2>Condições de acesso e garantia no checkout oficial.</h2>
-            <p>Antes de ativar a oferta, serão confirmados o material disponível, o prazo de acesso e as condições aplicáveis de reembolso.</p>
+            <p>Consulte as condições de acesso e reembolso no checkout oficial antes de concluir a compra.</p>
           </div>
         </div>
       </section>
