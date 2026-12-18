@@ -126,8 +126,8 @@ function RootShell({ children }: { children: ReactNode }) {
       const stylesheet = document.createElement("link");
       stylesheet.rel = "stylesheet";
       stylesheet.href = preload.href;
-      if (appliedSelector.includes("sales")) stylesheet.dataset.cardioSalesCssApplied = "true";
-      else stylesheet.dataset.cardioAppCssApplied = "true";
+      if (appliedSelector.includes("sales")) stylesheet.dataset["cardioSalesCssApplied"] = "true";
+      else stylesheet.dataset["cardioAppCssApplied"] = "true";
       document.head.appendChild(stylesheet);
     };
 

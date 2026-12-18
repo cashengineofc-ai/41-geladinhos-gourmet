@@ -60,7 +60,7 @@ export function initializeMetaPixel(pixelId: string) {
         const script = document.createElement("script");
         script.async = true;
         script.src = "https://connect.facebook.net/en_US/fbevents.js";
-        script.dataset.pedi360MetaPixel = "true";
+        script.dataset["pedi360MetaPixel"] = "true";
         document.head.appendChild(script);
       };
       const idleWindow = window as Window & {

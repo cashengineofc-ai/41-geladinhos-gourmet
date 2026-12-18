@@ -10,11 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnuncioRouteImport } from './routes/anuncio'
+import { Route as AnunciosRouteImport } from './routes/anuncios'
 import { Route as CardioatlasproRouteImport } from './routes/cardioatlaspro'
+import { Route as PedilabRouteImport } from './routes/pedilab'
+import { Route as UpsellPedilabRouteImport } from './routes/upsell/pedilab'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnuncioRoute = AnuncioRouteImport.update({
+  id: '/anuncio',
+  path: '/anuncio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnunciosRoute = AnunciosRouteImport.update({
+  id: '/anuncios',
+  path: '/anuncios',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CardioatlasproRoute = CardioatlasproRouteImport.update({
@@ -22,31 +36,76 @@ const CardioatlasproRoute = CardioatlasproRouteImport.update({
   path: '/cardioatlaspro',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PedilabRoute = PedilabRouteImport.update({
+  id: '/pedilab',
+  path: '/pedilab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UpsellPedilabRoute = UpsellPedilabRouteImport.update({
+  id: '/upsell/pedilab',
+  path: '/upsell/pedilab',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/anuncio': typeof AnuncioRoute
+  '/anuncios': typeof AnunciosRoute
   '/cardioatlaspro': typeof CardioatlasproRoute
+  '/pedilab': typeof PedilabRoute
+  '/upsell/pedilab': typeof UpsellPedilabRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/anuncio': typeof AnuncioRoute
+  '/anuncios': typeof AnunciosRoute
   '/cardioatlaspro': typeof CardioatlasproRoute
+  '/pedilab': typeof PedilabRoute
+  '/upsell/pedilab': typeof UpsellPedilabRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/anuncio': typeof AnuncioRoute
+  '/anuncios': typeof AnunciosRoute
   '/cardioatlaspro': typeof CardioatlasproRoute
+  '/pedilab': typeof PedilabRoute
+  '/upsell/pedilab': typeof UpsellPedilabRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cardioatlaspro'
+  fullPaths:
+    | '/'
+    | '/anuncio'
+    | '/anuncios'
+    | '/cardioatlaspro'
+    | '/pedilab'
+    | '/upsell/pedilab'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cardioatlaspro'
-  id: '__root__' | '/' | '/cardioatlaspro'
+  to:
+    | '/'
+    | '/anuncio'
+    | '/anuncios'
+    | '/cardioatlaspro'
+    | '/pedilab'
+    | '/upsell/pedilab'
+  id:
+    | '__root__'
+    | '/'
+    | '/anuncio'
+    | '/anuncios'
+    | '/cardioatlaspro'
+    | '/pedilab'
+    | '/upsell/pedilab'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnuncioRoute: typeof AnuncioRoute
+  AnunciosRoute: typeof AnunciosRoute
   CardioatlasproRoute: typeof CardioatlasproRoute
+  PedilabRoute: typeof PedilabRoute
+  UpsellPedilabRoute: typeof UpsellPedilabRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +117,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/anuncio': {
+      id: '/anuncio'
+      path: '/anuncio'
+      fullPath: '/anuncio'
+      preLoaderRoute: typeof AnuncioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anuncios': {
+      id: '/anuncios'
+      path: '/anuncios'
+      fullPath: '/anuncios'
+      preLoaderRoute: typeof AnunciosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cardioatlaspro': {
       id: '/cardioatlaspro'
       path: '/cardioatlaspro'
@@ -65,12 +138,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CardioatlasproRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pedilab': {
+      id: '/pedilab'
+      path: '/pedilab'
+      fullPath: '/pedilab'
+      preLoaderRoute: typeof PedilabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/upsell/pedilab': {
+      id: '/upsell/pedilab'
+      path: '/upsell/pedilab'
+      fullPath: '/upsell/pedilab'
+      preLoaderRoute: typeof UpsellPedilabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnuncioRoute: AnuncioRoute,
+  AnunciosRoute: AnunciosRoute,
   CardioatlasproRoute: CardioatlasproRoute,
+  PedilabRoute: PedilabRoute,
+  UpsellPedilabRoute: UpsellPedilabRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
