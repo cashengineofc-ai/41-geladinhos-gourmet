@@ -19,19 +19,19 @@ input:focus-visible {
   outline-offset: 4px;
 }
 .g-page {
-  --ink: #192d59;
-  --plum: #432471;
-  --navy: #17366e;
-  --accent-yellow: #ffe16c;
-  --focus-blue: #a9d9ff;
-  --accent-text: #3d4187;
+  --ink: #44262b;
+  --plum: #711c42;
+  --navy: #a72e52;
+  --accent-yellow: #ffda66;
+  --focus-blue: #ffe38d;
+  --accent-text: #872946;
   --cta-green: #b7f65b;
   --cocoa: #281b1c;
-  --cream: #f8fbff;
-  --muted: #415477;
-  --border: #dbe4f4;
+  --cream: #fff9f1;
+  --muted: #67454b;
+  --border: #ead6d8;
   color: var(--ink);
-  background: #f8fbff;
+  background: #fff9f1;
   font:
     16px/1.6 system-ui,
     sans-serif;
@@ -66,13 +66,13 @@ input:focus-visible {
 }
 .g-page h1 em {
   font-style: normal;
-  color: #ffe990;
+  color: #ffe17c;
   text-decoration: none;
 }
 .g-page .hero {
   background:
-    radial-gradient(ellipse at 52% 62%, #356edb 0%, transparent 62%),
-    linear-gradient(132deg, #08398c 8%, #113eab 52%, #241938 100%);
+    radial-gradient(ellipse at 52% 62%, #bf4169 0%, transparent 62%),
+    linear-gradient(132deg, #7e1a40 8%, #9d234d 52%, #4a1c2d 100%);
   color: #fff;
   padding: 18px 0 46px;
 }
@@ -87,7 +87,7 @@ input:focus-visible {
   font-size: 0.77rem;
 }
 .g-page .wordmark span {
-  color: #ffe16c;
+  color: #ffda66;
   font-size: 1.3rem;
 }
 .g-page .hero-inner {
@@ -104,16 +104,16 @@ input:focus-visible {
 .g-page .hero-tag {
   display: inline-block;
   padding: 9px 15px;
-  border: 1px solid #a9c2f4;
-  background: #233269;
-  color: #eaf3ff;
+  border: 1px solid #f5b9c9;
+  background: #70233e;
+  color: #fff3ed;
   border-radius: 100px;
   margin-bottom: 18px;
 }
 .g-page .lead {
   max-width: 610px;
   margin: 22px auto 4px;
-  color: #eef3ff;
+  color: #fff3ef;
   font-size: clamp(1rem, 2vw, 1.3rem);
   text-wrap: pretty;
 }
@@ -152,16 +152,16 @@ input:focus-visible {
   background: #d0ff89;
 }
 .g-page .secondary {
-  border-color: #91a9cc;
+  border-color: #dfadba;
   background: #ffffff;
-  color: #263e6f;
+  color: #69364a;
 }
 .g-page .btn:disabled {
   cursor: not-allowed;
   opacity: 0.7;
 }
 .g-page .benefits {
-  background: linear-gradient(110deg, var(--cocoa), #3c272a);
+  background: linear-gradient(110deg, var(--cocoa), #6b3140);
   color: #fff9f6;
 }
 .g-page .benefits-inner {
@@ -191,21 +191,21 @@ input:focus-visible {
   font-size: 1.1rem;
 }
 .g-page .tint {
-  background: #eef3ff;
+  background: #fff3ef;
 }
 .g-page .teal {
-  background: #e9f4ff;
+  background: #fff4df;
   color: var(--ink);
 }
 .g-page .teal .tag {
-  color: #30598a;
+  color: #86304c;
 }
 .g-page .sample {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
   gap: 24px;
-  background: #edf2fd;
-  border: 1px solid #d9e4fa;
+  background: #f9eaec;
+  border: 1px solid #ead7db;
   border-radius: 28px;
   padding: clamp(18px, 4.5vw, 46px);
   align-items: center;
@@ -220,7 +220,7 @@ input:focus-visible {
 }
 .g-page .calc {
   background: #ffffff;
-  border: 1px solid #d7dff2;
+  border: 1px solid #e5cbd4;
   border-radius: 20px;
   padding: 18px;
 }
@@ -238,7 +238,7 @@ input:focus-visible {
   width: 100%;
   margin-top: 5px;
   padding: 8px;
-  border: 1px solid #829bc2;
+  border: 1px solid #b58b98;
   border-radius: 9px;
   background: #fff;
   color: var(--ink);
@@ -249,7 +249,7 @@ input:focus-visible {
   margin-top: 13px;
   gap: 2px;
   padding: 12px;
-  background: #e1efff;
+  background: #ffeeca;
   border-radius: 13px;
 }
 .g-page output strong {
@@ -266,7 +266,7 @@ input:focus-visible {
   margin-top: 24px;
 }
 .g-page .chips span {
-  border: 1px solid #9eb9dd;
+  border: 1px solid #d7adb9;
   border-radius: 100px;
   padding: 7px 15px;
 }
@@ -297,7 +297,7 @@ input:focus-visible {
   margin-bottom: 0;
 }
 .g-page .highlight {
-  background: #eaf2ff;
+  background: #fff2df;
 }
 .g-page .material {
   display: flex;
@@ -321,7 +321,7 @@ input:focus-visible {
   list-style: none;
 }
 .g-page .step-no {
-  background: #e3ebff;
+  background: #f7dde4;
   border-radius: 50%;
   display: inline-grid;
   place-items: center;
@@ -335,7 +335,7 @@ input:focus-visible {
 .g-page .plan {
   max-width: 480px;
   margin: auto;
-  background: linear-gradient(135deg, #3b2724, #22171b);
+  background: linear-gradient(135deg, #54282d, #3c2024);
   color: #fff9f3;
   border-radius: 26px;
   padding: clamp(20px, 5vw, 42px);
@@ -343,7 +343,7 @@ input:focus-visible {
   scroll-margin-top: 18px;
 }
 .g-page .plan .tag {
-  color: #ffe990;
+  color: #ffe17c;
 }
 .g-page .plan h3 {
   margin-top: 8px;
@@ -378,7 +378,7 @@ input:focus-visible {
   color: var(--muted);
 }
 .g-page .g-footer {
-  background: #eaf1ff;
+  background: #f9ebee;
   padding: 25px 0 calc(118px + env(safe-area-inset-bottom, 0px));
 }
 .g-page .g-footer .wrap {
@@ -560,7 +560,7 @@ input:focus-visible {
   }
 }
 .g-page :is(a, button, input, summary):focus-visible {
-  outline-color: #2c5c88;
+  outline-color: #872946;
 }
 .g-page :is(.plan, .benefits) :is(a, button):focus-visible {
   outline-color: var(--focus-blue);
@@ -572,13 +572,13 @@ input:focus-visible {
   margin-inline: auto;
   background: radial-gradient(
     ellipse at 51% 53%,
-    #c9dbffac 0%,
-    #9caef76f 32%,
+    #ffe5b2a1 0%,
+    #f4a98950 32%,
     transparent 67%
   );
 }
 .g-page .hero :is(a, button):focus-visible {
-  outline-color: #b0deff;
+  outline-color: #ffebac;
 }
 
 @media (max-width: 520px) {

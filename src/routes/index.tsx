@@ -242,9 +242,9 @@ function Index() {
               <img
                 className="hero-art"
                 src="/geladinhos-hero.webp"
-                alt="Mockup ilustrativo do guia 41 Geladinhos Gourmet, com sabores de morango, chocolate e creme, ficha de lote e calculadora"
+                alt="Mockup do livro 41 Geladinhos Gourmet com nove sabores e frutas. Ao lado, Geladinhos Alcoólicos como adicional opcional."
                 width={1000}
-                height={590}
+                height={667}
                 fetchPriority="high"
                 decoding="async"
               />
