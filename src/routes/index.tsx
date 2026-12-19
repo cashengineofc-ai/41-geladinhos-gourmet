@@ -215,7 +215,7 @@ function Index() {
               <img
                 className="hero-art"
                 src="/geladinhos-hero.webp"
-                alt="Mockup ilustrativo do guia, com geladinhos de frutas, uma ficha de lote e uma calculadora"
+                alt="Mockup ilustrativo do guia, com geladinhos de morango, chocolate e creme, uma ficha de lote e uma calculadora"
                 width={1000}
                 height={590}
                 fetchPriority="high"
