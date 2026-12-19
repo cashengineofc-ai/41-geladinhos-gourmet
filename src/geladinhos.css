@@ -634,3 +634,111 @@ input:focus-visible {
     box-shadow: 0 5px 27px rgb(160 242 66 / 48%);
   }
 }
+
+/* Carry the hero's strawberry, passion fruit and cocoa palette through the page. */
+.g-page {
+  --strawberry-deep: #7e1a40;
+  --strawberry-rose: #9d234d;
+  --strawberry-wash: #f9e6eb;
+  --strawberry-border: #e9b9c8;
+  --passion-wash: #fff0cc;
+  --passion-gold: #ecad32;
+  --ivory: #fff9f1;
+}
+.g-page :is(#amostras, #comparacao, #faq) {
+  background: var(--strawberry-wash);
+}
+.g-page :is(#conteudo, #passo-a-passo, #informacoes) {
+  background: var(--ivory);
+}
+.g-page main .section-head h2 {
+  color: var(--strawberry-deep);
+}
+
+.g-page #amostras .sample {
+  background: var(--passion-wash);
+  border-color: #edce85;
+}
+.g-page .calc {
+  border-color: #e2c99a;
+}
+.g-page .calc output {
+  background: #ffdf87;
+  color: var(--cocoa);
+}
+.g-page .flavor-strip li {
+  border-color: var(--strawberry-border);
+}
+
+.g-page #metodo {
+  background: linear-gradient(125deg, #7e1a40, #5b1c34);
+  color: #fff9f3;
+}
+.g-page #metodo .card {
+  background: #fff2ec;
+  color: var(--ink);
+  border-color: #e5aabd;
+}
+.g-page #metodo .card h3 {
+  color: var(--strawberry-deep);
+}
+
+.g-page :is(#conteudo, #passo-a-passo) .card {
+  border-color: var(--strawberry-border);
+  border-top: 3px solid var(--passion-gold);
+}
+.g-page #conteudo .card .tag {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 100px;
+  background: var(--passion-wash);
+}
+.g-page #comparacao .highlight {
+  background: var(--passion-wash);
+  border-color: #e4c47e;
+}
+.g-page #material {
+  background: linear-gradient(130deg, #352022, #54272e);
+  color: #fff5ed;
+}
+.g-page .material-icon {
+  background: #ffe094;
+}
+.g-page .step-no {
+  background: #ffe094;
+  color: var(--cocoa);
+}
+.g-page #planos {
+  background: var(--passion-wash);
+}
+.g-page .plan {
+  background: linear-gradient(146deg, var(--strawberry-rose), var(--cocoa));
+  border: 1px solid #a14d51;
+}
+.g-page #faq details {
+  border-color: var(--strawberry-border);
+}
+.g-page #faq details[open] {
+  background: #fffaf3;
+}
+.g-page #faq summary::marker {
+  color: var(--strawberry-rose);
+}
+
+.g-page #oferta-final {
+  background: linear-gradient(140deg, var(--strawberry-deep), #4a1c2d);
+  color: #fff9f3;
+}
+.g-page :is(#metodo, #material, #oferta-final) .section-head h2 {
+  color: #fff9f3;
+}
+.g-page :is(#metodo, #material, #oferta-final) .section-head .tag {
+  color: #ffe17c;
+}
+.g-page .g-footer {
+  background: var(--cocoa);
+  color: #fff3e6;
+}
+.g-page :is(#oferta-final, .g-footer) a:focus-visible {
+  outline-color: var(--focus-blue);
+}
