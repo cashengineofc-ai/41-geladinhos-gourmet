@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import styles from "../geladinhos.css?url";
 
-const title = "Geladinhos Gourmet para Vender no Verão";
+const title =
+  "41 Geladinhos Gourmet | Para fazer em casa ou vender no Carnaval";
 const description =
-  "Monte seu cardápio, calcule o rendimento por lote e descubra quanto custa cada geladinho antes de vender.";
+  "41 receitas de geladinho gourmet para fazer em família ou montar um cardápio para vender no Carnaval, com método de produção por lote e precificação.";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -21,8 +22,8 @@ export const Route = createFileRoute("/")({
 const contents = [
   [
     "01",
-    "Fichas de receitas",
-    "Organize sabores, ingredientes, rendimento e tamanho da porção em um só lugar.",
+    "41 receitas de geladinho gourmet",
+    "Clássicos cremosos, sabores de frutas e combinações de sobremesa, em fichas com ingredientes, preparo e rendimento.",
   ],
   [
     "02",
@@ -32,10 +33,23 @@ const contents = [
   [
     "03",
     "Cardápio editável",
-    "Monte um cardápio enxuto e atualize sabores e preços quando o custo mudar.",
+    "Escolha seus primeiros sabores, monte combos e atualize os preços quando seus custos mudarem.",
+  ],
+  [
+    "04",
+    "Método para vender no Carnaval",
+    "Planeje o primeiro lote, calcule o custo por unidade, embale, organize os pedidos e teste quais sabores vale repor.",
   ],
 ];
 const faq = [
+  [
+    "Serve para quem quer fazer só para a família?",
+    "Sim. Você pode usar as fichas para escolher sabores e preparar em casa. A calculadora, o cardápio e o método de venda são para quem quiser oferecer por encomenda ou em eventos.",
+  ],
+  [
+    "O guia mostra quais sabores mais vendem no Carnaval?",
+    "O guia sugere sabores para montar e testar um cardápio. A melhor saída varia conforme o local, o público e o preço.",
+  ],
   [
     "Preciso começar com muitos sabores?",
     "Não. A proposta é começar com um cardápio pequeno e ampliar conforme a procura e sua capacidade de produção.",
@@ -50,7 +64,7 @@ const faq = [
   ],
   [
     "O material é físico ou digital?",
-    "O formato previsto é digital: fichas para consulta, calculadora e cardápio editável.",
+    "O formato previsto é digital: 41 receitas, método de venda, calculadora e cardápio editável.",
   ],
   [
     "Qual é a validade dos geladinhos?",
@@ -193,18 +207,19 @@ function Index() {
       <header className="hero">
         <div className="wrap">
           <a href="#topo" className="wordmark">
-            <span aria-hidden="true">✦</span> GELADINHOS{" "}
+            <span aria-hidden="true">✦</span> 41 GELADINHOS{" "}
             <strong>GOURMET</strong>
           </a>
           <div className="hero-inner">
-            <p className="tag hero-tag">GUIA DIGITAL · PARA QUEM VENDE</p>
+            <p className="tag hero-tag">GUIA DIGITAL · RECEITAS E VENDA</p>
             <h1>
-              Monte seu cardápio de geladinhos{" "}
-              <em>e saiba quanto custa cada unidade.</em>
+              41 Geladinhos Gourmet{" "}
+              <em>para fazer em casa ou vender no Carnaval.</em>
             </h1>
             <p className="lead">
-              Organize receitas por lote, calcule o rendimento e monte um
-              cardápio de verão com preços pensados para o seu negócio.
+              Escolha os sabores com a família ou use o mesmo guia para fazer
+              renda extra: monte seu cardápio, prepare por lote e calcule quanto
+              cobrar.
             </p>
             <picture>
               <source
@@ -215,7 +230,7 @@ function Index() {
               <img
                 className="hero-art"
                 src="/geladinhos-hero.webp"
-                alt="Mockup ilustrativo do guia, com geladinhos de morango, chocolate e creme, uma ficha de lote e uma calculadora"
+                alt="Mockup ilustrativo do guia 41 Geladinhos Gourmet, com sabores de morango, chocolate e creme, ficha de lote e calculadora"
                 width={1000}
                 height={590}
                 fetchPriority="high"
@@ -227,7 +242,7 @@ function Index() {
                 Ver Plano Completo <span aria-hidden="true">↓</span>
               </a>
               <a className="btn secondary" href="#amostras">
-                Testar a calculadora
+                Ver sabores e amostra
               </a>
             </div>
           </div>
@@ -236,40 +251,63 @@ function Index() {
       <main>
         <section className="benefits" aria-label="Benefícios">
           <div className="wrap benefits-inner">
-            <span>✓ Rendimento por lote</span>
-            <span>✓ Custo por unidade</span>
-            <span>✓ Cardápio editável</span>
+            <span>✓ 41 receitas</span>
+            <span>✓ Preparo e rendimento por lote</span>
+            <span>✓ Cardápio e método de venda</span>
           </div>
         </section>
         <Section
           id="amostras"
-          label="EXPERIMENTE"
-          heading="Faça a conta antes de vender."
+          label="PROVE A IDEIA"
+          heading="Quais sabores entram no seu primeiro lote?"
         >
+          <div className="cards" style={{ marginBottom: 20 }}>
+            <article className="card">
+              <p className="tag">CHOCOLATE</p>
+              <h3>Brigadeiro cremoso</h3>
+              <p>Um sabor de sobremesa para abrir o cardápio.</p>
+            </article>
+            <article className="card">
+              <p className="tag">MORANGO</p>
+              <h3>Morango com creme</h3>
+              <p>Fruta e cremosidade em um mesmo geladinho.</p>
+            </article>
+            <article className="card">
+              <p className="tag">CREME</p>
+              <h3>Leite em pó cremoso</h3>
+              <p>Um clássico para provar em casa ou oferecer no combo.</p>
+            </article>
+          </div>
           <Sample />
         </Section>
         <Section
           id="metodo"
           label="MÉTODO"
-          heading="Do primeiro lote ao seu cardápio."
+          heading="Um guia, dois jeitos de usar."
           tone="teal"
         >
-          <p className="section-text">
-            Padronize a porção, registre o que entra no lote e confira o
-            rendimento real. Assim, você consegue comparar sabores antes de
-            decidir o que entra no cardápio.
-          </p>
-          <div className="chips">
-            <span>Pese</span>
-            <span>Porcione</span>
-            <span>Calcule</span>
-            <span>Compare</span>
+          <div className="compare">
+            <article className="card">
+              <h3>Para fazer em casa</h3>
+              <p>
+                Escolha os sabores com a família, use o rendimento da ficha para
+                ajustar a quantidade e prepare o lote para compartilhar.
+              </p>
+            </article>
+            <article className="card">
+              <h3>Para vender no Carnaval</h3>
+              <p>
+                Comece com três a cinco sabores, faça um lote piloto, anote
+                custos e perdas, defina preços e combos e reponha conforme a
+                procura.
+              </p>
+            </article>
           </div>
         </Section>
         <Section
           id="conteudo"
           label="POR DENTRO DO KIT"
-          heading="O material que organiza a sua produção."
+          heading="41 receitas e um método do preparo à venda."
         >
           <div className="cards">
             {contents.map(([no, name, body]) => (
@@ -328,14 +366,14 @@ function Index() {
         <Section
           id="passo-a-passo"
           label="COMO USAR"
-          heading="Seu primeiro cardápio em quatro etapas."
+          heading="Da escolha do sabor ao primeiro lote."
         >
           <ol className="cards steps">
             {[
-              "Escolha os sabores",
-              "Calcule o lote",
-              "Monte o cardápio",
-              "Ofereça aos clientes",
+              "Escolha seus primeiros sabores",
+              "Prepare e confira o rendimento",
+              "Separe para casa ou calcule o preço",
+              "Se for vender, monte seus combos",
             ].map((step, i) => (
               <li className="card" key={step}>
                 <span className="step-no">{i + 1}</span>
@@ -348,12 +386,12 @@ function Index() {
         <Section
           id="planos"
           label="PLANO COMPLETO"
-          heading="O kit para organizar suas vendas de verão."
+          heading="As 41 receitas e o método completo em um só guia."
           tone="tint"
         >
           <article id="plano-completo" className="plan">
             <p className="tag">ACESSO DIGITAL</p>
-            <h3>Geladinhos Gourmet</h3>
+            <h3>41 Geladinhos Gourmet</h3>
             <ul>
               {contents.map(([, name]) => (
                 <li key={name}>✓ {name}</li>
@@ -392,8 +430,8 @@ function Index() {
         </Section>
         <Section
           id="oferta-final"
-          label="GELADINHOS GOURMET"
-          heading="Comece com um cardápio que você sabe precificar."
+          label="41 GELADINHOS GOURMET"
+          heading="Faça seus sabores favoritos em casa ou monte seu cardápio de Carnaval."
           tone="teal"
         >
           <div className="actions">
@@ -405,7 +443,7 @@ function Index() {
       </main>
       <footer className="g-footer">
         <div className="wrap">
-          <strong>Geladinhos Gourmet</strong>
+          <strong>41 Geladinhos Gourmet</strong>
           <a href="#topo">Voltar ao topo ↑</a>
         </div>
       </footer>
