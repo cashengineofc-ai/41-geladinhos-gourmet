@@ -273,6 +273,26 @@ function Index() {
           label="PROVE A IDEIA"
           heading="Quais sabores entram no seu primeiro lote?"
         >
+          <figure className="flavor-visual">
+            <picture>
+              <source
+                type="image/avif"
+                srcSet="/geladinhos-nove-sabores-520.avif 520w, /geladinhos-nove-sabores-960.avif 960w"
+                sizes="(max-width: 700px) calc(100vw - 32px), 780px"
+              />
+              <img
+                src="/geladinhos-nove-sabores.webp"
+                width={960}
+                height={640}
+                loading="lazy"
+                decoding="async"
+                alt="Nove geladinhos gourmet lado a lado em leque, com cores e sabores diferentes"
+              />
+            </picture>
+            <figcaption>
+              Imagem ilustrativa de nove ideias de sabores.
+            </figcaption>
+          </figure>
           <ul
             className="flavor-strip"
             aria-label="Nove ideias de sabores para o cardápio"

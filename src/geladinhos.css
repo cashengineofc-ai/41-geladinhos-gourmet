@@ -25,7 +25,8 @@ input:focus-visible {
   --accent-yellow: #ffe16c;
   --focus-blue: #a9d9ff;
   --accent-text: #3d4187;
-  --cta-yellow: #ffdf58;
+  --cta-green: #b7f65b;
+  --cocoa: #281b1c;
   --cream: #f8fbff;
   --muted: #415477;
   --border: #dbe4f4;
@@ -70,8 +71,8 @@ input:focus-visible {
 }
 .g-page .hero {
   background:
-    radial-gradient(ellipse at 52% 62%, #5752a2 0%, transparent 62%),
-    linear-gradient(132deg, #123269 12%, #263a82 50%, #3d2069 100%);
+    radial-gradient(ellipse at 52% 62%, #356edb 0%, transparent 62%),
+    linear-gradient(132deg, #08398c 8%, #113eab 52%, #241938 100%);
   color: #fff;
   padding: 18px 0 46px;
 }
@@ -144,11 +145,11 @@ input:focus-visible {
   line-height: 1.2;
 }
 .g-page .primary {
-  background: var(--cta-yellow);
+  background: var(--cta-green);
   color: #182a55;
 }
 .g-page .primary:not(:disabled):hover {
-  background: #ffec97;
+  background: #d0ff89;
 }
 .g-page .secondary {
   border-color: #91a9cc;
@@ -160,7 +161,7 @@ input:focus-visible {
   opacity: 0.7;
 }
 .g-page .benefits {
-  background: linear-gradient(110deg, var(--plum), var(--navy));
+  background: linear-gradient(110deg, var(--cocoa), #3c272a);
   color: #fff9f6;
 }
 .g-page .benefits-inner {
@@ -334,7 +335,7 @@ input:focus-visible {
 .g-page .plan {
   max-width: 480px;
   margin: auto;
-  background: linear-gradient(135deg, var(--plum), var(--navy));
+  background: linear-gradient(135deg, #3b2724, #22171b);
   color: #fff9f3;
   border-radius: 26px;
   padding: clamp(20px, 5vw, 42px);
@@ -396,7 +397,7 @@ input:focus-visible {
   bottom: calc(46px + env(safe-area-inset-bottom, 0px));
   height: 48px;
   min-height: 48px;
-  background: var(--cta-yellow);
+  background: var(--cta-green);
   color: #182a55;
   box-shadow: 0 8px 26px #19184738;
   font-size: 0.9rem;
@@ -404,7 +405,7 @@ input:focus-visible {
   max-width: calc(100vw - 26px);
 }
 .g-page .g-fixed:hover {
-  background: #ffec97;
+  background: #d0ff89;
 }
 .g-page .block,
 .g-page .plan {
@@ -586,5 +587,50 @@ input:focus-visible {
   }
   .g-page .lead {
     margin-top: 12px;
+  }
+}
+
+.g-page .flavor-visual {
+  width: min(100%, 780px);
+  margin: 0 auto 14px;
+}
+.g-page .flavor-visual img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: clamp(14px, 3vw, 25px);
+}
+.g-page .flavor-visual figcaption {
+  color: var(--muted);
+  margin-top: 6px;
+  text-align: center;
+  font-size: 0.8rem;
+}
+.g-page .hero .primary {
+  color: #17321e;
+  box-shadow: 0 5px 16px rgb(160 242 66 / 24%);
+}
+.g-page .g-fixed {
+  color: #17321e;
+}
+.g-page .plan .primary:disabled {
+  background: #edc759;
+  color: #281b1c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .g-page .hero .primary {
+    animation: gel-button-glow 4.2s ease-in-out 3;
+  }
+  .g-page .hero .primary:is(:hover, :focus-visible) {
+    animation-play-state: paused;
+  }
+}
+@keyframes gel-button-glow {
+  0%,
+  100% {
+    box-shadow: 0 5px 16px rgb(160 242 66 / 24%);
+  }
+  50% {
+    box-shadow: 0 5px 27px rgb(160 242 66 / 48%);
   }
 }
