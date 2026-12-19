@@ -1,24 +1,17 @@
-# Brightside Studio
+# Geladinhos Gourmet para Vender no Verão
 
-,
+Prévia de revisão baseada na estrutura dos 137 Drinks. O produto tem identidade própria, mockup ilustrativo original e calculadora demonstrativa de custo por unidade vendável.
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/f0ddff4e-82ab-4dd6-8182-87465ee4b13b).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
+## Desenvolvimento
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
+npm run build
 ```
+
+## Antes de publicar
+- Aprovar a oferta, o preço e as condições; R$ 39,90 é hipótese, não preço publicado.
+- Substituir as amostras ilustrativas por materiais validados, revisar conservação e confirmar o pacote e o formato de cada entregável.
+- Só liberar bônus confirmados e depoimentos reais autorizados, nos pontos de inserção reservados. Não inventar plano Básico.
+- Conferir suporte, políticas e entrega. Checkout e rastreamento só após autorização específica e teste separado.
+- A prévia está sem pixel, checkout, oferta de saída e créditos do Lovable. O bloqueio de indexação deve ser revisto na futura publicação. Rotas legadas redirecionam localmente para o início.

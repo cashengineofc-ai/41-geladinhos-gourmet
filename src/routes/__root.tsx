@@ -1,140 +1,46 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
   HeadContent,
+  Link,
+  Outlet,
   Scripts,
-  type ErrorComponentProps,
+  createRootRouteWithContext,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
-import appCss from "../styles.css?url";
-import salesPageCss from "../cardio-atlas-page.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
+  {
+    head: () => ({
+      meta: [
+        { charSet: "utf-8" },
+        {
+          name: "viewport",
+          content: "width=device-width, initial-scale=1, viewport-fit=cover",
+        },
+        { name: "robots", content: "noindex, nofollow" },
+      ],
+      links: [
+        { rel: "icon", type: "image/svg+xml", href: "/geladinhos-icon.svg" },
+      ],
+    }),
+    shellComponent: Shell,
+    component: Root,
+    notFoundComponent: () => (
+      <main lang="pt-BR">
+        <h1>Página não encontrada</h1>
+        <Link to="/">Voltar ao início</Link>
+      </main>
+    ),
+    errorComponent: () => (
+      <main lang="pt-BR">
+        <h1>Não foi possível carregar a página</h1>
+        <a href="/">Voltar ao início</a>
+      </main>
+    ),
+  },
+);
 
-function NotFoundComponent() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  console.error(error);
-  const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PEDI360 | Sistema visual de urgências pediátricas" },
-      { name: "description", content: "PEDI360: biblioteca digital com 153 fichas visuais, 12 módulos e seis bônus sobre urgências pediátricas." },
-      { name: "author", content: "PEDI360" },
-      { property: "og:title", content: "PEDI360 | Sistema visual de urgências pediátricas" },
-      { property: "og:description", content: "PEDI360: biblioteca digital com 153 fichas visuais, 12 módulos e seis bônus sobre urgências pediátricas." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-
-    ],
-    links: [
-      {
-        rel: "preload",
-        as: "style",
-        href: appCss,
-        fetchPriority: "low",
-        "data-cardio-app-css-preload": "",
-      },
-      {
-        rel: "preload",
-        as: "style",
-        href: salesPageCss,
-        fetchPriority: "low",
-        "data-cardio-sales-css-preload": "",
-      },
-      { rel: "preconnect", href: "https://i.imgur.com", crossOrigin: "anonymous" },
-      { rel: "dns-prefetch", href: "https://i.imgur.com" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-    ],
-  }),
-  shellComponent: RootShell,
-  component: RootComponent,
-  notFoundComponent: NotFoundComponent,
-  errorComponent: ErrorComponent,
-});
-
-function RootShell({ children }: { children: ReactNode }) {
-  useEffect(() => {
-    const applyPreloadedStylesheet = (preloadSelector: string, appliedSelector: string) => {
-      const preload = document.querySelector<HTMLLinkElement>(preloadSelector);
-      if (!preload || document.querySelector(appliedSelector)) return;
-
-      const stylesheet = document.createElement("link");
-      stylesheet.rel = "stylesheet";
-      stylesheet.href = preload.href;
-      if (appliedSelector.includes("sales")) stylesheet.dataset["cardioSalesCssApplied"] = "true";
-      else stylesheet.dataset["cardioAppCssApplied"] = "true";
-      document.head.appendChild(stylesheet);
-    };
-
-    applyPreloadedStylesheet("link[data-cardio-app-css-preload]", "link[data-cardio-app-css-applied]");
-    applyPreloadedStylesheet("link[data-cardio-sales-css-preload]", "link[data-cardio-sales-css-applied]");
-  }, []);
-
+function Shell({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <head>
@@ -148,12 +54,10 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-function RootComponent() {
+function Root() {
   const { queryClient } = Route.useRouteContext();
-
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
   );
