@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import styles from "../geladinhos.css?url";
 
 const title =
   "41 Geladinhos Gourmet | Para fazer em casa ou vender no Carnaval";
 const description =
-  "41 receitas de geladinho gourmet para fazer em família ou montar um cardápio para vender no Carnaval, com método de produção por lote e precificação.";
+  "41 receitas de geladinho gourmet para fazer em casa ou preparar para vender. Conheça também os Geladinhos Alcoólicos, uma coleção opcional para adultos.";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -22,23 +22,23 @@ export const Route = createFileRoute("/")({
 const contents = [
   [
     "01",
-    "41 receitas de geladinho gourmet",
-    "Clássicos cremosos, sabores de frutas e combinações de sobremesa, em fichas com ingredientes, preparo e rendimento.",
+    "Cremosos e clássicos",
+    "Do chocolate ao creme, sabores para servir geladinhos fora da rotina.",
   ],
   [
     "02",
-    "Calculadora por lote",
-    "Some ingredientes e embalagens e divida pelo número de unidades que você pode vender.",
+    "Frutas e combinações",
+    "Escolha entre sabores como morango, manga e maracujá e experimente novas combinações.",
   ],
   [
     "03",
-    "Cardápio editável",
-    "Escolha seus primeiros sabores, monte combos e atualize os preços quando seus custos mudarem.",
+    "Receitas com passo a passo",
+    "Consulte ingredientes, medidas, rendimento e modo de preparo em cada ficha.",
   ],
   [
     "04",
-    "Método para vender no Carnaval",
-    "Planeje o primeiro lote, calcule o custo por unidade, embale, organize os pedidos e teste quais sabores vale repor.",
+    "Para fazer em casa ou vender",
+    "Prepare os favoritos da família ou comece a oferecer os sabores que você mais gostou de fazer.",
   ],
 ];
 const flavorExamples = [
@@ -55,42 +55,30 @@ const flavorExamples = [
 
 const faq = [
   [
+    "O que vem no guia principal?",
+    "São 41 receitas digitais de geladinhos gourmet, com ingredientes, medidas, rendimento e modo de preparo.",
+  ],
+  [
     "Serve para quem quer fazer só para a família?",
-    "Sim. Você pode usar as fichas para escolher sabores e preparar em casa. A calculadora, o cardápio e o método de venda são para quem quiser oferecer por encomenda ou em eventos.",
+    "Sim. Escolha o sabor e siga a ficha. Você pode fazer para servir em casa, dividir com a família ou levar para um encontro.",
   ],
   [
-    "O guia mostra quais sabores mais vendem no Carnaval?",
-    "O guia sugere sabores para montar e testar um cardápio. A melhor saída varia conforme o local, o público e o preço.",
+    "Posso preparar as receitas para vender?",
+    "Sim. O mesmo guia serve para quem quer preparar sabores para oferecer por encomenda ou em eventos. O conteúdo é de receitas, não uma consultoria de vendas.",
   ],
   [
-    "Preciso começar com muitos sabores?",
-    "Não. A proposta é começar com um cardápio pequeno e ampliar conforme a procura e sua capacidade de produção.",
-  ],
-  [
-    "A calculadora define o meu preço de venda?",
-    "Não. Ela mostra o custo com os dados informados. Para definir o preço, considere também mão de obra, energia, transporte, taxas e a margem que deseja.",
-  ],
-  [
-    "Preciso usar as mesmas embalagens do exemplo?",
-    "Não. Use o custo da embalagem e o rendimento do lote que você realmente produz.",
+    "Os Geladinhos Alcoólicos estão incluídos?",
+    "Não. Geladinhos Alcoólicos é um adicional opcional para adultos, separado das 41 receitas do guia principal.",
   ],
   [
     "O material é físico ou digital?",
-    "O formato previsto é digital: 41 receitas, método de venda, calculadora e cardápio editável.",
-  ],
-  [
-    "Qual é a validade dos geladinhos?",
-    "O prazo depende da receita, do processo e das condições de conservação. A prévia não estabelece validade ou protocolo de armazenamento.",
+    "O guia é digital. O livro e os geladinhos mostrados nas imagens ilustram as receitas.",
   ],
   [
     "Já posso comprar?",
     "Ainda não. Esta é uma prévia para revisão e não recebe pagamentos.",
   ],
 ];
-const brl = (value: number) =>
-  new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
-    value,
-  );
 
 function Section({
   id,
@@ -122,97 +110,6 @@ function Section({
   );
 }
 
-function Sample() {
-  const [produced, setProduced] = useState("30");
-  const [loss, setLoss] = useState("2");
-  const [ingredients, setIngredients] = useState("31.5");
-  const [packing, setPacking] = useState("7");
-  const valid =
-    [produced, loss, ingredients, packing].every(
-      (v) => v.trim() !== "" && Number.isFinite(Number(v)) && Number(v) >= 0,
-    ) &&
-    Number.isInteger(Number(produced)) &&
-    Number.isInteger(Number(loss)) &&
-    Number(produced) > Number(loss);
-  const units = Number(produced) - Number(loss);
-  const cost = Number(ingredients) + Number(packing);
-  return (
-    <div className="sample">
-      <div className="sample-copy">
-        <p className="tag">EXEMPLO ILUSTRATIVO</p>
-        <h3>Quanto custa o seu lote?</h3>
-        <p>
-          Altere os números e veja o custo por unidade vendável. Neste exemplo,
-          contamos todo o custo do lote, inclusive das unidades que não serão
-          vendidas.
-        </p>
-        <small>Não inclui energia, mão de obra, taxas ou transporte.</small>
-      </div>
-      <div className="calc">
-        <div className="fields">
-          <label>
-            Unidades produzidas
-            <input
-              type="number"
-              min={1}
-              step={1}
-              value={produced}
-              onChange={(e) => setProduced(e.target.value)}
-            />
-          </label>
-          <label>
-            Unidades perdidas
-            <input
-              type="number"
-              min={0}
-              step={1}
-              value={loss}
-              onChange={(e) => setLoss(e.target.value)}
-            />
-          </label>
-          <label>
-            Ingredientes (R$)
-            <input
-              type="number"
-              min={0}
-              step="0.01"
-              value={ingredients}
-              onChange={(e) => setIngredients(e.target.value)}
-            />
-          </label>
-          <label>
-            Embalagens (R$)
-            <input
-              type="number"
-              min={0}
-              step="0.01"
-              value={packing}
-              onChange={(e) => setPacking(e.target.value)}
-            />
-          </label>
-        </div>
-        <output aria-live="polite">
-          {valid ? (
-            <>
-              <span>
-                {units} unidades vendáveis · lote de {brl(cost)}
-              </span>
-              <strong>
-                {brl(cost / units)} <small>por unidade</small>
-              </strong>
-            </>
-          ) : (
-            <span>
-              Informe custos não negativos e uma quantidade produzida maior que
-              as perdas, em unidades inteiras.
-            </span>
-          )}
-        </output>
-      </div>
-    </div>
-  );
-}
-
 function Index() {
   return (
     <div className="g-page" id="topo">
@@ -223,15 +120,14 @@ function Index() {
             <strong>GOURMET</strong>
           </a>
           <div className="hero-inner">
-            <p className="tag hero-tag">GUIA DIGITAL · RECEITAS E VENDA</p>
+            <p className="tag hero-tag">GUIA DIGITAL · 41 RECEITAS</p>
             <h1>
-              41 Geladinhos Gourmet{" "}
-              <em>para fazer em casa ou vender no Carnaval.</em>
+              41 Geladinhos Gourmet <em>para fazer em casa ou vender.</em>
             </h1>
             <p className="lead">
-              Escolha os sabores com a família ou use o mesmo guia para fazer
-              renda extra: monte seu cardápio, prepare por lote e calcule quanto
-              cobrar.
+              Chocolate cremoso, morango com creme, maracujá e muito mais.
+              Escolha o sabor e siga a receita, seja pra dividir em casa ou
+              preparar pra vender no Carnaval.
             </p>
             <picture>
               <source
@@ -254,7 +150,7 @@ function Index() {
                 Ver Plano Completo <span aria-hidden="true">↓</span>
               </a>
               <a className="btn secondary" href="#amostras">
-                Ver sabores e amostra
+                Conhecer os sabores
               </a>
             </div>
           </div>
@@ -264,14 +160,14 @@ function Index() {
         <section className="benefits" aria-label="Benefícios">
           <div className="wrap benefits-inner">
             <span>✓ 41 receitas</span>
-            <span>✓ Preparo e rendimento por lote</span>
-            <span>✓ Cardápio e método de venda</span>
+            <span>✓ Ingredientes e modo de preparo</span>
+            <span>✓ Para fazer em casa ou vender</span>
           </div>
         </section>
         <Section
           id="amostras"
           label="PROVE A IDEIA"
-          heading="Quais sabores entram no seu primeiro lote?"
+          heading="Qual sabor você vai fazer primeiro?"
         >
           <figure className="flavor-visual">
             <picture>
@@ -304,7 +200,11 @@ function Index() {
               </li>
             ))}
           </ul>
-          <Sample />
+          <p className="section-text flavor-note">
+            Comece pelos seus favoritos: chocolate pra quem gosta de um sabor
+            intenso, morango com creme pra servir em casa e maracujá pra quem
+            prefere uma fruta mais azedinha.
+          </p>
         </Section>
         <Section
           id="metodo"
@@ -314,18 +214,19 @@ function Index() {
         >
           <div className="compare">
             <article className="card">
-              <h3>Para fazer em casa</h3>
+              <h3>Pra fazer em casa</h3>
               <p>
-                Escolha os sabores com a família, use o rendimento da ficha para
-                ajustar a quantidade e prepare o lote para compartilhar.
+                Escolha um sabor, veja quanto a receita rende e prepare pra
+                servir depois do almoço, dividir com a família ou levar pra um
+                encontro.
               </p>
             </article>
             <article className="card">
-              <h3>Para vender no Carnaval</h3>
+              <h3>Pra preparar e vender</h3>
               <p>
-                Comece com três a cinco sabores, faça um lote piloto, anote
-                custos e perdas, defina preços e combos e reponha conforme a
-                procura.
+                Use as fichas pra repetir os sabores que deram certo pra você e
+                oferecer opções diferentes por encomenda, em festas ou no
+                Carnaval.
               </p>
             </article>
           </div>
@@ -333,7 +234,7 @@ function Index() {
         <Section
           id="conteudo"
           label="POR DENTRO DO KIT"
-          heading="41 receitas e um método do preparo à venda."
+          heading="41 receitas, do primeiro ingrediente ao freezer."
         >
           <div className="cards">
             {contents.map(([no, name, body]) => (
@@ -347,33 +248,33 @@ function Index() {
         </Section>
         <Section
           id="comparacao"
-          label="NA PRÁTICA"
-          heading="Do preço no chute ao custo anotado."
+          label="FUNDAMENTOS DO GUIA"
+          heading="Saiba o que separar antes de começar."
           tone="tint"
         >
           <div className="compare">
             <article className="card">
-              <h3>Sem uma ficha de lote</h3>
+              <h3>O que vai na receita</h3>
               <ul>
-                <li>Embalagem costuma ficar fora da conta.</li>
-                <li>A porção e o rendimento mudam a cada preparo.</li>
-                <li>O preço começa pelo que o vizinho cobra.</li>
+                <li>Ingredientes listados por sabor.</li>
+                <li>Medidas para seguir o preparo.</li>
+                <li>Rendimento indicado na ficha.</li>
               </ul>
             </article>
             <article className="card highlight">
-              <h3>Com a proposta do kit</h3>
+              <h3>O que fazer com cada ingrediente</h3>
               <ul>
-                <li>Ingredientes e embalagens na mesma conta.</li>
-                <li>Rendimento vendável registrado.</li>
-                <li>Custo real como ponto de partida do preço.</li>
+                <li>Etapas do preparo na ordem.</li>
+                <li>Como montar o geladinho no saquinho.</li>
+                <li>Orientação de congelamento da receita.</li>
               </ul>
             </article>
           </div>
         </Section>
         <Section
           id="material"
-          label="MATERIAL DIGITAL"
-          heading="Consulte na cozinha, no celular ou no computador."
+          label="GUIA DIGITAL"
+          heading="Receitas pra consultar na cozinha."
           tone="teal"
         >
           <div className="material">
@@ -381,9 +282,8 @@ function Index() {
               ▤
             </div>
             <p>
-              Ficha para consultar durante o preparo, calculadora para atualizar
-              os custos e um cardápio para mostrar os sabores. Tudo pensado para
-              trabalhar com seus próprios números.
+              Abra a ficha no celular, separe os ingredientes e siga o passo a
+              passo sem precisar procurar a receita em vários lugares.
             </p>
           </div>
         </Section>
@@ -392,14 +292,14 @@ function Index() {
         <Section
           id="passo-a-passo"
           label="COMO USAR"
-          heading="Da escolha do sabor ao primeiro lote."
+          heading="Do sabor que você escolheu ao geladinho pronto."
         >
           <ol className="cards steps">
             {[
-              "Escolha seus primeiros sabores",
-              "Prepare e confira o rendimento",
-              "Separe para casa ou calcule o preço",
-              "Se for vender, monte seus combos",
+              "Escolha o sabor",
+              "Separe os ingredientes",
+              "Siga o preparo da ficha",
+              "Congele e sirva",
             ].map((step, i) => (
               <li className="card" key={step}>
                 <span className="step-no">{i + 1}</span>
@@ -412,16 +312,17 @@ function Index() {
         <Section
           id="planos"
           label="PLANO COMPLETO"
-          heading="As 41 receitas e o método completo em um só guia."
+          heading="Leve as 41 receitas de Geladinhos Gourmet."
           tone="tint"
         >
           <article id="plano-completo" className="plan">
             <p className="tag">ACESSO DIGITAL</p>
             <h3>41 Geladinhos Gourmet</h3>
             <ul>
-              {contents.map(([, name]) => (
-                <li key={name}>✓ {name}</li>
-              ))}
+              <li>✓ 41 receitas de geladinhos gourmet</li>
+              <li>✓ Ingredientes e medidas por receita</li>
+              <li>✓ Modo de preparo e rendimento</li>
+              <li>✓ Para fazer em casa ou preparar para vender</li>
             </ul>
             <button type="button" className="btn primary" disabled>
               Checkout indisponível na prévia
@@ -430,13 +331,13 @@ function Index() {
         </Section>
         <Section
           id="informacoes"
-          label="INFORMAÇÕES IMPORTANTES"
-          heading="Planeje com os números do seu próprio negócio."
+          label="ADICIONAL OPCIONAL · PARA ADULTOS"
+          heading="Geladinhos Alcoólicos"
         >
           <p className="section-text">
-            Custos variam conforme região, porção e fornecedor. A simulação é
-            ilustrativa, sem garantia de renda ou margem. Esta página não recebe
-            pagamentos.
+            Sabores e drinques deliciosos com álcool, para adultos. A coleção é
+            separada das 41 receitas principais, com ideias como caipirinha de
+            limão, piña colada e maracujá com vodka.
           </p>
         </Section>
         <Section
@@ -457,7 +358,7 @@ function Index() {
         <Section
           id="oferta-final"
           label="41 GELADINHOS GOURMET"
-          heading="Faça seus sabores favoritos em casa ou monte seu cardápio de Carnaval."
+          heading="Escolha seu sabor. O passo a passo já está no guia."
           tone="teal"
         >
           <div className="actions">
