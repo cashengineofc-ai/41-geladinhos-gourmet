@@ -41,6 +41,18 @@ const contents = [
     "Planeje o primeiro lote, calcule o custo por unidade, embale, organize os pedidos e teste quais sabores vale repor.",
   ],
 ];
+const flavorExamples = [
+  ["chocolate", "Chocolate"],
+  ["strawberry", "Morango"],
+  ["mango", "Manga"],
+  ["passion", "Maracujá"],
+  ["cream", "Creme"],
+  ["pistachio", "Pistache"],
+  ["blueberry", "Mirtilo"],
+  ["raspberry", "Framboesa"],
+  ["cookies", "Cookies & creme"],
+] as const;
+
 const faq = [
   [
     "Serve para quem quer fazer só para a família?",
@@ -261,23 +273,17 @@ function Index() {
           label="PROVE A IDEIA"
           heading="Quais sabores entram no seu primeiro lote?"
         >
-          <div className="cards" style={{ marginBottom: 20 }}>
-            <article className="card">
-              <p className="tag">CHOCOLATE</p>
-              <h3>Brigadeiro cremoso</h3>
-              <p>Um sabor de sobremesa para abrir o cardápio.</p>
-            </article>
-            <article className="card">
-              <p className="tag">MORANGO</p>
-              <h3>Morango com creme</h3>
-              <p>Fruta e cremosidade em um mesmo geladinho.</p>
-            </article>
-            <article className="card">
-              <p className="tag">CREME</p>
-              <h3>Leite em pó cremoso</h3>
-              <p>Um clássico para provar em casa ou oferecer no combo.</p>
-            </article>
-          </div>
+          <ul
+            className="flavor-strip"
+            aria-label="Nove ideias de sabores para o cardápio"
+          >
+            {flavorExamples.map(([flavor, name]) => (
+              <li key={flavor} data-flavor={flavor}>
+                <span className="flavor-swatch" aria-hidden="true" />
+                {name}
+              </li>
+            ))}
+          </ul>
           <Sample />
         </Section>
         <Section

@@ -19,9 +19,13 @@ input:focus-visible {
   outline-offset: 4px;
 }
 .g-page {
-  --ink: #392524;
-  --accent-text: #784239;
-  --berry: #923654;
+  --ink: #2d2031;
+  --plum: #38213e;
+  --navy: #202943;
+  --neon-pink: #e89ac4;
+  --neon-blue: #9ccce8;
+  --accent-text: #793759;
+  --berry: #883456;
   --cream: #fff7ee;
   --muted: #5f4945;
   --border: #e8dce0;
@@ -63,14 +67,14 @@ input:focus-visible {
   font-style: normal;
   color: var(--accent-text);
   text-decoration: underline;
-  text-decoration-color: #e9a9bf;
+  text-decoration-color: var(--neon-pink);
   text-decoration-thickness: 0.13em;
   text-underline-offset: 0.12em;
 }
 .g-page .hero {
   background:
-    radial-gradient(ellipse at 50% 84%, #e3eef9, transparent 66%),
-    linear-gradient(125deg, #f6e4ed, #fff8ef 60%);
+    radial-gradient(ellipse at 80% 64%, #dcecf8, transparent 58%),
+    linear-gradient(125deg, #f7e7f2, #fff8ef 58%);
   padding: 18px 0 46px;
 }
 .g-page .wordmark {
@@ -148,7 +152,7 @@ input:focus-visible {
   background: #762744;
 }
 .g-page .secondary {
-  border-color: #a7bdd3;
+  border-color: #8caec8;
   background: #fff9f3;
   color: #47302d;
 }
@@ -157,8 +161,8 @@ input:focus-visible {
   opacity: 0.7;
 }
 .g-page .benefits {
-  background: #f3e1e9;
-  color: var(--ink);
+  background: linear-gradient(110deg, var(--plum), var(--navy));
+  color: #fff9f6;
 }
 .g-page .benefits-inner {
   display: flex;
@@ -331,7 +335,7 @@ input:focus-visible {
 .g-page .plan {
   max-width: 480px;
   margin: auto;
-  background: #4a2c2a;
+  background: linear-gradient(135deg, var(--plum), var(--navy));
   color: #fff9f3;
   border-radius: 26px;
   padding: clamp(20px, 5vw, 42px);
@@ -473,4 +477,91 @@ input:focus-visible {
   .g-page #conteudo .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.g-page .flavor-strip {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.g-page .flavor-strip li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fffbf8;
+  color: var(--ink);
+  text-align: center;
+  font-size: 0.83rem;
+  font-weight: 740;
+  line-height: 1.2;
+}
+
+.g-page .flavor-swatch {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 19px;
+  border-radius: 6px;
+  background: var(--flavor);
+  box-shadow: inset 0 0 0 1px rgb(45 32 49 / 20%);
+}
+
+[data-flavor="chocolate"] {
+  --flavor: #633329;
+}
+[data-flavor="strawberry"] {
+  --flavor: #f08fa9;
+}
+[data-flavor="mango"] {
+  --flavor: #f6a138;
+}
+[data-flavor="passion"] {
+  --flavor: #e3b644;
+}
+[data-flavor="cream"] {
+  --flavor: #f3dfba;
+}
+[data-flavor="pistachio"] {
+  --flavor: #a7b764;
+}
+[data-flavor="blueberry"] {
+  --flavor: #8375a7;
+}
+[data-flavor="raspberry"] {
+  --flavor: #cb4876;
+}
+[data-flavor="cookies"] {
+  --flavor: #f1e4d6;
+}
+[data-flavor="cookies"] .flavor-swatch {
+  background:
+    radial-gradient(circle at 30% 35%, #5d494f 1px, transparent 2px),
+    radial-gradient(circle at 68% 67%, #5d494f 1px, transparent 2px),
+    var(--flavor);
+}
+@media (max-width: 1000px) {
+  .g-page .flavor-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .g-page .flavor-strip li {
+    padding: 7px 4px;
+    gap: 5px;
+    font-size: 0.78rem;
+  }
+}
+.g-page :is(a, button, input, summary):focus-visible {
+  outline-color: #2c5c88;
+}
+.g-page :is(.plan, .benefits) :is(a, button):focus-visible {
+  outline-color: var(--neon-blue);
 }
