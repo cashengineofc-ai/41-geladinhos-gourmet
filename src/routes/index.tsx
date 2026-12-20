@@ -378,24 +378,43 @@ function Index() {
         </Section>
         <Section
           id="planos"
-          label="PLANO COMPLETO"
-          heading="Leve as 41 receitas de Geladinhos Gourmet."
+          label="COMPARE OS PLANOS"
+          heading="Escolha como você quer começar."
           tone="tint"
         >
-          <article id="plano-completo" className="plan">
-            <p className="tag">ACESSO DIGITAL</p>
-            <h3>41 Geladinhos Gourmet</h3>
-            <ul>
-              <li>✓ 41 receitas de geladinhos gourmet</li>
-              <li>✓ Ingredientes e medidas por receita</li>
-              <li>✓ Seis bônus complementares</li>
-              <li>✓ Modo de preparo e rendimento</li>
-              <li>✓ Para fazer em casa ou preparar para vender</li>
-            </ul>
-            <button type="button" className="btn primary" disabled>
-              Checkout indisponível na prévia
-            </button>
-          </article>
+          <div className="plans-preview">
+            <article id="plano-basico" className="plan plan-basic">
+              <p className="tag">PLANO DE ENTRADA</p>
+              <h3>Plano Básico</h3>
+              <p className="plan-price">R$ 9,90</p>
+              <p className="plan-payment">Pagamento único</p>
+              <ul>
+                <li>✓ Seleção inicial de receitas</li>
+                <li>✓ Ingredientes, medidas e preparo</li>
+                <li>✓ Material digital para consultar no celular</li>
+                <li>Não inclui os bônus do Completo</li>
+              </ul>
+              <button type="button" className="btn secondary" disabled>
+                Compra indisponível na prévia
+              </button>
+            </article>
+            <article id="plano-completo" className="plan plan-featured">
+              <p className="tag">COLEÇÃO COMPLETA + 6 BÔNUS</p>
+              <h3>Plano Completo</h3>
+              <p className="plan-price">R$ 29,90</p>
+              <p className="plan-payment">Pagamento único</p>
+              <ul>
+                <li>✓ 41 receitas de geladinhos gourmet</li>
+                <li>✓ Ingredientes, medidas e rendimento</li>
+                <li>✓ Preparo ilustrado por receita</li>
+                <li>✓ Seis bônus complementares</li>
+              </ul>
+              <button type="button" className="btn primary" disabled>
+                Compra indisponível na prévia
+              </button>
+            </article>
+          </div>
+          <p className="plans-preview-note">Página de prévia. Não recebe pagamentos.</p>
         </Section>
         <Section
           id="informacoes"

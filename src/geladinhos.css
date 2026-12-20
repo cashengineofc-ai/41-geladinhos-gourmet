@@ -854,3 +854,23 @@ input:focus-visible {
   .g-page .bonus-sheet { padding-inline: 6px; }
   .g-page .bonus-includes { font-size: .84rem; }
 }
+
+/* Preview das duas opções; a página não incorpora checkout. */
+.g-page .plans-preview {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px; align-items: stretch; max-width: 950px; margin: 0 auto;
+}
+.g-page .plans-preview .plan {
+  display: flex; flex-direction: column; align-items: flex-start;
+  width: 100%; max-width: none; min-width: 0; margin: 0;
+}
+.g-page .plans-preview .plan-featured { border: 2px solid #a73356; box-shadow: 0 6px 0 #a72e5228; }
+.g-page .plans-preview .plan-price {
+  margin: 9px 0 0; color: var(--plum); font-size: clamp(2rem,4vw,3.35rem);
+  font-weight: 900; line-height: 1.05; letter-spacing: -.05em;
+}
+.g-page .plans-preview .plan-payment { color: var(--ink); font-size: .9rem; }
+.g-page .plans-preview .plan button { margin-top: auto; }
+.g-page .plans-preview .plan-basic button { color: var(--plum); border-color: #c897a7; background: #fff9f1; }
+.g-page .plans-preview-note { margin: 14px auto 0; color: var(--ink); text-align: center; font-size: .88rem; }
+@media(max-width: 620px) { .g-page .plans-preview { grid-template-columns: 1fr; } }
