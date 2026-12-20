@@ -795,3 +795,39 @@ input:focus-visible {
   .g-page .recipe-gallery-rail { scrollbar-width: thin; }
   .g-page .recipe-gallery-rail::-webkit-scrollbar { display: block; height: 6px; }
 }
+
+/* Bônus incluídos e espaço reservado exclusivamente a avaliações reais. */
+.g-page .bonus-gallery {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.g-page .bonus-card {
+  min-width: 0; overflow: hidden; color: var(--ink);
+  background: #fff9f1; border: 1px solid #e6b7c3; border-radius: 17px;
+  box-shadow: 0 5px 0 #8d315227;
+}
+.g-page .bonus-image {
+  position: relative; width: 100%; aspect-ratio: 1; overflow: hidden;
+  background: #fff0d9;
+}
+.g-page .bonus-image img {
+  position: absolute; width: 300%; height: 200%; max-width: none; display: block;
+}
+.g-page .bonus-copy { padding: 14px 16px 17px; }
+.g-page .bonus-kicker {
+  display: block; color: #832443; font-size: .75rem; letter-spacing: .12em; font-weight: 900;
+}
+.g-page .bonus-copy h3 { margin: 4px 0 7px; font-size: clamp(1.23rem, 2.2vw, 1.55rem); }
+.g-page .bonus-copy p { color: var(--muted); font-size: .93rem; }
+.g-page .reviews-empty {
+  max-width: 570px; margin-inline: auto; color: var(--muted);
+  text-align: center; padding: 12px 16px; background: #fff9f1; border-radius: 10px;
+}
+@media(max-width: 770px) {
+  .g-page .bonus-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media(max-width: 475px) {
+  .g-page .bonus-gallery { gap: 8px; }
+  .g-page .bonus-copy { padding: 10px; }
+  .g-page .bonus-copy p { font-size: .84rem; line-height: 1.4; }
+}

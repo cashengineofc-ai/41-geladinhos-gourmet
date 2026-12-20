@@ -42,6 +42,15 @@ const contents = [
     "Prepare os favoritos da família ou comece a oferecer os sabores que você mais gostou de fazer.",
   ],
 ];
+const bonuses = [
+  ["Cremosidade sem Mistério", "Entenda por que o geladinho fica duro, cria cristais ou separa, e o que ajustar no próximo lote."],
+  ["Casquinhas, Caldas e Recheios", "Aprenda acabamentos como casquinha de chocolate, recheio no saquinho e efeito marmorizado."],
+  ["Trocas que Funcionam", "Veja alternativas quando faltar um ingrediente e o que pode mudar na textura e no sabor."],
+  ["Saquinho Bem Fechado", "Veja como escolher a embalagem, medir a porção, usar o funil e fechar sem vazamento."],
+  ["Do Freezer à Caixa Térmica", "Organize os lotes por sabor e veja como preparar os geladinhos para levar a festas ou vender."],
+  ["Monte sua Coleção de Sabores", "Combine trios de clássicos, frutados e chocolatudos para servir ou oferecer."],
+] as const;
+
 const faq = [
   [
     "O que vem no guia principal?",
@@ -241,8 +250,23 @@ function Index() {
             </p>
           </div>
         </Section>
-        {/* Bônus e depoimentos ficam ocultos até haver material aprovado; preservar estes pontos de inserção. */}
-        <div id="bonus" hidden />
+        <Section id="bonus" label="INCLUSOS NO PLANO COMPLETO" heading="6 bônus pra ir além da receita." tone="tint">
+          <ul className="bonus-gallery" aria-label="Seis bônus do Plano Completo">
+            {bonuses.map(([name, detail], index) => (
+              <li className="bonus-card" key={name}>
+                <div className="bonus-image">
+                  <img src="/geladinhos-bonus-colecao.webp" alt="" width={1200} height={800} loading="lazy" decoding="async"
+                    style={{ left: `${-100 * (index % 3)}%`, top: `${-100 * Math.floor(index / 3)}%` }} />
+                </div>
+                <div className="bonus-copy">
+                  <span className="bonus-kicker">BÔNUS {String(index + 1).padStart(2, "0")}</span>
+                  <h3>{name}</h3>
+                  <p>{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Section>
         <Section
           id="passo-a-passo"
           label="COMO USAR"
@@ -262,7 +286,11 @@ function Index() {
             ))}
           </ol>
         </Section>
-        <div id="depoimentos" hidden />
+        <Section id="depoimentos" label="DEPOIMENTOS" heading="O que nossos clientes falam" tone="tint">
+          <div className="reviews-empty">
+            <p>Ainda não há avaliações publicadas para esta edição do guia.</p>
+          </div>
+        </Section>
         <Section
           id="planos"
           label="PLANO COMPLETO"
@@ -275,6 +303,7 @@ function Index() {
             <ul>
               <li>✓ 41 receitas de geladinhos gourmet</li>
               <li>✓ Ingredientes e medidas por receita</li>
+              <li>✓ Seis bônus complementares</li>
               <li>✓ Modo de preparo e rendimento</li>
               <li>✓ Para fazer em casa ou preparar para vender</li>
             </ul>
