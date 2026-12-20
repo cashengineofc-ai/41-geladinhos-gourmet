@@ -463,12 +463,6 @@ function Index() {
           </div>
         </Section>
       </main>
-      <footer className="g-footer">
-        <div className="wrap">
-          <strong>41 Geladinhos Gourmet</strong>
-          <a href="#topo">Voltar ao topo ↑</a>
-        </div>
-      </footer>
       <a href="#plano-completo" className="g-fixed">
         Ver Plano Completo <span aria-hidden="true">↓</span>
       </a>
