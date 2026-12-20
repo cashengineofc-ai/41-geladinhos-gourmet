@@ -12,7 +12,18 @@ const recipes = [
   "Doce de leite com flor de sal",
 ] as const;
 
-export function GelRecipeGallery() {
+const alcoholicRecipes = [
+  "Caipirinha de Limão",
+  "Piña Colada Cremosa",
+  "Maracujá com Vodka",
+  "Morango com Rum",
+] as const;
+
+export function GelRecipeGallery({ collection = "principal" }: { collection?: "principal" | "alcoolicos" } = {}) {
+  const optional = collection === "alcoolicos";
+  const items = optional ? alcoholicRecipes : recipes;
+  const folder = optional ? "/fichas-geladinhos-alcoolicos/" : "/fichas-geladinhos/";
+  const helpId = optional ? "gel-alcohol-gallery-help" : "gel-gallery-help";
   const rail = useRef<HTMLDivElement>(null);
   const duplicate = useRef<HTMLOListElement>(null);
 
@@ -97,18 +108,18 @@ export function GelRecipeGallery() {
     };
   }, []);
 
-  const cards = recipes.map((name, index) => {
+  const cards = items.map((name, index) => {
     const number = String(index + 1).padStart(2, "0");
     return (
       <li className="recipe-gallery-card" key={name}>
         <div className="recipe-card-caption"><span className="recipe-card-num">{number}</span><span>{name}</span></div>
         <div className="recipe-card-pages">
           <figure>
-            <img src={"/fichas-geladinhos/" + number + "-mini.webp"} alt={"Ingredientes e medidas: " + name} width={450} height={600} decoding="async" loading="lazy" draggable={false} />
+            <img src={folder + number + "-mini.webp"} alt={"Ingredientes e medidas: " + name} width={450} height={600} decoding="async" loading="lazy" draggable={false} />
             <figcaption>Ingredientes</figcaption>
           </figure>
           <figure>
-            <img src={"/fichas-geladinhos/" + number + "-preparo-mini.webp"} alt={"Passo a passo ilustrado: " + name} width={450} height={600} decoding="async" loading="lazy" draggable={false} />
+            <img src={folder + number + "-preparo-mini.webp"} alt={"Passo a passo ilustrado: " + name} width={450} height={600} decoding="async" loading="lazy" draggable={false} />
             <figcaption>Modo de preparo</figcaption>
           </figure>
         </div>
@@ -118,8 +129,10 @@ export function GelRecipeGallery() {
 
   return (
     <div className="recipe-gallery">
-      <p className="recipe-gallery-intro" id="gel-gallery-help">Veja os 9 sabores e o preparo de cada um, lado a lado.</p>
-      <div className="recipe-gallery-rail" ref={rail} tabIndex={0} role="region" aria-label="Amostras de receitas 1 a 9" aria-describedby="gel-gallery-help">
+      <p className="recipe-gallery-intro" id={helpId}>
+        {optional ? "Confira quatro amostras do adicional: ingredientes e preparo lado a lado." : "Veja os 9 sabores e o preparo de cada um, lado a lado."}
+      </p>
+      <div className="recipe-gallery-rail" ref={rail} tabIndex={0} role="region" aria-label={optional ? "Amostras de Geladinhos Alcoólicos" : "Amostras de receitas 1 a 9"} aria-describedby={helpId}>
         <ol className="recipe-gallery-sequence">{cards}</ol>
         <ol className="recipe-gallery-sequence recipe-gallery-repeat" aria-hidden="true" ref={duplicate}>{cards}</ol>
       </div>

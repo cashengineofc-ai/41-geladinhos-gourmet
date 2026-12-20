@@ -434,6 +434,7 @@ function Index() {
             separada das 41 receitas principais, com ideias como caipirinha de
             limão, piña colada e maracujá com vodka.
           </p>
+          <GelRecipeGallery collection="alcoolicos" />
         </Section>
         <Section
           id="faq"
