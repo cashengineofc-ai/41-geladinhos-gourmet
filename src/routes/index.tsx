@@ -43,12 +43,90 @@ const contents = [
   ],
 ];
 const bonuses = [
-  ["Cremosidade sem Mistério", "Entenda por que o geladinho fica duro, cria cristais ou separa, e o que ajustar no próximo lote."],
-  ["Casquinhas, Caldas e Recheios", "Aprenda acabamentos como casquinha de chocolate, recheio no saquinho e efeito marmorizado."],
-  ["Trocas que Funcionam", "Veja alternativas quando faltar um ingrediente e o que pode mudar na textura e no sabor."],
-  ["Saquinho Bem Fechado", "Veja como escolher a embalagem, medir a porção, usar o funil e fechar sem vazamento."],
-  ["Do Freezer à Caixa Térmica", "Organize os lotes por sabor e veja como preparar os geladinhos para levar a festas ou vender."],
-  ["Monte sua Coleção de Sabores", "Combine trios de clássicos, frutados e chocolatudos para servir ou oferecer."],
+  {
+    "name": "Cremosidade sem Mistério",
+    "label": "Guia de textura",
+    "examples": [
+      "Cristais de gelo",
+      "Mistura separada",
+      "Textura dura"
+    ],
+    "items": [
+      "Checklist da base e do congelamento.",
+      "Tabela de problemas e possíveis causas.",
+      "Ajustes para experimentar no próximo lote."
+    ]
+  },
+  {
+    "name": "Casquinhas, Caldas e Recheios",
+    "label": "Técnicas ilustradas",
+    "examples": [
+      "Casquinha fina",
+      "Veios de calda",
+      "Centro recheado"
+    ],
+    "items": [
+      "Como forrar o saquinho com chocolate.",
+      "Como aplicar calda sem perder o marmorizado.",
+      "Como dosar o recheio e fechar o saquinho."
+    ]
+  },
+  {
+    "name": "Trocas que Funcionam",
+    "label": "Guia de substituições",
+    "examples": [
+      "Ingrediente original",
+      "Alternativa",
+      "O que muda"
+    ],
+    "items": [
+      "Quadro de alternativas para itens da base e do sabor.",
+      "Indicação do que muda na textura e no sabor.",
+      "Alertas para trocas que pedem teste em lote pequeno."
+    ]
+  },
+  {
+    "name": "Saquinho Bem Fechado",
+    "label": "Guia de envase",
+    "examples": [
+      "Meça a porção",
+      "Deixe espaço",
+      "Faça o nó"
+    ],
+    "items": [
+      "Como escolher o saquinho e o funil.",
+      "Como medir a porção e deixar espaço para o nó.",
+      "Como conferir a vedação antes de congelar."
+    ]
+  },
+  {
+    "name": "Do Freezer à Caixa Térmica",
+    "label": "Checklist de transporte",
+    "examples": [
+      "Identifique",
+      "Organize",
+      "Transporte"
+    ],
+    "items": [
+      "Modelo para identificar lotes e sabores.",
+      "Checklist para arrumar a caixa térmica.",
+      "Como separar as porções para a saída ou entrega."
+    ]
+  },
+  {
+    "name": "Monte sua Coleção de Sabores",
+    "label": "Combinações prontas",
+    "examples": [
+      "Trio clássico",
+      "Trio frutado",
+      "Trio de sobremesa"
+    ],
+    "items": [
+      "Trios montados com as receitas do guia.",
+      "Combinações de clássicos, frutados e chocolatudos.",
+      "Sugestões para servir em casa ou montar um cardápio."
+    ]
+  }
 ] as const;
 
 const faq = [
@@ -252,16 +330,23 @@ function Index() {
         </Section>
         <Section id="bonus" label="INCLUSOS NO PLANO COMPLETO" heading="6 bônus pra ir além da receita." tone="tint">
           <ul className="bonus-gallery" aria-label="Seis bônus do Plano Completo">
-            {bonuses.map(([name, detail], index) => (
-              <li className="bonus-card" key={name}>
-                <div className="bonus-image">
-                  <img src="/geladinhos-bonus-colecao.webp" alt="" width={1200} height={800} loading="lazy" decoding="async"
-                    style={{ left: `${-100 * (index % 3)}%`, top: `${-100 * Math.floor(index / 3)}%` }} />
+            {bonuses.map(({ name, label, examples, items }, index) => (
+              <li className="bonus-card" key={name} data-bonus={index + 1}>
+                <div className="bonus-visual" aria-hidden="true">
+                  <div className="bonus-sheet">
+                    <span className="bonus-sheet-tag">{label}</span>
+                    {examples.map((example, step) => (
+                      <div className="bonus-sheet-row" key={example}><span>{step + 1}</span>{example}</div>
+                    ))}
+                  </div>
                 </div>
                 <div className="bonus-copy">
                   <span className="bonus-kicker">BÔNUS {String(index + 1).padStart(2, "0")}</span>
                   <h3>{name}</h3>
-                  <p>{detail}</p>
+                  <p className="bonus-delivers">O que você recebe</p>
+                  <ul className="bonus-includes">
+                    {items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
                 </div>
               </li>
             ))}
