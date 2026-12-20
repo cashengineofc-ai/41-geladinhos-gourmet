@@ -330,15 +330,12 @@ function Index() {
         </Section>
         <Section id="bonus" label="INCLUSOS NO PLANO COMPLETO" heading="6 bônus pra ir além da receita." tone="tint">
           <ul className="bonus-gallery" aria-label="Seis bônus do Plano Completo">
-            {bonuses.map(({ name, label, examples, items }, index) => (
+            {bonuses.map(({ name, label, items }, index) => (
               <li className="bonus-card" key={name} data-bonus={index + 1}>
                 <div className="bonus-visual" aria-hidden="true">
-                  <div className="bonus-sheet">
-                    <span className="bonus-sheet-tag">{label}</span>
-                    {examples.map((example, step) => (
-                      <div className="bonus-sheet-row" key={example}><span>{step + 1}</span>{example}</div>
-                    ))}
-                  </div>
+                  <img className="bonus-drawing" src="/geladinhos-bonus-ilustrados.webp" alt="" width={1440} height={960} loading="lazy" decoding="async"
+                    style={{ left: `${-100 * (index % 3)}%`, top: `${-100 * Math.floor(index / 3)}%` }} />
+                  <span className="bonus-format-label">{label}</span>
                 </div>
                 <div className="bonus-copy">
                   <span className="bonus-kicker">BÔNUS {String(index + 1).padStart(2, "0")}</span>
@@ -383,21 +380,6 @@ function Index() {
           tone="tint"
         >
           <div className="plans-preview">
-            <article id="plano-basico" className="plan plan-basic">
-              <p className="tag">PLANO DE ENTRADA</p>
-              <h3>Plano Básico</h3>
-              <p className="plan-price">R$ 9,90</p>
-              <p className="plan-payment">Pagamento único</p>
-              <ul>
-                <li>✓ Seleção inicial de receitas</li>
-                <li>✓ Ingredientes, medidas e preparo</li>
-                <li>✓ Material digital para consultar no celular</li>
-                <li>Não inclui os bônus do Completo</li>
-              </ul>
-              <button type="button" className="btn secondary" disabled>
-                Compra indisponível na prévia
-              </button>
-            </article>
             <article id="plano-completo" className="plan plan-featured">
               <p className="tag">COLEÇÃO COMPLETA + 6 BÔNUS</p>
               <h3>Plano Completo</h3>
@@ -410,11 +392,26 @@ function Index() {
                 <li>✓ Seis bônus complementares</li>
               </ul>
               <button type="button" className="btn primary" disabled>
-                Compra indisponível na prévia
+                Comprar Plano Completo
+              </button>
+            </article>
+            <article id="plano-basico" className="plan plan-basic">
+              <p className="tag">PLANO DE ENTRADA</p>
+              <h3>Plano Básico</h3>
+              <p className="plan-price">R$ 9,90</p>
+              <p className="plan-payment">Pagamento único</p>
+              <ul>
+                <li>✓ Seleção inicial de receitas</li>
+                <li>✓ Ingredientes, medidas e preparo</li>
+                <li>✓ Material digital para consultar no celular</li>
+                <li>Não inclui os bônus do Completo</li>
+              </ul>
+              <button type="button" className="btn secondary" disabled>
+                Comprar Básico
               </button>
             </article>
           </div>
-          <p className="plans-preview-note">Página de prévia. Não recebe pagamentos.</p>
+          <p className="plans-preview-note">Página de prévia. Os botões de compra estão desativados.</p>
         </Section>
         <Section
           id="informacoes"
