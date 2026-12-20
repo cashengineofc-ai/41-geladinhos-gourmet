@@ -880,9 +880,29 @@ input:focus-visible {
 .g-page .plans-preview .plan-featured .plan-price { color: #fff0bd; }
 .g-page .plans-preview .plan-basic .plan-price { color: #711c42; }
 .g-page .plans-preview .plan-basic .tag { color: #711c42; }
+.g-page .plans-preview .plan-featured .btn.primary {
+  --complete-cta-depth: 0 5px 0 #588d2a, 0 8px 13px #1a0c1a65, inset 0 1px 0 #f2ffc8;
+  background: linear-gradient(180deg, #e4ffa4, var(--cta-green, #b7f65b) 55%, #a4e44a);
+  color: #281b1c;
+  border-color: #d9fb99;
+  box-shadow: var(--complete-cta-depth);
+  margin-bottom: 7px;
+  transform-origin: center;
+}
 .g-page .plans-preview .plan-featured .btn.primary:disabled {
-  background: var(--cta-green, #b7f65b); color: #281b1c; border-color: transparent;
-  opacity: 1; cursor: not-allowed; box-shadow: none;
+  opacity: 1; cursor: not-allowed;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .g-page .plans-preview .plan-featured .btn.primary {
+    animation: gel-complete-cta-pulse 3.6s ease-in-out infinite;
+  }
+}
+@keyframes gel-complete-cta-pulse {
+  0%, 100% { transform: translateY(0) scale(1); box-shadow: var(--complete-cta-depth); }
+  50% {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 6px 0 #588d2a, 0 9px 16px #1a0c1a65, inset 0 1px 0 #f2ffc8, 0 0 15px #b7f65b50;
+  }
 }
 .g-page .plans-preview .plan-basic .btn.secondary:disabled {
   background: #f3e4e4; color: #6b4550; border: 1px solid #d3a7b3;
