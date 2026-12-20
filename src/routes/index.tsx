@@ -45,6 +45,8 @@ const contents = [
 const bonuses = [
   {
     "name": "Cremosidade sem Mistério",
+    "image": "/geladinhos-bonus/01-geladinhos-cremosidade-sem-misterio.webp",
+    "imageAlt": "Geladinhos cremosos de baunilha e morango com checklist impresso de textura.",
     "label": "Guia de textura",
     "examples": [
       "Cristais de gelo",
@@ -59,6 +61,8 @@ const bonuses = [
   },
   {
     "name": "Casquinhas, Caldas e Recheios",
+    "image": "/geladinhos-bonus/02-geladinhos-casquinhas-caldas-e-recheios.webp",
+    "imageAlt": "Geladinhos de chocolate com casquinha, recheio cremoso e fichas de técnicas.",
     "label": "Técnicas ilustradas",
     "examples": [
       "Casquinha fina",
@@ -73,6 +77,8 @@ const bonuses = [
   },
   {
     "name": "Trocas que Funcionam",
+    "image": "/geladinhos-bonus/03-geladinhos-trocas-que-funcionam.webp",
+    "imageAlt": "Geladinhos de morango, maracujá e baunilha junto à tabela de substituições.",
     "label": "Guia de substituições",
     "examples": [
       "Ingrediente original",
@@ -87,6 +93,8 @@ const bonuses = [
   },
   {
     "name": "Saquinho Bem Fechado",
+    "image": "/geladinhos-bonus/04-geladinhos-saquinho-bem-fechado.webp",
+    "imageAlt": "Geladinho de maracujá com nó visível, funil e guia de envase.",
     "label": "Guia de envase",
     "examples": [
       "Meça a porção",
@@ -101,6 +109,8 @@ const bonuses = [
   },
   {
     "name": "Do Freezer à Caixa Térmica",
+    "image": "/geladinhos-bonus/05-geladinhos-do-freezer-a-caixa-termica.webp",
+    "imageAlt": "Caixa térmica aberta com geladinhos e checklist de transporte.",
     "label": "Checklist de transporte",
     "examples": [
       "Identifique",
@@ -115,6 +125,8 @@ const bonuses = [
   },
   {
     "name": "Monte sua Coleção de Sabores",
+    "image": "/geladinhos-bonus/06-geladinhos-monte-sua-colecao-de-sabores.webp",
+    "imageAlt": "Coleção de geladinhos de chocolate, frutas e creme com fichas de combinações.",
     "label": "Combinações prontas",
     "examples": [
       "Trio clássico",
@@ -330,12 +342,11 @@ function Index() {
         </Section>
         <Section id="bonus" label="INCLUSOS NO PLANO COMPLETO" heading="6 bônus pra ir além da receita." tone="tint">
           <ul className="bonus-gallery" aria-label="Seis bônus do Plano Completo">
-            {bonuses.map(({ name, label, items }, index) => (
+            {bonuses.map(({ name, label, items, image, imageAlt }, index) => (
               <li className="bonus-card" key={name} data-bonus={index + 1}>
-                <div className="bonus-visual" aria-hidden="true">
-                  <img className="bonus-drawing" src="/geladinhos-bonus-ilustrados.webp" alt="" width={1440} height={960} loading="lazy" decoding="async"
-                    style={{ left: `${-100 * (index % 3)}%`, top: `${-100 * Math.floor(index / 3)}%` }} />
-                  <span className="bonus-format-label">{label}</span>
+                <div className="bonus-visual">
+                  <img className="bonus-drawing" src={image} alt={imageAlt} width={720} height={720} loading="lazy" decoding="async" />
+                  <span className="bonus-format-label" aria-hidden="true">{label}</span>
                 </div>
                 <div className="bonus-copy">
                   <span className="bonus-kicker">BÔNUS {String(index + 1).padStart(2, "0")}</span>
