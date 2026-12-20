@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import styles from "../geladinhos.css?url";
+import { GelRecipeGallery } from "../components/gel-recipe-gallery";
 
 const title =
   "41 Geladinhos Gourmet | Para fazer em casa ou vender no Carnaval";
@@ -41,18 +42,6 @@ const contents = [
     "Prepare os favoritos da família ou comece a oferecer os sabores que você mais gostou de fazer.",
   ],
 ];
-const flavorExamples = [
-  ["chocolate", "Chocolate"],
-  ["strawberry", "Morango"],
-  ["mango", "Manga"],
-  ["passion", "Maracujá"],
-  ["cream", "Creme"],
-  ["pistachio", "Pistache"],
-  ["blueberry", "Mirtilo"],
-  ["raspberry", "Framboesa"],
-  ["cookies", "Cookies & creme"],
-] as const;
-
 const faq = [
   [
     "O que vem no guia principal?",
@@ -169,42 +158,7 @@ function Index() {
           label="PROVE A IDEIA"
           heading="Qual sabor você vai fazer primeiro?"
         >
-          <figure className="flavor-visual">
-            <picture>
-              <source
-                type="image/avif"
-                srcSet="/geladinhos-nove-sabores-520.avif 520w, /geladinhos-nove-sabores-960.avif 960w"
-                sizes="(max-width: 700px) calc(100vw - 32px), 780px"
-              />
-              <img
-                src="/geladinhos-nove-sabores.webp"
-                width={960}
-                height={640}
-                loading="lazy"
-                decoding="async"
-                alt="Nove geladinhos gourmet lado a lado em leque, com cores e sabores diferentes"
-              />
-            </picture>
-            <figcaption>
-              Imagem ilustrativa de nove ideias de sabores.
-            </figcaption>
-          </figure>
-          <ul
-            className="flavor-strip"
-            aria-label="Nove ideias de sabores para o cardápio"
-          >
-            {flavorExamples.map(([flavor, name]) => (
-              <li key={flavor} data-flavor={flavor}>
-                <span className="flavor-swatch" aria-hidden="true" />
-                {name}
-              </li>
-            ))}
-          </ul>
-          <p className="section-text flavor-note">
-            Comece pelos seus favoritos: chocolate pra quem gosta de um sabor
-            intenso, morango com creme pra servir em casa e maracujá pra quem
-            prefere uma fruta mais azedinha.
-          </p>
+          <GelRecipeGallery />
         </Section>
         <Section
           id="metodo"
