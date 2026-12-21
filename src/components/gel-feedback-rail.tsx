@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-const feedbacks = Array.from({ length: 41 }, (_, index) => index + 1);
+// Curadoria da esteira: 4 WhatsApp, 4 Instagram e 3 Messenger.
+const feedbacks = [1, 7, 12, 3, 8, 13, 5, 10, 15, 22, 11];
 const copies = feedbacks.slice(0, 5);
 const caption = "Conversa e foto ilustrativas. Não é um depoimento real.";
 const speed = 18; // CSS pixels per second.
@@ -90,7 +91,7 @@ export function GelFeedbackRail() {
                 <figure>
                   <img
                     src={`/gel-feedback-${String(number).padStart(2, "0")}.webp`}
-                    alt={duplicate ? "" : `Conversa simulada ${number} sobre o guia 41 Geladinhos Gourmet`}
+                    alt={duplicate ? "" : `Conversa simulada ${index + 1} sobre o guia 41 Geladinhos Gourmet`}
                     width={780}
                     height={1386}
                     loading="lazy"
