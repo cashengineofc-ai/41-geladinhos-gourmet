@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import styles from "../geladinhos.css?url";
 import { GelRecipeGallery } from "../components/gel-recipe-gallery";
 
@@ -198,9 +198,125 @@ function Section({
   );
 }
 
+const previewPrivacyKey = "geladinhos-preview-cookie-choice-v1";
+
+function PreviewCookieNotice() {
+  const [choice, setChoice] = useState<"accepted" | "rejected" | null>(null);
+  const [editing, setEditing] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = window.sessionStorage.getItem(previewPrivacyKey);
+      if (saved === "accepted" || saved === "rejected") setChoice(saved);
+    } catch {
+      // The controls still work in memory when iframe storage is unavailable.
+    }
+  }, []);
+
+  function choose(next: "accepted" | "rejected") {
+    setChoice(next);
+    setEditing(false);
+    try {
+      window.sessionStorage.setItem(previewPrivacyKey, next);
+    } catch {
+      // This preview never sends the choice or any event over the network.
+    }
+  }
+
+  return (
+    <section
+      aria-label="Preferências de cookies da prévia"
+      style={{
+        padding: "12px clamp(16px, 4vw, 40px)",
+        background: "#fff7ee",
+        color: "#361d20",
+        borderBottom: "1px solid #e8c4cb",
+        fontSize: 14,
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 1040,
+          margin: "0 auto",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: 12,
+        }}
+      >
+        {choice === null || editing ? (
+          <>
+            <div style={{ flex: "1 1 280px" }}>
+              <strong>Preferências de cookies</strong>
+              <p style={{ margin: "4px 0 0" }}>
+                Este é um teste na prévia. Nenhuma visita será registrada.
+              </p>
+            </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <button
+                type="button"
+                onClick={() => choose("rejected")}
+                style={{
+                  background: "#fff7ee",
+                  color: "#59213a",
+                  border: "1px solid #a65370",
+                  borderRadius: 8,
+                  minHeight: 44,
+                  padding: "8px 14px",
+                  cursor: "pointer",
+                }}
+              >
+                Recusar opcionais
+              </button>
+              <button
+                type="button"
+                onClick={() => choose("accepted")}
+                style={{
+                  background: "#842b51",
+                  color: "#fff",
+                  border: "1px solid #842b51",
+                  borderRadius: 8,
+                  minHeight: 44,
+                  padding: "8px 14px",
+                  cursor: "pointer",
+                }}
+              >
+                Aceitar opcionais
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <span role="status">
+              Prévia: cookies opcionais {choice === "accepted" ? "aceitos" : "recusados"}.
+            </span>
+            <button
+              type="button"
+              onClick={() => setEditing(true)}
+              style={{
+                background: "transparent",
+                color: "#59213a",
+                border: 0,
+                minHeight: 44,
+                padding: "8px 0",
+                textDecoration: "underline",
+                cursor: "pointer",
+              }}
+            >
+              Alterar preferências
+            </button>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function Index() {
   return (
     <div className="g-page" id="topo">
+      <PreviewCookieNotice />
       <header className="hero">
         <div className="wrap">
           <a href="#topo" className="wordmark">
