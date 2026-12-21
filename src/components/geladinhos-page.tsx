@@ -197,7 +197,7 @@ function Section({
 type CookieChoice = "accepted" | "rejected";
 const previewPrivacyKey = "geladinhos-preview-cookie-choice-v1";
 
-function CookieNotice({ onChoice }: { onChoice?: (choice: CookieChoice) => void }) {
+function CookieNotice({ onChoice }: { onChoice: ((choice: CookieChoice) => void) | undefined }) {
   const storageKey = onChoice ? "geladinhos-online-cookie-choice-v1" : previewPrivacyKey;
   const [choice, setChoice] = useState<CookieChoice | null>(null);
   const [editing, setEditing] = useState(false);
