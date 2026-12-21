@@ -1,5 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import styles from "../geladinhos.css?url";
+import feedbackStyles from "./gel-feedback-rail.css?url";
+import { GelFeedbackRail } from "./gel-feedback-rail";
 import { GelRecipeGallery } from "./gel-recipe-gallery";
 
 const title =
@@ -13,7 +15,7 @@ export const geladinhosHead = () => ({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
     ],
-    links: [{ rel: "stylesheet", href: styles }],
+    links: [{ rel: "stylesheet", href: styles }, { rel: "stylesheet", href: feedbackStyles }],
 });
 
 const contents = [
@@ -497,10 +499,8 @@ export function GeladinhosPage({ onCookieChoice }: { onCookieChoice?: (choice: C
             ))}
           </ol>
         </Section>
-        <Section id="depoimentos" label="DEPOIMENTOS" heading="O que nossos clientes falam" tone="tint">
-          <div className="reviews-empty">
-            <p>Ainda não há avaliações publicadas para esta edição do guia.</p>
-          </div>
+        <Section id="depoimentos" label="EXEMPLOS ILUSTRATIVOS" heading="Conversas simuladas sobre o guia" tone="tint">
+          <GelFeedbackRail />
         </Section>
         <Section
           id="planos"
