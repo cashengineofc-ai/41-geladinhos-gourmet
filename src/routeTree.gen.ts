@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnuncioRouteImport } from './routes/anuncio'
 import { Route as AnunciosRouteImport } from './routes/anuncios'
 import { Route as CardioatlasproRouteImport } from './routes/cardioatlaspro'
+import { Route as OnlineRouteImport } from './routes/online'
 import { Route as PedilabRouteImport } from './routes/pedilab'
 import { Route as UpsellPedilabRouteImport } from './routes/upsell/pedilab'
 
@@ -36,6 +37,11 @@ const CardioatlasproRoute = CardioatlasproRouteImport.update({
   path: '/cardioatlaspro',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OnlineRoute = OnlineRouteImport.update({
+  id: '/online',
+  path: '/online',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PedilabRoute = PedilabRouteImport.update({
   id: '/pedilab',
   path: '/pedilab',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/anuncio': typeof AnuncioRoute
   '/anuncios': typeof AnunciosRoute
   '/cardioatlaspro': typeof CardioatlasproRoute
+  '/online': typeof OnlineRoute
   '/pedilab': typeof PedilabRoute
   '/upsell/pedilab': typeof UpsellPedilabRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/anuncio': typeof AnuncioRoute
   '/anuncios': typeof AnunciosRoute
   '/cardioatlaspro': typeof CardioatlasproRoute
+  '/online': typeof OnlineRoute
   '/pedilab': typeof PedilabRoute
   '/upsell/pedilab': typeof UpsellPedilabRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/anuncio': typeof AnuncioRoute
   '/anuncios': typeof AnunciosRoute
   '/cardioatlaspro': typeof CardioatlasproRoute
+  '/online': typeof OnlineRoute
   '/pedilab': typeof PedilabRoute
   '/upsell/pedilab': typeof UpsellPedilabRoute
 }
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/anuncio'
     | '/anuncios'
     | '/cardioatlaspro'
+    | '/online'
     | '/pedilab'
     | '/upsell/pedilab'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/anuncio'
     | '/anuncios'
     | '/cardioatlaspro'
+    | '/online'
     | '/pedilab'
     | '/upsell/pedilab'
   id:
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/anuncio'
     | '/anuncios'
     | '/cardioatlaspro'
+    | '/online'
     | '/pedilab'
     | '/upsell/pedilab'
   fileRoutesById: FileRoutesById
@@ -104,6 +116,7 @@ export interface RootRouteChildren {
   AnuncioRoute: typeof AnuncioRoute
   AnunciosRoute: typeof AnunciosRoute
   CardioatlasproRoute: typeof CardioatlasproRoute
+  OnlineRoute: typeof OnlineRoute
   PedilabRoute: typeof PedilabRoute
   UpsellPedilabRoute: typeof UpsellPedilabRoute
 }
@@ -138,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CardioatlasproRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/online': {
+      id: '/online'
+      path: '/online'
+      fullPath: '/online'
+      preLoaderRoute: typeof OnlineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pedilab': {
       id: '/pedilab'
       path: '/pedilab'
@@ -160,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnuncioRoute: AnuncioRoute,
   AnunciosRoute: AnunciosRoute,
   CardioatlasproRoute: CardioatlasproRoute,
+  OnlineRoute: OnlineRoute,
   PedilabRoute: PedilabRoute,
   UpsellPedilabRoute: UpsellPedilabRoute,
 }
