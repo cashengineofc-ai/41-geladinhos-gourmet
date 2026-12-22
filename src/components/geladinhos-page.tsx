@@ -512,7 +512,7 @@ export function GeladinhosPage({ onCookieChoice }: { onCookieChoice?: (choice: C
             <article id="plano-completo" className="plan plan-featured">
               <p className="tag">COLEÇÃO COMPLETA + 6 BÔNUS</p>
               <h3>Plano Completo</h3>
-              <p className="plan-price">R$ 29,90</p>
+              <p className="plan-price">R$ 19,90</p>
               <p className="plan-payment">Pagamento único</p>
               <ul>
                 <li>✓ 41 receitas de geladinhos gourmet</li>
