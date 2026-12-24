@@ -908,3 +908,63 @@ input:focus-visible {
   background: #f3e4e4; color: #6b4550; border: 1px solid #d3a7b3;
   opacity: 1; cursor: not-allowed; box-shadow: none;
 }
+
+/* Garantia e bônus da oferta — identidade morango, maracujá e chocolate. */
+.g-page .plans-preview .plan-featured ul:not(.plan-bonus-list) {
+  width: 100%; margin: 20px 0 14px; gap: 6px;
+}
+.g-page .plan-bonus-heading {
+  width: 100%; padding-top: 14px; margin: 0;
+  border-top: 1px solid #b3768366;
+  color: var(--accent-yellow); font-weight: 850; font-size: .78rem;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.g-page .plans-preview .plan-bonus-list {
+  width: 100%; margin: 10px 0 24px; padding: 0; gap: 5px;
+}
+.g-page .plan-bonus-list li { display: grid; grid-template-columns: 15px 1fr; gap: 7px; }
+.g-page .plan-bonus-list li span { color: var(--cta-green); font-weight: 900; }
+.g-page .gel-guarantee {
+  max-width: 950px; margin: 28px auto 0; overflow: hidden;
+  border: 1px solid var(--passion-gold); border-radius: 24px;
+  background: linear-gradient(132deg,#7e1a40 8%,#9d234d 52%,#4a1c2d 100%);
+  color: #fff9f1; text-align: left;
+}
+.g-page .gel-guarantee-main {
+  display: grid; grid-template-columns: minmax(118px, 190px) minmax(0, 1fr);
+  align-items: center; gap: clamp(20px,4.5vw,42px);
+  padding: clamp(22px,4.7vw,42px);
+}
+.g-page .gel-guarantee-medal { display: block; width: 100%; height: auto; margin: auto; }
+.g-page .gel-guarantee-copy .tag { color: var(--accent-yellow); text-transform: uppercase; margin-bottom: 12px; }
+.g-page .gel-guarantee-copy h2 {
+  color: #fff9f1; font-size: clamp(1.55rem,3.9vw,2.2rem);
+  line-height: 1.12; text-wrap: balance; letter-spacing: -.035em;
+}
+.g-page .gel-guarantee-copy h2 span { color: #ffe17c; }
+.g-page .gel-guarantee-copy > p:last-child { margin-top: 15px; font-size: 1rem; line-height: 1.5; }
+.g-page .gel-guarantee-trust {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+  list-style: none; padding: 17px 0; margin: 0;
+  background: #44262b; border-top: 1px solid #b3755e;
+}
+.g-page .gel-guarantee-trust li {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 7px; min-width: 0; padding: 0 9px;
+  font-size: .79rem; font-weight: 750; line-height: 1.3; text-align: center;
+}
+.g-page .gel-guarantee-trust li + li { border-left: 1px solid #a2737166; }
+.g-page .gel-guarantee-trust svg {
+  width: 28px; height: 28px; color: var(--accent-yellow); fill: none;
+  stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.g-page .gel-guarantee-trust .gel-pix-icon { color: #32bcb0; stroke: none; fill: currentColor; }
+@media (max-width: 620px) {
+  .g-page .gel-guarantee { border-radius: 19px; }
+  .g-page .gel-guarantee-main { grid-template-columns: 1fr; gap: 12px; text-align: center; padding: 24px 20px 26px; }
+  .g-page .gel-guarantee-medal { max-width: 132px; }
+  .g-page .gel-guarantee-trust { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; padding: 10px 0; }
+  .g-page .gel-guarantee-trust li { padding: 12px 6px; }
+  .g-page .gel-guarantee-trust li:nth-child(3) { border-left: 0; }
+  .g-page .gel-guarantee-trust li:nth-child(n+3) { border-top: 1px solid #a2737166; }
+}

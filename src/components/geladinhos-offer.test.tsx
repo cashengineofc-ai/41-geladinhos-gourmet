@@ -1,0 +1,31 @@
+import { render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { GeladinhosPage } from "./geladinhos-page";
+
+vi.mock("./gel-feedback-rail", () => ({ GelFeedbackRail: () => null }));
+vi.mock("./gel-recipe-gallery", () => ({ GelRecipeGallery: () => null }));
+
+describe("oferta e garantia dos geladinhos", () => {
+  it("especifica os seis bônus no plano completo sem mudar o básico", () => {
+    render(<GeladinhosPage />);
+    const list = screen.getByRole("list", { name: "Seis bônus na oferta do Plano Completo" });
+    expect(within(list).getAllByRole("listitem")).toHaveLength(6);
+    expect(within(list).getByText("Cremosidade sem Mistério")).toBeVisible();
+    expect(within(list).getByText("Monte sua Coleção de Sabores")).toBeVisible();
+    expect(screen.getByText("R$ 19,90")).toBeVisible();
+    expect(screen.getByText("R$ 9,90")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Comprar Plano Completo" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Comprar Básico" })).toBeDisabled();
+  });
+  it("mostra garantia de sete dias e os quatro selos aprovados", () => {
+    render(<GeladinhosPage />);
+    const guarantee = screen.getByRole("region", { name: /Compre com tranquilidade/ });
+    expect(within(guarantee).getByText("7 dias de garantia.")).toBeVisible();
+    expect(within(guarantee).getByText(/reembolso integral em até 7 dias/)).toBeVisible();
+    const trust = within(guarantee).getByRole("list", { name: "Informações de segurança" });
+    expect(within(trust).getAllByRole("listitem")).toHaveLength(4);
+    for (const name of ["Compra segura", "Satisfação garantida", "Privacidade e proteção", "Pix"]) {
+      expect(within(trust).getByText(name)).toBeVisible();
+    }
+  });
+});

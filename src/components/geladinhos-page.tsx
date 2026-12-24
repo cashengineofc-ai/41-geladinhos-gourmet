@@ -317,6 +317,35 @@ function CookieNotice({ onChoice }: { onChoice: ((choice: CookieChoice) => void)
   );
 }
 
+function PurchaseGuarantee() {
+  return (
+    <section className="gel-guarantee" aria-labelledby="gel-guarantee-title">
+      <div className="gel-guarantee-main">
+        <img
+          className="gel-guarantee-medal"
+          src="/geladinhos-garantia-7-dias.svg"
+          alt=""
+          width={192}
+          height={192}
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="gel-guarantee-copy">
+          <p className="tag">Segurança em cada escolha</p>
+          <h2 id="gel-guarantee-title">Compre com tranquilidade.<br /><span>7 dias de garantia.</span></h2>
+          <p>Se o guia não for o que você esperava, solicite o <strong>reembolso integral em até 7 dias após a compra.</strong></p>
+        </div>
+      </div>
+      <ul className="gel-guarantee-trust" aria-label="Informações de segurança">
+        <li><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 2 28 7v10c0 7-6 11-12 15C10 28 4 24 4 17V7Z"/><path d="m10 16 4 4 8-9"/></svg><span>Compra segura</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M9 3h14v7c0 7-3 11-7 11s-7-4-7-11Z"/><path d="M9 6H3v5c0 4 4 7 8 7m12-12h6v5c0 4-4 7-8 7M16 21v7m-8 2h16"/></svg><span>Satisfação garantida</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="5" y="13" width="22" height="18" rx="4" fill="currentColor" stroke="none"/><path d="M10 13V9a6 6 0 0 1 12 0v4"/><path d="M16 20v4" stroke="#44262b"/></svg><span>Privacidade e proteção</span></li>
+        <li><svg className="gel-pix-icon" aria-hidden="true" viewBox="0 0 32 32" stroke="none" fill="currentColor"><path d="m3.1 11.4 8.3-8.3a6.5 6.5 0 0 1 9.2 0l8.3 8.3h-4.5a4 4 0 0 0-2.8 1.1l-4 4a2.2 2.2 0 0 1-3.2 0l-4-4a4 4 0 0 0-2.8-1.1Z"/><path d="m3.1 20.6 8.3 8.3a6.5 6.5 0 0 0 9.2 0l8.3-8.3h-4.5a4 4 0 0 1-2.8-1.1l-4-4a2.2 2.2 0 0 0-3.2 0l-4 4a4 4 0 0 1-2.8 1.1Z"/><path d="M3.5 13h4a2.3 2.3 0 0 1 1.6.7l4 4a4 4 0 0 0 5.8 0l4-4a2.3 2.3 0 0 1 1.6-.7h4l2.1 2.1a1.3 1.3 0 0 1 0 1.8L28.5 19h-4a2.3 2.3 0 0 1-1.6-.7l-4-4a4 4 0 0 0-5.8 0l-4 4a2.3 2.3 0 0 1-1.6.7h-4l-2.1-2.1a1.3 1.3 0 0 1 0-1.8Z"/></svg><span>Pix</span></li>
+      </ul>
+    </section>
+  );
+}
+
 export function GeladinhosPage({ onCookieChoice }: { onCookieChoice?: (choice: CookieChoice) => void }) {
   return (
     <div className="g-page" id="topo">
@@ -518,7 +547,12 @@ export function GeladinhosPage({ onCookieChoice }: { onCookieChoice?: (choice: C
                 <li>✓ 41 receitas de geladinhos gourmet</li>
                 <li>✓ Ingredientes, medidas e rendimento</li>
                 <li>✓ Preparo ilustrado por receita</li>
-                <li>✓ Seis bônus complementares</li>
+              </ul>
+              <h4 className="plan-bonus-heading">Os 6 bônus inclusos</h4>
+              <ul className="plan-bonus-list" aria-label="Seis bônus na oferta do Plano Completo">
+                {bonuses.map(({ name }) => (
+                  <li key={name}><span aria-hidden="true">✓</span> {name}</li>
+                ))}
               </ul>
               <button type="button" className="btn primary" disabled>
                 Comprar Plano Completo
@@ -541,6 +575,7 @@ export function GeladinhosPage({ onCookieChoice }: { onCookieChoice?: (choice: C
             </article>
           </div>
           <p className="plans-preview-note">Página de prévia. Os botões de compra estão desativados.</p>
+          <PurchaseGuarantee />
         </Section>
         <Section
           id="informacoes"
