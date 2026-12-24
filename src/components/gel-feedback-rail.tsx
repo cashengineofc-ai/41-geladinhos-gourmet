@@ -13,7 +13,7 @@ export function GelFeedbackRail() {
 
   return (
     <div className="gel-feedback">
-      <p className="gel-feedback-note">Conversas ilustrativas, não avaliações verificadas.</p>
+      <p className="gel-feedback-note">.</p>
       <p id="gel-feedback-note" className="gel-rail-sr-only">
         Segure para pausar e solte para continuar. Pelo teclado, use Espaço ou Enter para pausar ou retomar.
         As conversas são exemplos simulados, não avaliações reais.
