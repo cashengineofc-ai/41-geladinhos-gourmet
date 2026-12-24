@@ -54,6 +54,8 @@ describe("oferta e garantia dos geladinhos", () => {
       expect(document.querySelector(".g-fixed")).toHaveAttribute("data-direction", "up");
       expect(document.querySelector(".gel-hero-cta")).toHaveTextContent("Ver Plano Completo");
       expect(document.querySelector(".gel-hero-cta")).not.toHaveTextContent("↓");
+      expect(document.querySelector(".gel-final-cta")).toHaveTextContent("↑");
+      expect(document.querySelector(".gel-final-cta")).not.toHaveTextContent("↓");
     } finally { rect.mockRestore(); }
   });
 });

@@ -674,8 +674,8 @@ export function GeladinhosPage({ onCookieChoice }: { onCookieChoice?: (choice: C
           tone="teal"
         >
           <div className="actions">
-            <a className="btn primary" href="#plano-completo">
-              Ver Plano Completo <span aria-hidden="true">↓</span>
+            <a className="btn primary gel-final-cta" href="#plano-completo">
+              Ver Plano Completo <span aria-hidden="true">↑</span>
             </a>
           </div>
         </Section>

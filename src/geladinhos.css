@@ -1106,3 +1106,46 @@ input:focus-visible {
 .g-page .plans-preview .plan-checkout-trust > span {
   min-width: 0; text-wrap: pretty;
 }
+
+/* Brilho contínuo de quatro segundos, travessia suave e pulso discreto nas ofertas. */
+.g-page .gel-final-cta {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-width: min(250px,100%);
+}
+.g-page .gel-final-cta::after {
+  content: ""; position: absolute; pointer-events: none;
+  inset: -28% auto -28% -55%; width: 36%; z-index: -1;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg,transparent,#fffbe5b8,transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .g-page :is(.gel-hero-cta,.gel-final-cta)::after {
+    animation: gel-cta-shine-slow 4s linear infinite;
+    animation-play-state: running;
+  }
+  .g-page .gel-hero-cta:is(:hover,:focus-visible)::after { animation-play-state: running; }
+  .g-page .g-fixed { animation: gel-floating-pulse 4s ease-in-out infinite; }
+  .g-page .plans-preview .plan-featured .btn.primary {
+    animation: gel-complete-cta-pulse 4s ease-in-out infinite;
+  }
+  .g-page .plans-preview .plan-basic .btn.secondary {
+    animation: gel-basic-pulse 4s ease-in-out infinite;
+  }
+}
+@keyframes gel-cta-shine-slow {
+  0%, 14% { left: -55%; opacity: 0; }
+  24% { opacity: .8; }
+  82% { left: 130%; opacity: .65; }
+  100% { left: 130%; opacity: 0; }
+}
+@keyframes gel-floating-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 8px 26px #19184738; }
+  50% { transform: scale(1.025); box-shadow: 0 8px 30px #80b93666; }
+}
+@keyframes gel-basic-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.013); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-page :is(.gel-hero-cta,.gel-final-cta)::after { display: none; }
+}
