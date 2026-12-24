@@ -29,7 +29,7 @@ describe("oferta e garantia dos geladinhos", () => {
     expect(within(guarantee).getByText(/reembolso integral em até 7 dias/)).toBeVisible();
     const trust = within(guarantee).getByRole("list", { name: "Informações de segurança" });
     expect(within(trust).getAllByRole("listitem")).toHaveLength(4);
-    for (const name of ["Compra segura", "Satisfação garantida", "Privacidade e proteção", "Pix com segurança"]) {
+    for (const name of ["Compra segura", "Satisfação garantida", "Privacidade e proteção", "Pix"]) {
       expect(within(trust).getByText(name)).toBeVisible();
     }
   });
