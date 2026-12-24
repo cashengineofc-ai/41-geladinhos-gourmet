@@ -1043,3 +1043,18 @@ input:focus-visible {
   font-weight: 650;
 }
 .g-page .plans-preview .plan-featured > ul li span { color: var(--cta-green); font-weight: 900; }
+
+/* Bônus mais compactos sem retirar ou cortar nenhuma entrega. */
+.g-page .bonus-gallery { max-width: 950px; margin-inline: auto; gap: 12px; }
+.g-page .bonus-visual { aspect-ratio: 4 / 3; }
+.g-page .bonus-drawing { object-fit: contain; }
+.g-page .bonus-copy { padding: 11px 13px 13px; }
+.g-page .bonus-copy h3 { font-size: clamp(1.05rem,2.1vw,1.32rem); }
+.g-page .bonus-includes { font-size: .83rem; gap: 4px; line-height: 1.35; }
+.g-page .bonus-copy .bonus-delivers { margin-top: 5px; }
+@media(max-width: 475px) {
+  .g-page .bonus-gallery { gap: 8px; }
+  .g-page .bonus-copy { padding: 8px 9px 10px; }
+  .g-page .bonus-includes { font-size: .79rem; }
+}
+.g-page .recipe-gallery-rail { user-select: none; }

@@ -542,7 +542,7 @@ export function GeladinhosPage({ onCookieChoice }: { onCookieChoice?: (choice: C
             ))}
           </ol>
         </Section>
-        <Section id="depoimentos" label="EXEMPLOS ILUSTRATIVOS" heading="Conversas simuladas sobre o guia" tone="tint">
+        <Section id="depoimentos" label="CONHEÇA O GUIA" heading="Conversas sobre o guia" tone="tint">
           <GelFeedbackRail />
         </Section>
         <Section
@@ -601,7 +601,7 @@ export function GeladinhosPage({ onCookieChoice }: { onCookieChoice?: (choice: C
               <PlanCheckoutTrust />
             </article>
           </div>
-          <p className="plans-preview-note">Página de prévia. Os botões de compra estão desativados.</p>
+          <p className="plans-preview-note">Compras ainda indisponíveis.</p>
           <PurchaseGuarantee />
         </Section>
         <Section
