@@ -20,9 +20,8 @@ describe("esteiras dos geladinhos", () => {
     render(<GelFeedbackRail />);
     const rail = screen.getByRole("region", { name: /esteira/i });
     expect(within(rail).getAllByRole("img")).toHaveLength(11);
-    for (const card of within(rail).getAllByRole("listitem")) {
-      expect(within(card).getByText(/Conversa simulada/)).toBeVisible();
-    }
+    expect(screen.getByText("Conversas ilustrativas, não avaliações verificadas.")).toBeVisible();
+    expect(rail.querySelectorAll("figcaption")).toHaveLength(0);
     expect(screen.queryByRole("button", { name: "Pausar" })).not.toBeInTheDocument();
   });
 

@@ -4,7 +4,6 @@ import { useAutoScrollRail } from "../lib/auto-scroll-rail";
 // Curadoria da esteira: 4 WhatsApp, 4 Instagram e 3 Messenger.
 const feedbacks = [1, 7, 12, 3, 8, 13, 5, 10, 15, 22, 11];
 const copies = feedbacks.slice(0, 5);
-const caption = "Conversa simulada · não é uma avaliação real.";
 const speed = 18; // CSS pixels per second.
 
 export function GelFeedbackRail() {
@@ -14,6 +13,7 @@ export function GelFeedbackRail() {
 
   return (
     <div className="gel-feedback">
+      <p className="gel-feedback-note">Conversas ilustrativas, não avaliações verificadas.</p>
       <p id="gel-feedback-note" className="gel-rail-sr-only">
         Segure para pausar e solte para continuar. Pelo teclado, use Espaço ou Enter para pausar ou retomar.
         As conversas são exemplos simulados, não avaliações reais.
@@ -42,7 +42,6 @@ export function GelFeedbackRail() {
                     decoding="async"
                     draggable={false}
                   />
-                  <figcaption>{caption}</figcaption>
                 </figure>
               </li>
             );
