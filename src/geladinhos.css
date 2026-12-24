@@ -1087,3 +1087,22 @@ input:focus-visible {
   .g-page .gel-hero-cta::after { display: none; }
 }
 .g-page .g-fixed > span { font-size: 1.18em; line-height: 1; }
+
+/* Faixas abaixo dos CTAs: mesma altura, escudo na primeira linha e botões nivelados. */
+.g-page .plans-preview .plan > .btn {
+  min-height: 52px; height: 52px; margin-top: auto; margin-bottom: 7px;
+  flex: 0 0 52px;
+}
+.g-page .plans-preview .plan-featured > .btn.primary { margin-top: auto; }
+.g-page .plans-preview .plan-checkout-trust {
+  display: grid; grid-template-columns: 16px minmax(0,max-content);
+  justify-content: center; align-items: start; gap: 8px;
+  min-height: 46px; margin-top: 10px; padding: 10px 0 0;
+  text-align: left; line-height: 1.35;
+}
+.g-page .plans-preview .plan-checkout-trust svg {
+  display: block; width: 16px; height: 16px; margin-top: 0;
+}
+.g-page .plans-preview .plan-checkout-trust > span {
+  min-width: 0; text-wrap: pretty;
+}
