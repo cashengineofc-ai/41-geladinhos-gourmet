@@ -1058,3 +1058,32 @@ input:focus-visible {
   .g-page .bonus-includes { font-size: .79rem; }
 }
 .g-page .recipe-gallery-rail { user-select: none; }
+
+/* Selo sem cortes e CTA da head com brilho discreto, sem seta. */
+.g-page .gel-guarantee-medal { min-width: 0; object-fit: contain; }
+.g-page .gel-guarantee-copy .tag { letter-spacing: .08em; }
+.g-page .gel-hero-cta {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-width: min(250px,100%);
+}
+.g-page .gel-hero-cta::after {
+  content: ""; position: absolute; pointer-events: none;
+  inset: -28% auto -28% -55%; width: 36%; z-index: -1;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg,transparent,#fffbe5b8,transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .g-page .hero .gel-hero-cta { animation: gel-button-glow 4.2s ease-in-out infinite; }
+  .g-page .gel-hero-cta::after { animation: gel-hero-shine 3.2s ease-in-out infinite; }
+  .g-page .gel-hero-cta:is(:hover,:focus-visible)::after { animation-play-state: paused; }
+}
+@keyframes gel-hero-shine {
+  0%, 26% { left: -55%; opacity: 0; }
+  37% { opacity: .9; }
+  68% { left: 130%; opacity: .65; }
+  100% { left: 130%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-page .gel-hero-cta::after { display: none; }
+}
+.g-page .g-fixed > span { font-size: 1.18em; line-height: 1; }

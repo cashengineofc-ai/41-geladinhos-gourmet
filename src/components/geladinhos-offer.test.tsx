@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { GeladinhosPage } from "./geladinhos-page";
 
@@ -24,13 +24,36 @@ describe("oferta e garantia dos geladinhos", () => {
   });
   it("mostra garantia de sete dias e os quatro selos aprovados", () => {
     render(<GeladinhosPage />);
-    const guarantee = screen.getByRole("region", { name: /Compre com tranquilidade/ });
+    const guarantee = screen.getByRole("region", { name: /Compre com segurança/ });
     expect(within(guarantee).getByText("7 dias de garantia.")).toBeVisible();
     expect(within(guarantee).getByText(/reembolso integral em até 7 dias/)).toBeVisible();
     const trust = within(guarantee).getByRole("list", { name: "Informações de segurança" });
     expect(within(trust).getAllByRole("listitem")).toHaveLength(4);
-    for (const name of ["Compra segura", "Satisfação garantida", "Privacidade e proteção", "Pix"]) {
+    for (const name of ["Compra segura", "Satisfação garantida", "Privacidade e proteção", "Pix com segurança"]) {
       expect(within(trust).getByText(name)).toBeVisible();
     }
+  });
+  it("mantém o CTA para baixo antes dos planos, oculta nos planos e aponta para cima depois", () => {
+    let start = 1500;
+    let end = 2300;
+    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      if (this.classList.contains("section-head")) return { top: start } as DOMRect;
+      if (this.classList.contains("plans-preview")) return { bottom: end } as DOMRect;
+      return { top: 0, bottom: 0 } as DOMRect;
+    });
+    try {
+      render(<GeladinhosPage />);
+      expect(document.querySelector(".g-fixed")).toHaveAttribute("data-direction", "down");
+      start = 100;
+      end = 1200;
+      fireEvent.scroll(window);
+      expect(document.querySelector(".g-fixed")).not.toBeInTheDocument();
+      start = -1500;
+      end = -1;
+      fireEvent.scroll(window);
+      expect(document.querySelector(".g-fixed")).toHaveAttribute("data-direction", "up");
+      expect(document.querySelector(".gel-hero-cta")).toHaveTextContent("Ver Plano Completo");
+      expect(document.querySelector(".gel-hero-cta")).not.toHaveTextContent("↓");
+    } finally { rect.mockRestore(); }
   });
 });
