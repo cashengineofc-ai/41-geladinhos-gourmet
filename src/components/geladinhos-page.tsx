@@ -578,7 +578,7 @@ export function GeladinhosPage({ onCookieChoice }: { onCookieChoice?: (choice: C
             ))}
           </ol>
         </Section>
-        <Section id="depoimentos" label="O QUE NOSSO CLIENTES ESTÃO DIZER" heading="Conversas sobre o guia" tone="tint">
+        <Section id="depoimentos" label="CONHERÇA O GUIA" heading="O QUE NOSSOS CLIENTES ESTÃO DIZENDO" tone="tint">
           <GelFeedbackRail />
         </Section>
         <Section
