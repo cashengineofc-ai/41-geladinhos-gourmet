@@ -317,6 +317,20 @@ function CookieNotice({ onChoice }: { onChoice: ((choice: CookieChoice) => void)
   );
 }
 
+function PlanCheckoutTrust({ complete = false }: { complete?: boolean }) {
+  return (
+    <div className="plan-checkout-trust">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 2 21 6v7c0 5-4.5 8-9 10-4.5-2-9-5-9-10V6Z" />
+        <path d="m8 12 3 3 6-7" />
+      </svg>
+      <span>{complete
+        ? "Compra segura · Acesso imediato · Material digital"
+        : "Compra segura · Acesso digital · Pagamento único"}</span>
+    </div>
+  );
+}
+
 function PurchaseGuarantee() {
   return (
     <section className="gel-guarantee" aria-labelledby="gel-guarantee-title">
@@ -541,22 +555,34 @@ export function GeladinhosPage({ onCookieChoice }: { onCookieChoice?: (choice: C
             <article id="plano-completo" className="plan plan-featured">
               <p className="tag">COLEÇÃO COMPLETA + 6 BÔNUS</p>
               <h3>Plano Completo</h3>
-              <p className="plan-price">R$ 19,90</p>
-              <p className="plan-payment">Pagamento único</p>
+              <figure className="plan-featured-visual">
+                <picture>
+                  <source type="image/avif" srcSet="/geladinhos-hero-520.avif 520w, /geladinhos-hero-1000.avif 1000w" sizes="(max-width: 620px) calc(100vw - 80px), 420px" />
+                  <img src="/geladinhos-hero.webp" alt="Guia 41 Geladinhos Gourmet com sabores variados. Geladinhos Alcoólicos é um adicional opcional." width={1000} height={667} loading="lazy" decoding="async" />
+                </picture>
+                <figcaption>Adicional alcoólico opcional, vendido separadamente</figcaption>
+              </figure>
               <ul>
-                <li>✓ 41 receitas de geladinhos gourmet</li>
-                <li>✓ Ingredientes, medidas e rendimento</li>
-                <li>✓ Preparo ilustrado por receita</li>
+                <li><span aria-hidden="true">✓</span> 41 receitas de geladinhos gourmet</li>
+                <li><span aria-hidden="true">✓</span> Ingredientes, medidas e rendimento</li>
+                <li><span aria-hidden="true">✓</span> Preparo ilustrado por receita</li>
               </ul>
-              <h4 className="plan-bonus-heading">Os 6 bônus inclusos</h4>
-              <ul className="plan-bonus-list" aria-label="Seis bônus na oferta do Plano Completo">
-                {bonuses.map(({ name }) => (
-                  <li key={name}><span aria-hidden="true">✓</span> {name}</li>
-                ))}
-              </ul>
+              <div className="plan-bonus-box">
+                <h4 className="plan-bonus-heading">Veja os 6 bônus exclusivos</h4>
+                <ul className="plan-bonus-list" aria-label="Seis bônus na oferta do Plano Completo">
+                  {bonuses.map(({ name }) => (
+                    <li key={name}><span aria-hidden="true">✓</span> <span>{name}</span></li>
+                  ))}
+                </ul>
+              </div>
+              <div className="plan-featured-price">
+                <p className="plan-price">R$ 19,90</p>
+                <p className="plan-payment">Pagamento único</p>
+              </div>
               <button type="button" className="btn primary" disabled>
                 Comprar Plano Completo
               </button>
+              <PlanCheckoutTrust complete />
             </article>
             <article id="plano-basico" className="plan plan-basic">
               <p className="tag">PLANO DE ENTRADA</p>
@@ -572,6 +598,7 @@ export function GeladinhosPage({ onCookieChoice }: { onCookieChoice?: (choice: C
               <button type="button" className="btn secondary" disabled>
                 Comprar Básico
               </button>
+              <PlanCheckoutTrust />
             </article>
           </div>
           <p className="plans-preview-note">Página de prévia. Os botões de compra estão desativados.</p>

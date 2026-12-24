@@ -16,6 +16,11 @@ describe("oferta e garantia dos geladinhos", () => {
     expect(screen.getByText("R$ 9,90")).toBeVisible();
     expect(screen.getByRole("button", { name: "Comprar Plano Completo" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Comprar Básico" })).toBeDisabled();
+    const complete = document.querySelector("#plano-completo")!;
+    const basic = document.querySelector("#plano-basico")!;
+    expect(within(complete as HTMLElement).getByRole("img", { name: /Guia 41 Geladinhos Gourmet/ })).toBeVisible();
+    expect(within(complete as HTMLElement).getByText("Compra segura · Acesso imediato · Material digital")).toBeVisible();
+    expect(within(basic as HTMLElement).getByText("Compra segura · Acesso digital · Pagamento único")).toBeVisible();
   });
   it("mostra garantia de sete dias e os quatro selos aprovados", () => {
     render(<GeladinhosPage />);
