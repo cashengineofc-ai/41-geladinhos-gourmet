@@ -1124,7 +1124,7 @@ input:focus-visible {
     animation-play-state: running;
   }
   .g-page .gel-hero-cta:is(:hover,:focus-visible)::after { animation-play-state: running; }
-  .g-page .g-fixed { animation: gel-floating-pulse 4s ease-in-out infinite; }
+  .g-page .g-fixed { transform-origin: right center; animation: gel-floating-pulse 3.2s ease-in-out infinite; }
   .g-page .plans-preview .plan-featured .btn.primary {
     animation: gel-complete-cta-pulse 4s ease-in-out infinite;
   }
@@ -1140,7 +1140,7 @@ input:focus-visible {
 }
 @keyframes gel-floating-pulse {
   0%, 100% { transform: scale(1); box-shadow: 0 8px 26px #19184738; }
-  50% { transform: scale(1.025); box-shadow: 0 8px 30px #80b93666; }
+  50% { transform: scale(1.055); box-shadow: 0 0 0 5px #b7f65b45, 0 8px 32px #609a3777; }
 }
 @keyframes gel-basic-pulse {
   0%, 100% { transform: scale(1); }
